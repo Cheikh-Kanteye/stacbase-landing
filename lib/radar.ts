@@ -7,11 +7,44 @@ export const RADAR_API = 'https://work-api.stacbase.com/api/v1/public/radar'
 export const RADAR_PATH: Record<Lang, string> = { fr: '/radar', en: '/en/radar' }
 
 /**
- * Pays ouverts par l'API. « Monde » vient en premier : ce sont les tendances
- * des États-Unis, celles que le reste du monde reprend.
+ * Les 11 pays du radar public (décision d'Abdou), dans cet ordre ; le Sénégal
+ * par défaut. Le Canada, c'est le Québec : graines en français côté API.
  */
-export const RADAR_COUNTRIES = ['US', 'FR', 'SN', 'GB', 'CA', 'DE', 'ES', 'IT', 'BR', 'MX', 'AE', 'JP', 'AU', 'NG', 'ZA', 'EG'] as const
-export const RADAR_DEFAULT = 'US'
+export const RADAR_COUNTRIES = ['SN', 'CI', 'CM', 'GH', 'NG', 'ZA', 'MA', 'KE', 'FR', 'PH', 'CA'] as const
+export type RadarCountry = (typeof RADAR_COUNTRIES)[number]
+export const RADAR_DEFAULT: RadarCountry = 'SN'
+
+/** Nom affiché et « au / en / aux » (pour « #2 du Top 5 … au Sénégal »). */
+export const COUNTRY_NAMES: Record<Lang, Record<RadarCountry, { name: string; in: string }>> = {
+  fr: {
+    SN: { name: 'Sénégal', in: 'au Sénégal' },
+    CI: { name: 'Côte d’Ivoire', in: 'en Côte d’Ivoire' },
+    CM: { name: 'Cameroun', in: 'au Cameroun' },
+    GH: { name: 'Ghana', in: 'au Ghana' },
+    NG: { name: 'Nigeria', in: 'au Nigeria' },
+    ZA: { name: 'Afrique du Sud', in: 'en Afrique du Sud' },
+    MA: { name: 'Maroc', in: 'au Maroc' },
+    KE: { name: 'Kenya', in: 'au Kenya' },
+    FR: { name: 'France', in: 'en France' },
+    PH: { name: 'Philippines', in: 'aux Philippines' },
+    CA: { name: 'Québec', in: 'au Québec' },
+  },
+  en: {
+    SN: { name: 'Senegal', in: 'in Senegal' },
+    CI: { name: 'Côte d’Ivoire', in: 'in Côte d’Ivoire' },
+    CM: { name: 'Cameroon', in: 'in Cameroon' },
+    GH: { name: 'Ghana', in: 'in Ghana' },
+    NG: { name: 'Nigeria', in: 'in Nigeria' },
+    ZA: { name: 'South Africa', in: 'in South Africa' },
+    MA: { name: 'Morocco', in: 'in Morocco' },
+    KE: { name: 'Kenya', in: 'in Kenya' },
+    FR: { name: 'France', in: 'in France' },
+    PH: { name: 'Philippines', in: 'in the Philippines' },
+    CA: { name: 'Quebec', in: 'in Quebec' },
+  },
+}
+
+export const isRadarCountry = (code: string): code is RadarCountry => (RADAR_COUNTRIES as readonly string[]).includes(code)
 
 /* ─── Réponse de GET /public/radar ─── */
 
@@ -25,6 +58,7 @@ export interface Metrics {
   posts?: number
   likes?: number
   comments?: number
+  shares?: number
   followers?: number
 }
 
@@ -62,6 +96,38 @@ export interface RadarTrend {
   items: string[]
 }
 
+export type TopPeriod = 'day' | 'week' | 'month'
+export type Movement = { kind: 'up' | 'down' | 'same'; by: number } | { kind: 'new' }
+
+/** Une ligne du « Top 5 » : une publication d'un créateur ou d'un freelance. */
+export interface TopEntry {
+  rank: number
+  id: string
+  platform: Platform
+  url: string | null
+  handle: string
+  avatar: string | null
+  thumbnail: string | null
+  caption: string
+  likes: number
+  comments: number
+  shares: number
+  views: number
+  interactions: number
+  category: string | null
+  /** Par rapport à la veille (ou à la période décalée d'un jour) ; `null` : pas d'historique. */
+  movement: Movement | null
+}
+
+export interface TopData {
+  period: TopPeriod
+  from: string
+  to: string
+  /** Onglets à montrer : « week » et « month » seulement quand assez de jours existent. */
+  availablePeriods: TopPeriod[]
+  entries: TopEntry[]
+}
+
 export interface RadarData {
   country: string
   countries: string[]
@@ -73,6 +139,7 @@ export interface RadarData {
   videos: RadarItem[]
   posts: RadarItem[]
   creators: RadarItem[]
+  top: TopData | null
 }
 
 export const PLATFORM_NAMES: Record<Platform, string> = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' }
@@ -83,13 +150,13 @@ export const RADAR_META: Record<Lang, { title: string; description: string; ogTi
   fr: {
     title: 'Radar social : ce qui buzze sur TikTok, Instagram et YouTube | Stacbase',
     description:
-      'Chaque matin, les tendances TikTok, Instagram et YouTube de 16 pays : hashtags qui montent, sons du moment, vidéos qui cartonnent, créateurs à suivre et le format à copier. Gratuit.',
+      'Chaque matin, le Top 5 des créateurs et les tendances TikTok, Instagram et YouTube de 11 pays : hashtags qui montent, sons du moment, vidéos qui cartonnent et le format à copier. Gratuit.',
     ogTitle: 'Ce qui buzze sur les réseaux aujourd’hui',
   },
   en: {
     title: 'Social radar: what’s trending on TikTok, Instagram and YouTube | Stacbase',
     description:
-      'Every morning, TikTok, Instagram and YouTube trends in 16 countries: rising hashtags, trending sounds, top videos, creators to follow and the format to copy. Free.',
+      'Every morning, the creators’ Top 5 and TikTok, Instagram and YouTube trends in 11 countries: rising hashtags, trending sounds, top videos and the format to copy. Free.',
     ogTitle: 'What’s buzzing on social today',
   },
 }
@@ -99,7 +166,7 @@ export const RADAR = {
     navLabel: 'Principal',
     menu: { open: 'Menu', close: 'Fermer le menu' },
     langLabel: 'Langue',
-    nav: [['#tendances', 'Tendances'], ['#hashtags', 'Hashtags'], ['#sons', 'Sons'], ['#videos', 'Vidéos'], ['#createurs', 'Créateurs']],
+    nav: [['#top5', 'Top 5'], ['#tendances', 'Tendances'], ['#hashtags', 'Hashtags'], ['#sons', 'Sons'], ['#videos', 'Vidéos'], ['#createurs', 'Créateurs']],
     signIn: 'Se connecter',
     hero: {
       tag: 'Radar social · gratuit',
@@ -111,8 +178,6 @@ export const RADAR = {
     },
     countries: {
       label: 'Choisir un pays',
-      world: 'Monde',
-      worldHint: 'Tendances US, reprises partout',
       ready: 'données du jour',
     },
     updated: 'Mis à jour',
@@ -127,11 +192,31 @@ export const RADAR = {
       exampleNote: 'Aperçu de ce que vous verrez ici. Ce n’est pas une vraie tendance.',
     },
     sections: {
-      trends: ['Tendances du jour', 'Ce que les gens regardent, pourquoi ça marche et comment le reprendre pour votre marque.'],
+      trends: ['Tendances du jour', 'Panne d’inspiration ? Chaque tendance vient avec pourquoi elle marche et le format à copier.'],
       hashtags: ['Hashtags qui montent', 'Classés par progression depuis hier.'],
       sounds: ['Sons du moment', 'Les sons que les créateurs utilisent en ce moment.'],
-      videos: ['Vidéos et posts qui cartonnent', 'Ce qui fait le plus de vues aujourd’hui.'],
-      creators: ['Créateurs à suivre', 'Les comptes qui portent les tendances du jour.'],
+      videos: ['Vidéos et posts qui cartonnent', 'Ce qui fait le plus de vues aujourd’hui, chez les créateurs.'],
+      creators: ['Créateurs à suivre', 'Créateurs et freelances du marketing qui portent les tendances du jour.'],
+    },
+    rail: { prev: 'Précédent', next: 'Suivant', hint: 'Faites défiler avec les flèches' },
+    top: {
+      title: 'Top 5 du jour',
+      lead: 'Les publications marketing les plus virales des créateurs et freelances, classées par interactions.',
+      periods: { day: 'Jour', week: 'Semaine', month: 'Mois' } as Record<TopPeriod, string>,
+      periodLabel: 'Période du classement',
+      titles: { day: 'Top 5 du jour', week: 'Top 5 de la semaine', month: 'Top 5 du mois' } as Record<TopPeriod, string>,
+      empty: 'Pas encore de classement pour ce pays : il se remplit au prochain relevé du matin.',
+      view: 'Voir le contenu',
+      share: 'Partager',
+      copy: 'Copier le lien',
+      copied: 'Lien copié',
+      isNew: 'Nouveau',
+      up: 'monte de',
+      down: 'descend de',
+      same: 'stable',
+      metrics: { likes: 'j’aime', comments: 'commentaires', shares: 'partages', views: 'vues' },
+      shareText: (rank: number, period: TopPeriod, where: string, handle: string) =>
+        `${handle} est #${rank} du Top 5 marketing ${period === 'day' ? 'du jour' : period === 'week' ? 'de la semaine' : 'du mois'} ${where} sur le Radar Stacbase`,
     },
     trend: {
       what: 'Ce que c’est',
@@ -148,7 +233,7 @@ export const RADAR = {
     by: 'par',
     cta: {
       title: 'Votre marque, sur le radar',
-      lead: 'Recevez chaque matin les tendances qui touchent votre secteur, et ce qu’on dit de votre marque.',
+      lead: 'Le radar public est gratuit. Avec « Pour vous », recevez chaque matin les tendances de votre secteur et ce qu’on dit de votre marque.',
       follow: 'Suivre ma marque — 2 $/mois',
       discover: 'Découvrir Stacbase',
       share: 'Partager le radar',
@@ -160,7 +245,7 @@ export const RADAR = {
     navLabel: 'Main',
     menu: { open: 'Menu', close: 'Close the menu' },
     langLabel: 'Language',
-    nav: [['#tendances', 'Trends'], ['#hashtags', 'Hashtags'], ['#sons', 'Sounds'], ['#videos', 'Videos'], ['#createurs', 'Creators']],
+    nav: [['#top5', 'Top 5'], ['#tendances', 'Trends'], ['#hashtags', 'Hashtags'], ['#sons', 'Sounds'], ['#videos', 'Videos'], ['#createurs', 'Creators']],
     signIn: 'Sign in',
     hero: {
       tag: 'Social radar · free',
@@ -172,8 +257,6 @@ export const RADAR = {
     },
     countries: {
       label: 'Choose a country',
-      world: 'World',
-      worldHint: 'US trends, picked up everywhere',
       ready: 'today’s data',
     },
     updated: 'Updated',
@@ -188,11 +271,31 @@ export const RADAR = {
       exampleNote: 'A preview of what you’ll see here. Not a real trend.',
     },
     sections: {
-      trends: ['Today’s trends', 'What people watch, why it works and how to make it yours.'],
+      trends: ['Today’s trends', 'Out of ideas? Each trend comes with why it works and the format to copy.'],
       hashtags: ['Rising hashtags', 'Ranked by growth since yesterday.'],
       sounds: ['Trending sounds', 'The sounds creators are using right now.'],
-      videos: ['Top videos and posts', 'What gets the most views today.'],
-      creators: ['Creators to follow', 'The accounts behind today’s trends.'],
+      videos: ['Top videos and posts', 'What gets the most views today, from creators.'],
+      creators: ['Creators to follow', 'Marketing creators and freelancers behind today’s trends.'],
+    },
+    rail: { prev: 'Previous', next: 'Next', hint: 'Scroll with the arrow keys' },
+    top: {
+      title: 'Today’s Top 5',
+      lead: 'The most viral marketing posts from creators and freelancers, ranked by interactions.',
+      periods: { day: 'Day', week: 'Week', month: 'Month' } as Record<TopPeriod, string>,
+      periodLabel: 'Ranking period',
+      titles: { day: 'Today’s Top 5', week: 'This week’s Top 5', month: 'This month’s Top 5' } as Record<TopPeriod, string>,
+      empty: 'No ranking yet for this country: it fills up with the next morning reading.',
+      view: 'View the post',
+      share: 'Share',
+      copy: 'Copy link',
+      copied: 'Link copied',
+      isNew: 'New',
+      up: 'up',
+      down: 'down',
+      same: 'steady',
+      metrics: { likes: 'likes', comments: 'comments', shares: 'shares', views: 'views' },
+      shareText: (rank: number, period: TopPeriod, where: string, handle: string) =>
+        `${handle} is #${rank} in ${period === 'day' ? 'today’s' : period === 'week' ? 'this week’s' : 'this month’s'} marketing Top 5 ${where} on the Stacbase Radar`,
     },
     trend: {
       what: 'What it is',
@@ -209,7 +312,7 @@ export const RADAR = {
     by: 'by',
     cta: {
       title: 'Put your brand on the radar',
-      lead: 'Get the trends that matter to your industry every morning, and what people say about your brand.',
+      lead: 'The public radar is free. With “For you”, get your industry’s trends every morning, and what people say about your brand.',
       follow: 'Track my brand — $2/month',
       discover: 'Discover Stacbase',
       share: 'Share the radar',
