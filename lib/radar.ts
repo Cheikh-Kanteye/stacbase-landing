@@ -76,6 +76,10 @@ export interface RadarItem {
   handle: string | null
   author: string | null
   thumbnail: string | null
+  /** Sons : extrait audio (CDN TikTok, le lien expire) ; absent des anciennes réponses. */
+  audioUrl?: string | null
+  /** Sons : pochette. */
+  cover?: string | null
 }
 
 export interface TrendText {
@@ -146,20 +150,49 @@ export const PLATFORM_NAMES: Record<Platform, string> = { tiktok: 'TikTok', inst
 
 /* ─── Textes ─── */
 
-export const RADAR_META: Record<Lang, { title: string; description: string; ogTitle: string }> = {
+export const RADAR_META: Record<Lang, { title: string; description: string; ogTitle: string; ogDescription: string; ogImage: string; ogAlt: string }> = {
   fr: {
     title: 'Radar social : ce qui buzze sur TikTok, Instagram et YouTube | Stacbase',
     description:
       'Chaque matin, le Top 5 des créateurs et les tendances TikTok, Instagram et YouTube de 11 pays : hashtags qui montent, sons du moment, vidéos qui cartonnent et le format à copier. Gratuit.',
-    ogTitle: 'Ce qui buzze sur les réseaux aujourd’hui',
+    ogTitle: 'Le Top 5 des créateurs et les tendances du jour, pays par pays',
+    ogDescription:
+      'Qui buzze aujourd’hui sur TikTok, Instagram et YouTube au Sénégal, en Côte d’Ivoire, au Nigeria, en France et 7 autres pays ? Les tendances, les sons et le format à copier. Gratuit, chaque matin.',
+    ogImage: '/media/radar/og-radar-fr.png',
+    ogAlt: 'Radar social Stacbase : le Top 5 des créateurs et les tendances du jour',
   },
   en: {
     title: 'Social radar: what’s trending on TikTok, Instagram and YouTube | Stacbase',
     description:
       'Every morning, the creators’ Top 5 and TikTok, Instagram and YouTube trends in 11 countries: rising hashtags, trending sounds, top videos and the format to copy. Free.',
-    ogTitle: 'What’s buzzing on social today',
+    ogTitle: 'Today’s top 5 creators and social trends, country by country',
+    ogDescription:
+      'Who’s buzzing today on TikTok, Instagram and YouTube in Senegal, Côte d’Ivoire, Nigeria, France and 7 more countries? The trends, the sounds and the format to copy. Free, every morning.',
+    ogImage: '/media/radar/og-radar-en.png',
+    ogAlt: 'Stacbase social radar: today’s top 5 creators and trends',
   },
 }
+
+/** Où le lien partagé a été envoyé (`utm_source`). */
+export type ShareSource = 'whatsapp' | 'linkedin' | 'copy' | 'story'
+
+/**
+ * Lien profond du radar : le pays, une ligne du Top 5 (`top=2`) ou une
+ * tendance (`#trend-…`), et la source du partage.
+ */
+export function radarShareUrl(lang: Lang, country: string, source: ShareSource, target?: { top?: number; trend?: string }): string {
+  const url = new URL(`https://stacbase.com${RADAR_PATH[lang]}`)
+  url.searchParams.set('country', country)
+  if (target?.top) url.searchParams.set('top', String(target.top))
+  url.searchParams.set('utm_source', source)
+  url.searchParams.set('utm_medium', 'social')
+  url.searchParams.set('utm_campaign', 'radar_share')
+  if (target?.trend) url.hash = trendAnchor(target.trend)
+  return url.toString()
+}
+
+/** Ancre d'une tendance (`trend-…`), sans caractère qui casserait l'adresse. */
+export const trendAnchor = (key: string) => `trend-${key.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'x'}`
 
 export const RADAR = {
   fr: {
@@ -217,6 +250,10 @@ export const RADAR = {
       metrics: { likes: 'j’aime', comments: 'commentaires', shares: 'partages', views: 'vues' },
       shareText: (rank: number, period: TopPeriod, where: string, handle: string) =>
         `${handle} est #${rank} du Top 5 marketing ${period === 'day' ? 'du jour' : period === 'week' ? 'de la semaine' : 'du mois'} ${where} sur le Radar Stacbase`,
+      badge: 'Badge',
+      badgeLabel: (handle: string) => `Badge Top 5 de ${handle}`,
+      badgeHint: 'Vous êtes dans le Top ? Partagez votre badge.',
+      shareLabel: (handle: string) => `Partager la place de ${handle}`,
     },
     trend: {
       what: 'Ce que c’est',
@@ -225,6 +262,41 @@ export const RADAR = {
       safe: 'Sans risque pour une marque',
       sensitive: 'Sujet sensible : prudence',
       examples: 'Exemples',
+      share: 'Partager',
+      shareLabel: (title: string) => `Partager la tendance « ${title} »`,
+    },
+    sound: {
+      play: (title: string) => `Écouter « ${title} »`,
+      pause: (title: string) => `Mettre en pause « ${title} »`,
+    },
+    shareKit: {
+      titles: { top: 'Partager cette place du Top 5', trend: 'Partager cette tendance', badge: 'Votre badge Top 5' },
+      formats: { story: 'Story (1080×1920)', wide: 'LinkedIn / WhatsApp (1200×630)' },
+      formatLabel: 'Format de l’image',
+      preparing: 'Préparation de l’image…',
+      previewAlt: 'Aperçu de l’image à partager',
+      download: 'Télécharger l’image',
+      native: 'Partager l’image',
+      copy: 'Copier le lien',
+      copied: 'Lien copié',
+      close: 'Fermer',
+      brand: 'Radar social Stacbase',
+      topLabel: (period: TopPeriod) => `Top 5 marketing ${period === 'day' ? 'du jour' : period === 'week' ? 'de la semaine' : 'du mois'}`,
+      trendLabel: 'Tendance du jour',
+      badgeLine: (where: string) => `Top 5 marketing du jour · ${where} · Radar Stacbase`,
+      badgeText: (rank: number, where: string) => `Je suis #${rank} du Top 5 marketing du jour ${where} sur le Radar social Stacbase`,
+      trendText: (title: string, where: string) => `Tendance du jour ${where} : « ${title} ». Pourquoi ça marche et le format à copier sur le Radar Stacbase`,
+    },
+    brief: {
+      button: 'Partager le brief du jour',
+      title: (where: string, date: string) => `Radar social Stacbase · ${where} · ${date}`,
+      trends: 'Tendances du jour :',
+      top: 'Top 5 créateurs :',
+      more: 'Le détail et le format à copier :',
+    },
+    toast: {
+      thanks: 'Merci ! Revenez demain pour le nouveau Top 5',
+      close: 'Fermer le message',
     },
     stage: { emerging: 'Émergent', accelerating: 'En accélération', peak: 'Au sommet', declining: 'En baisse' } as Record<Stage, string>,
     isNew: 'Nouveau',
@@ -296,6 +368,10 @@ export const RADAR = {
       metrics: { likes: 'likes', comments: 'comments', shares: 'shares', views: 'views' },
       shareText: (rank: number, period: TopPeriod, where: string, handle: string) =>
         `${handle} is #${rank} in ${period === 'day' ? 'today’s' : period === 'week' ? 'this week’s' : 'this month’s'} marketing Top 5 ${where} on the Stacbase Radar`,
+      badge: 'Badge',
+      badgeLabel: (handle: string) => `Top 5 badge for ${handle}`,
+      badgeHint: 'In the Top? Share your badge.',
+      shareLabel: (handle: string) => `Share ${handle}’s spot`,
     },
     trend: {
       what: 'What it is',
@@ -304,6 +380,41 @@ export const RADAR = {
       safe: 'Brand-safe',
       sensitive: 'Sensitive topic: be careful',
       examples: 'Examples',
+      share: 'Share',
+      shareLabel: (title: string) => `Share the trend “${title}”`,
+    },
+    sound: {
+      play: (title: string) => `Play “${title}”`,
+      pause: (title: string) => `Pause “${title}”`,
+    },
+    shareKit: {
+      titles: { top: 'Share this Top 5 spot', trend: 'Share this trend', badge: 'Your Top 5 badge' },
+      formats: { story: 'Story (1080×1920)', wide: 'LinkedIn / WhatsApp (1200×630)' },
+      formatLabel: 'Image format',
+      preparing: 'Preparing the image…',
+      previewAlt: 'Preview of the image to share',
+      download: 'Download the image',
+      native: 'Share the image',
+      copy: 'Copy link',
+      copied: 'Link copied',
+      close: 'Close',
+      brand: 'Stacbase social radar',
+      topLabel: (period: TopPeriod) => `${period === 'day' ? 'Today’s' : period === 'week' ? 'This week’s' : 'This month’s'} marketing Top 5`,
+      trendLabel: 'Today’s trend',
+      badgeLine: (where: string) => `Today’s marketing Top 5 · ${where} · Stacbase Radar`,
+      badgeText: (rank: number, where: string) => `I’m #${rank} in today’s marketing Top 5 ${where} on the Stacbase social radar`,
+      trendText: (title: string, where: string) => `Today’s trend ${where}: “${title}”. Why it works and the format to copy on the Stacbase Radar`,
+    },
+    brief: {
+      button: 'Share today’s brief',
+      title: (where: string, date: string) => `Stacbase social radar · ${where} · ${date}`,
+      trends: 'Today’s trends:',
+      top: 'Top 5 creators:',
+      more: 'Details and the format to copy:',
+    },
+    toast: {
+      thanks: 'Thanks! Come back tomorrow for the new Top 5',
+      close: 'Close the message',
     },
     stage: { emerging: 'Emerging', accelerating: 'Accelerating', peak: 'Peaking', declining: 'Declining' } as Record<Stage, string>,
     isNew: 'New',
