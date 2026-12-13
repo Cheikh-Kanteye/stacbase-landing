@@ -649,6 +649,8 @@ export function Radar({ lang }: { lang: Lang }) {
           </section>
         </div>
 
+        {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
+        <div className={s.stickyScope}>
         {/* ── Pays ────────────────────────────────────────────────────── */}
         <div className={`${ui.wrap} ${s.bar}`}>
           <div className={s.countries} role='group' aria-label={t.countries.label}>
@@ -829,6 +831,8 @@ export function Radar({ lang }: { lang: Lang }) {
             ) : null}
           </>
         ) : null}
+
+        </div>
 
         {/* ── Appel à l'action ────────────────────────────────────────── */}
         <div className={s.ctaWrap}>
