@@ -6,7 +6,7 @@ import type { Lang } from './copy'
  */
 export const HOME = {
   en: {
-    nav: [['#manifesto', 'Manifesto'], ['#workspace', 'Workspace'], ['#membership', 'Membership']],
+    nav: [['#manifesto', 'Manifesto'], ['#workspace', 'Workspace'], ['#membership', 'Membership'], ['/en/radar', 'Social radar']],
     navLabel: 'Main',
     menu: { open: 'Menu', close: 'Close the menu' },
     langLabel: 'Language',
@@ -17,6 +17,7 @@ export const HOME = {
       title: 'All your marketing tools. One workspace.',
       lead: 'Publish, run ads, manage clients and take notes in one place, from $0 a month. Pro members co-own Stacbase.',
       cta: 'Start for free',
+      radar: 'Discover the social radar',
     },
     crowd: {
       title: 'Built for',
@@ -60,13 +61,13 @@ export const HOME = {
     faqTitle: 'Before you add another tool, read this.',
     footer: {
       nav: 'Footer',
-      links: [['#manifesto', 'Manifesto'], ['#workspace', 'Workspace'], ['#membership', 'Membership'], ['/adafri', 'About'], ['/careers', 'Careers'], ['/en/sports-betting-advertising', 'Betting advertising']],
+      links: [['#manifesto', 'Manifesto'], ['#workspace', 'Workspace'], ['#membership', 'Membership'], ['/adafri', 'About'], ['/careers', 'Careers'], ['/en/radar', 'Social radar'], ['/en/sports-betting-advertising', 'Betting advertising']],
       privacy: 'Privacy',
       terms: 'Terms',
     },
   },
   fr: {
-    nav: [['#manifesto', 'Manifeste'], ['#workspace', 'Espace de travail'], ['#membership', 'Adhésion']],
+    nav: [['#manifesto', 'Manifeste'], ['#workspace', 'Espace de travail'], ['#membership', 'Adhésion'], ['/radar', 'Radar social']],
     navLabel: 'Principal',
     menu: { open: 'Menu', close: 'Fermer le menu' },
     langLabel: 'Langue',
@@ -77,6 +78,7 @@ export const HOME = {
       title: 'Tous vos outils marketing. Un seul espace.',
       lead: 'Publiez, gérez vos pubs, vos clients et vos notes au même endroit, dès 0 $/mois. Les membres Pro deviennent copropriétaires de Stacbase.',
       cta: 'Commencer gratuitement',
+      radar: 'Découvrir le radar social',
     },
     crowd: {
       title: 'Pensé pour',
@@ -120,7 +122,7 @@ export const HOME = {
     faqTitle: 'Avant d’ajouter un outil de plus, lisez ceci.',
     footer: {
       nav: 'Pied de page',
-      links: [['#manifesto', 'Manifeste'], ['#workspace', 'Espace de travail'], ['#membership', 'Adhésion'], ['/adafri', 'À propos'], ['/careers', 'Carrières'], ['/publicite-paris-sportifs', 'Publicité paris sportifs']],
+      links: [['#manifesto', 'Manifeste'], ['#workspace', 'Espace de travail'], ['#membership', 'Adhésion'], ['/adafri', 'À propos'], ['/careers', 'Carrières'], ['/radar', 'Radar social'], ['/publicite-paris-sportifs', 'Publicité paris sportifs']],
       privacy: 'Confidentialité',
       terms: 'Conditions',
     },
