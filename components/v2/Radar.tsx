@@ -457,11 +457,6 @@ export function Radar({ lang }: { lang: Lang }) {
                 ) : null}
               </div>
             </div>
-            <div className={s.trends}>
-              {RADAR_EXAMPLES.map((_, i) => (
-                <TrendCard key={i} trend={null} byId={byId} lang={lang} index={i} example />
-              ))}
-            </div>
           </section>
         ) : null}
 
