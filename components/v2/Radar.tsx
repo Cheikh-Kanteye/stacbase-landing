@@ -400,7 +400,15 @@ export function Radar({ lang }: { lang: Lang }) {
                   </a>
                 </div>
               </div>
-              <RadarScope blips={rising.length} />
+              <figure className={s.heroPhoto}>
+                <img
+                  src='/media/radar/createur-studio-nuit.webp'
+                  alt={lang === 'fr' ? 'Une créatrice regarde une vidéo tendance sur son téléphone, ses statistiques ouvertes sur son ordinateur' : 'A creator watching a trending video on her phone, with her analytics open on her laptop'}
+                  width={1600}
+                  height={1067}
+                  fetchPriority='high'
+                />
+              </figure>
             </div>
             {status === 'ready' ? <Ticker items={rising.slice(0, 16)} lang={lang} /> : null}
           </section>
