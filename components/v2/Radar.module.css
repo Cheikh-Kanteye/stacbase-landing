@@ -21,10 +21,36 @@
 
 .hero {
   min-height: max(680px, calc(92svh - 24px));
+  position: relative;
+  isolation: isolate;
+  background: var(--night);
+}
+
+/* Photo en plein fond, retournée pour que la créatrice soit à droite et laisse le titre lisible
+   à gauche ; un dégradé sombre garde le texte contrasté. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/media/radar/createur-studio-nuit.webp') center / cover no-repeat;
+  transform: scaleX(-1);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
-    radial-gradient(80% 70% at 85% 40%, rgb(91 43 224 / 0.45), transparent 70%),
-    radial-gradient(60% 60% at 10% 100%, rgb(62 240 166 / 0.14), transparent 70%),
-    var(--night);
+    linear-gradient(90deg, rgb(14 10 30 / 0.92) 0%, rgb(14 10 30 / 0.78) 38%, rgb(14 10 30 / 0.25) 70%, rgb(14 10 30 / 0.1) 100%),
+    linear-gradient(0deg, rgb(14 10 30 / 0.6), transparent 35%);
+}
+
+@media (max-width: 980px) {
+  .hero::after {
+    background: linear-gradient(180deg, rgb(14 10 30 / 0.55), rgb(14 10 30 / 0.88) 55%);
+  }
 }
 
 .glow {
@@ -102,24 +128,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-/* Photo du bandeau : une créatrice et ses tendances, coins arrondis comme les autres pages. */
-.heroPhoto {
-  margin: 0;
-  justify-self: end;
-  width: min(100%, 560px);
-  aspect-ratio: 3 / 2;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
-}
-
-.heroPhoto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 /* Le radar : anneaux, balayage conique, échos. */
@@ -1028,11 +1036,6 @@ a.mediaCard:hover .thumb img {
   .heroBody .scope {
     order: -1;
     width: min(60vw, 260px);
-  }
-
-  .heroPhoto {
-    justify-self: stretch;
-    width: 100%;
   }
 }
 
