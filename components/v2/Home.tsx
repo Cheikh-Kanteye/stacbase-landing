@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { CO_OWN_PLANS, COPY, LANGS, LINKS, PLAN_NAMES, PLAN_PRICES, annualPrice, type Lang, type PlanCode } from '@/lib/copy'
 import { CALC_DEFAULTS, HOME } from '@/lib/home'
+import { RADAR_PATH } from '@/lib/radar'
 import { Manifesto } from '../site/Manifesto'
 import { useLang } from '../site/lang'
 import { useReveal, Words } from '../site/motion'
@@ -210,6 +211,9 @@ export function Home() {
                   <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop}`}>
                     {t.hero.cta}
                     <Arrow />
+                  </a>
+                  <a href={RADAR_PATH[lang]} className={`${ui.btn} ${ui.btnLine}`}>
+                    {t.hero.radar}
                   </a>
                 </div>
               </div>
