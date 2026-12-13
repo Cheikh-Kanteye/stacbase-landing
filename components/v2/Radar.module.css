@@ -104,6 +104,24 @@
   gap: 12px;
 }
 
+/* Photo du bandeau : une créatrice et ses tendances, coins arrondis comme les autres pages. */
+.heroPhoto {
+  margin: 0;
+  justify-self: end;
+  width: min(100%, 560px);
+  aspect-ratio: 3 / 2;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+}
+
+.heroPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* Le radar : anneaux, balayage conique, échos. */
 .scope {
   position: relative;
@@ -1010,6 +1028,11 @@ a.mediaCard:hover .thumb img {
   .heroBody .scope {
     order: -1;
     width: min(60vw, 260px);
+  }
+
+  .heroPhoto {
+    justify-self: stretch;
+    width: 100%;
   }
 }
 
