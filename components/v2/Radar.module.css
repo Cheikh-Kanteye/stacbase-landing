@@ -283,6 +283,11 @@
 
 /* ── Pays ─────────────────────────────────────────────────────────────── */
 
+/* Parent de la barre collante : sa fin libère la barre (pas de chevauchement sur le bloc final). */
+.stickyScope {
+  position: relative;
+}
+
 .bar {
   position: sticky;
   /* Sous le menu flottant qui apparaît au défilement : sinon ils se chevauchent. */
@@ -1200,7 +1205,12 @@ a.mediaCard:hover .thumb img {
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 2px;
   list-style: none;
-  scrollbar-width: thin;
+  /* Les flèches suffisent : pas de barre de défilement visible sur les carrousels. */
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
 }
 
 .track:focus-visible {
