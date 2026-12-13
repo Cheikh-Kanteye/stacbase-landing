@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { LANGS, LINKS, type Lang } from '@/lib/copy'
 import {
-  PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_EXAMPLE, RADAR_PATH,
+  PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_EXAMPLES, RADAR_PATH,
   type Metrics, type Platform, type RadarData, type RadarItem, type RadarTrend,
 } from '@/lib/radar'
 import { LinkedInIcon } from '../site/icons'
@@ -189,7 +189,7 @@ function Section({ id, title, lead, children }: { id: string; title: string; lea
 
 function TrendCard({ trend, byId, lang, index, example }: { trend: RadarTrend | null; byId: Map<string, RadarItem>; lang: Lang; index: number; example?: boolean }) {
   const t = RADAR[lang]
-  const text = trend ? trend[lang] : RADAR_EXAMPLE[lang]
+  const text = trend ? trend[lang] : (RADAR_EXAMPLES[index % RADAR_EXAMPLES.length] ?? RADAR_EXAMPLES[0])[lang]
   const items = trend ? trend.items.map((id) => byId.get(id)).filter((i): i is RadarItem => !!i).slice(0, 4) : []
   const platforms: Platform[] = trend ? trend.platforms : ['tiktok', 'instagram']
   return (
@@ -459,7 +459,9 @@ export function Radar({ lang }: { lang: Lang }) {
               </div>
             </div>
             <div className={s.trends}>
-              <TrendCard trend={null} byId={byId} lang={lang} index={0} example />
+              {RADAR_EXAMPLES.map((_, i) => (
+                <TrendCard key={i} trend={null} byId={byId} lang={lang} index={i} example />
+              ))}
             </div>
           </section>
         ) : null}
