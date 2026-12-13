@@ -19,13 +19,14 @@ export function radarMetadata(lang: Lang): Metadata {
     openGraph: {
       type: 'website',
       title: meta.ogTitle,
-      description: meta.description,
+      description: meta.ogDescription,
       url,
       siteName: 'Stacbase',
       locale: lang === 'fr' ? 'fr_FR' : 'en_US',
-      images: [{ url: '/media/stacbase-logo-poster.jpg', width: 1600, height: 400, alt: 'Stacbase' }],
+      alternateLocale: lang === 'fr' ? ['en_US'] : ['fr_FR'],
+      images: [{ url: `${SITE}${meta.ogImage}`, width: 1200, height: 630, alt: meta.ogAlt, type: 'image/png' }],
     },
-    twitter: { card: 'summary_large_image', title: meta.ogTitle, description: meta.description },
+    twitter: { card: 'summary_large_image', title: meta.ogTitle, description: meta.ogDescription, images: [`${SITE}${meta.ogImage}`] },
   }
 }
 

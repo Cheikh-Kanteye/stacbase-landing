@@ -1,20 +1,27 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { LANGS, LINKS, type Lang } from '@/lib/copy'
 import {
-  COUNTRY_NAMES, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_EXAMPLES, RADAR_PATH, isRadarCountry,
-  type Metrics, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type TopData,
+  COUNTRY_NAMES, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_EXAMPLES, RADAR_PATH, isRadarCountry, radarShareUrl,
+  trendAnchor, type Metrics, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type TopData,
   type TopEntry, type TopPeriod,
 } from '@/lib/radar'
+import type { ShareRequest } from './RadarShare'
 import { LinkedInIcon } from '../site/icons'
 import { useReveal, Words } from '../site/motion'
 import { Arrow, Dock, HeroHeader } from './Chrome'
 import ui from './ui.module.css'
 import s from './Radar.module.css'
 
-const SITE = 'https://stacbase.com'
 const APP = 'https://work.stacbase.com'
+
+// La fenêtre de partage et le dessin <canvas> ne se chargent qu'au premier partage.
+const RadarShare = dynamic(() => import('./RadarShare'), { ssr: false })
+
+/** Écoute limitée à un extrait. */
+const SOUND_MAX_S = 30
 
 type Status = 'loading' | 'ready' | 'empty' | 'error'
 
@@ -267,56 +274,53 @@ function MovementChip({ movement, lang }: { movement: Movement | null; lang: Lan
   )
 }
 
-function ShareEntry({ entry, period, country, lang, pageUrl }: { entry: TopEntry; period: TopPeriod; country: string; lang: Lang; pageUrl: string }) {
-  const t = RADAR[lang].top
-  const [open, setOpen] = useState(false)
-  const [copied, setCopied] = useState(false)
-  const where = isRadarCountry(country) ? COUNTRY_NAMES[lang][country].in : country
-  const url = `${pageUrl.split('#')[0]}#top5`
-  const text = t.shareText(entry.rank, period, where, entry.handle)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${text} ${url}`)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setCopied(false)
-    }
-  }
+function ShareIcon() {
   return (
-    <div className={s.shareEntry}>
-      <button type='button' className={s.topBtn} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <svg aria-hidden width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
-          <circle cx='18' cy='5' r='3' />
-          <circle cx='6' cy='12' r='3' />
-          <circle cx='18' cy='19' r='3' />
-          <path d='m8.6 13.5 6.8 4M15.4 6.5l-6.8 4' />
-        </svg>
-        {t.share}
-      </button>
-      {open ? (
-        <div className={s.shareMenu}>
-          <a href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`} target='_blank' rel='noopener noreferrer'>
-            WhatsApp
-          </a>
-          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target='_blank' rel='noopener noreferrer'>
-            LinkedIn
-          </a>
-          <button type='button' onClick={copy}>
-            {copied ? t.copied : t.copy}
-          </button>
-          <span className={s.sr} aria-live='polite'>
-            {copied ? t.copied : ''}
-          </span>
-        </div>
-      ) : null}
-    </div>
+    <svg aria-hidden width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+      <circle cx='18' cy='5' r='3' />
+      <circle cx='6' cy='12' r='3' />
+      <circle cx='18' cy='19' r='3' />
+      <path d='m8.6 13.5 6.8 4M15.4 6.5l-6.8 4' />
+    </svg>
   )
 }
 
+const dayLabel = (day: string | undefined, lang: Lang) =>
+  new Date(`${day ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
+
+/** La demande de partage d'une ligne du Top 5 (carte classique ou badge). */
+function topRequest(entry: TopEntry, period: TopPeriod, country: string, day: string | undefined, lang: Lang, badge: boolean): ShareRequest {
+  const t = RADAR[lang]
+  const where = isRadarCountry(country) ? COUNTRY_NAMES[lang][country].in : country
+  const handle = `@${entry.handle.replace(/^@/, '')}`
+  const m = t.top.metrics
+  return {
+    layout: badge ? 'badge' : 'top',
+    spec: {
+      brand: t.shareKit.brand,
+      kicker: t.shareKit.topLabel(badge ? 'day' : period),
+      country: countryName(country, lang),
+      date: dayLabel(day, lang),
+      rank: entry.rank,
+      handle,
+      platform: PLATFORM_NAMES[entry.platform],
+      metrics: (['views', 'likes', 'comments', 'shares'] as const).filter((k) => (entry[k] ?? 0) > 0).map((k) => [m[k], compact(entry[k], lang)] as [string, string]),
+      badgeLine: t.shareKit.badgeLine(countryName(country, lang)),
+      thumbnail: safeUrl(entry.thumbnail) ?? safeUrl(entry.avatar),
+    },
+    text: badge ? t.shareKit.badgeText(entry.rank, where) : t.top.shareText(entry.rank, period, where, handle),
+    country,
+    target: { top: entry.rank },
+    file: `stacbase-radar-${badge ? 'badge' : 'top'}${entry.rank}-${country.toLowerCase()}-${day ?? 'jour'}`,
+  }
+}
+
 function Top5({
-  top, period, onPeriod, country, lang, pageUrl, loading,
-}: { top: TopData | null; period: TopPeriod; onPeriod: (p: TopPeriod) => void; country: string; lang: Lang; pageUrl: string; loading: boolean }) {
+  top, period, onPeriod, country, lang, loading, day, onShare, focus, brief,
+}: {
+  top: TopData | null; period: TopPeriod; onPeriod: (p: TopPeriod) => void; country: string; lang: Lang; loading: boolean
+  day: string | undefined; onShare: (r: ShareRequest) => void; focus: number | null; brief: ReactNode
+}) {
   const t = RADAR[lang].top
   const m = t.metrics
   const periods = (top?.availablePeriods ?? []).filter((p) => p !== 'day')
@@ -352,7 +356,7 @@ function Top5({
               const avatar = safeUrl(e.avatar)
               const link = safeUrl(e.url)
               return (
-                <li key={e.id} className={s.topRow} data-rank={e.rank}>
+                <li key={e.id} id={`top-${e.rank}`} className={s.topRow} data-rank={e.rank} data-focus={focus === e.rank || undefined}>
                   <span className={s.topRank}>#{e.rank}</span>
                   <span className={s.avatar} data-p={e.platform}>
                     {avatar ? (
@@ -393,25 +397,50 @@ function Top5({
                         <Arrow />
                       </a>
                     ) : null}
-                    <ShareEntry entry={e} period={period} country={country} lang={lang} pageUrl={pageUrl} />
+                    <button type='button' className={s.topBtn} aria-label={t.shareLabel(`@${handle}`)} onClick={() => onShare(topRequest(e, period, country, day, lang, false))}>
+                      <ShareIcon />
+                      {t.share}
+                    </button>
+                    {period === 'day' ? (
+                      <button type='button' className={s.topBtn} data-badge aria-label={t.badgeLabel(`@${handle}`)} onClick={() => onShare(topRequest(e, period, country, day, lang, true))}>
+                        <svg aria-hidden width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+                          <circle cx='12' cy='9' r='6' />
+                          <path d='m8.5 14-1.5 7 5-3 5 3-1.5-7' />
+                        </svg>
+                        {t.badge}
+                      </button>
+                    ) : null}
                   </span>
                 </li>
               )
             })}
           </ol>
         )}
+        <footer className={s.topFoot}>
+          {entries.length > 0 && period === 'day' ? <p>{t.badgeHint}</p> : <span />}
+          {brief}
+        </footer>
       </div>
     </section>
   )
 }
 
-function TrendCard({ trend, byId, lang, index, example }: { trend: RadarTrend | null; byId: Map<string, RadarItem>; lang: Lang; index: number; example?: boolean }) {
+function TrendCard({
+  trend, byId, lang, index, example, onShare, focus,
+}: { trend: RadarTrend | null; byId: Map<string, RadarItem>; lang: Lang; index: number; example?: boolean; onShare?: () => void; focus?: boolean }) {
   const t = RADAR[lang]
   const text = trend ? trend[lang] : (RADAR_EXAMPLES[index % RADAR_EXAMPLES.length] ?? RADAR_EXAMPLES[0])[lang]
   const items = trend ? trend.items.map((id) => byId.get(id)).filter((i): i is RadarItem => !!i).slice(0, 4) : []
   const platforms: Platform[] = trend ? trend.platforms : ['tiktok', 'instagram']
   return (
-    <article className={s.trend} data-example={example || undefined} data-reveal style={{ '--d': `${(index % 3) * 90}ms` } as CSSProperties}>
+    <article
+      id={trend ? trendAnchor(trend.key) : undefined}
+      className={s.trend}
+      data-example={example || undefined}
+      data-focus={focus || undefined}
+      data-reveal
+      style={{ '--d': `${(index % 3) * 90}ms` } as CSSProperties}
+    >
       <div className={s.trendTop}>
         {example ? (
           <span className={s.example}>{t.empty.example}</span>
@@ -453,7 +482,122 @@ function TrendCard({ trend, byId, lang, index, example }: { trend: RadarTrend | 
           </ul>
         </div>
       ) : null}
+      {onShare && !example ? (
+        <button type='button' className={`${s.topBtn} ${s.trendShare}`} aria-label={t.trend.shareLabel(text.title)} onClick={onShare}>
+          <ShareIcon />
+          {t.trend.share}
+        </button>
+      ) : null}
     </article>
+  )
+}
+
+/**
+ * Un seul lecteur audio pour toute la page : un son à la fois, extrait de
+ * 30 s, `preload="none"`. Un lien qui ne se lit plus (CDN TikTok expiré) est
+ * retenu et son bouton disparaît.
+ */
+function useSoundPlayer() {
+  const audio = useRef<HTMLAudioElement | null>(null)
+  const [playing, setPlaying] = useState<string | null>(null)
+  const [progress, setProgress] = useState(0)
+  const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set())
+  const current = useRef<string | null>(null)
+
+  const stop = useCallback(() => {
+    const el = audio.current
+    if (el) {
+      el.pause()
+      el.removeAttribute('src')
+      el.load()
+    }
+    current.current = null
+    setPlaying(null)
+    setProgress(0)
+  }, [])
+
+  const fail = useCallback(
+    (id: string) => {
+      setFailed((prev) => new Set(prev).add(id))
+      if (current.current === id) stop()
+    },
+    [stop],
+  )
+
+  useEffect(() => {
+    const el = new Audio()
+    el.preload = 'none'
+    audio.current = el
+    const onTime = () => {
+      const limit = Math.min(Number.isFinite(el.duration) && el.duration > 0 ? el.duration : SOUND_MAX_S, SOUND_MAX_S)
+      setProgress(Math.min(1, el.currentTime / limit))
+      if (el.currentTime >= SOUND_MAX_S) stop()
+    }
+    const onEnd = () => stop()
+    const onError = () => {
+      if (current.current) fail(current.current)
+    }
+    el.addEventListener('timeupdate', onTime)
+    el.addEventListener('ended', onEnd)
+    el.addEventListener('error', onError)
+    return () => {
+      el.removeEventListener('timeupdate', onTime)
+      el.removeEventListener('ended', onEnd)
+      el.removeEventListener('error', onError)
+      el.pause()
+      audio.current = null
+    }
+  }, [stop, fail])
+
+  const toggle = useCallback(
+    (id: string, url: string) => {
+      const el = audio.current
+      if (!el) return
+      if (current.current === id) return stop()
+      el.pause()
+      current.current = id
+      setPlaying(id)
+      setProgress(0)
+      el.src = url
+      el.play().catch((err: unknown) => {
+        // Bloqué par le navigateur (pas d'interaction) : on arrête sans cacher le son.
+        if ((err as Error)?.name === 'NotAllowedError' || (err as Error)?.name === 'AbortError') {
+          if (current.current === id && (err as Error).name === 'NotAllowedError') stop()
+          return
+        }
+        fail(id)
+      })
+    },
+    [stop, fail],
+  )
+
+  return { playing, progress, failed, toggle }
+}
+
+function SoundButton({ item, player, lang }: { item: RadarItem; player: ReturnType<typeof useSoundPlayer>; lang: Lang }) {
+  const t = RADAR[lang].sound
+  const url = item.audioUrl && /^https:\/\//i.test(item.audioUrl) ? item.audioUrl : null
+  if (!url || player.failed.has(item.id)) return null
+  const on = player.playing === item.id
+  const r = 20
+  const len = 2 * Math.PI * r
+  return (
+    <button
+      type='button'
+      className={s.play}
+      data-on={on || undefined}
+      aria-label={on ? t.pause(item.label) : t.play(item.label)}
+      aria-pressed={on}
+      onClick={() => player.toggle(item.id, url)}
+    >
+      <svg aria-hidden viewBox='0 0 48 48' className={s.ring}>
+        <circle cx='24' cy='24' r={r} className={s.ringBack} />
+        <circle cx='24' cy='24' r={r} className={s.ringFront} strokeDasharray={len} strokeDashoffset={len * (1 - (on ? player.progress : 0))} />
+      </svg>
+      <span aria-hidden className={s.playIcon}>
+        {on ? '❚❚' : '▶'}
+      </span>
+    </button>
   )
 }
 
@@ -480,6 +624,77 @@ function Skeleton() {
   )
 }
 
+/** « Partager le brief du jour » : les 3 tendances et le Top 5 en un texte court. */
+function BriefShare({ data, lang, onShared }: { data: RadarData; lang: Lang; onShared: () => void }) {
+  const t = RADAR[lang]
+  const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const country = data.country
+  const text = (source: 'whatsapp' | 'linkedin' | 'copy') => {
+    const lines = [t.brief.title(countryName(country, lang), dayLabel(data.day, lang))]
+    const trends = data.trends.slice(0, 3)
+    if (trends.length) lines.push('', t.brief.trends, ...trends.map((tr, i) => `${i + 1}. ${tr[lang].title}`))
+    const handles = (data.top?.entries ?? []).slice(0, 5).map((e) => `@${e.handle.replace(/^@/, '')}`)
+    if (handles.length) lines.push('', `${t.brief.top} ${handles.join(', ')}`)
+    lines.push('', `${t.brief.more} ${radarShareUrl(lang, country, source)}`)
+    return lines.join('\n')
+  }
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text('copy'))
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+      onShared()
+    } catch {
+      setCopied(false)
+    }
+  }
+  return (
+    <div className={s.shareEntry}>
+      <button type='button' className={s.topBtn} data-main aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <ShareIcon />
+        {t.brief.button}
+      </button>
+      {open ? (
+        <div className={s.shareMenu}>
+          <a href={`https://wa.me/?text=${encodeURIComponent(text('whatsapp'))}`} target='_blank' rel='noopener noreferrer' onClick={onShared}>
+            WhatsApp
+          </a>
+          <a href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text('linkedin'))}`} target='_blank' rel='noopener noreferrer' onClick={onShared}>
+            LinkedIn
+          </a>
+          <button type='button' onClick={copy}>
+            {copied ? t.top.copied : t.top.copy}
+          </button>
+          <span className={s.sr} aria-live='polite'>
+            {copied ? t.top.copied : ''}
+          </span>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+/** Le merci après un partage, avec l'appel à suivre sa marque. */
+function Toast({ lang, onClose }: { lang: Lang; onClose: () => void }) {
+  const t = RADAR[lang]
+  useEffect(() => {
+    const id = window.setTimeout(onClose, 9000)
+    return () => window.clearTimeout(id)
+  }, [onClose])
+  return (
+    <div className={s.toast} role='status'>
+      <span>{t.toast.thanks}</span>
+      <a href={LINKS.signup}>{t.cta.follow}</a>
+      <button type='button' onClick={onClose} aria-label={t.toast.close}>
+        <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+          <path d='M6 6l12 12M18 6 6 18' />
+        </svg>
+      </button>
+    </div>
+  )
+}
+
 /* ─── La page ─── */
 
 export function Radar({ lang }: { lang: Lang }) {
@@ -492,14 +707,27 @@ export function Radar({ lang }: { lang: Lang }) {
   const [known, setKnown] = useState<string[]>([])
   const [attempt, setAttempt] = useState(0)
   const [now, setNow] = useState(() => Date.now())
-  const [pageUrl, setPageUrl] = useState(`${SITE}${RADAR_PATH[lang]}`)
+  const [shareReq, setShareReq] = useState<ShareRequest | null>(null)
+  const [toast, setToast] = useState(false)
+  const [focus, setFocus] = useState<{ top: number | null; trend: string | null }>({ top: null, trend: null })
+  // Lien profond à ouvrir une fois les données arrivées (?country=SN&top=2, #trend-…).
+  const deepLink = useRef<{ country: string | null; top: number | null; trend: string | null } | null>(null)
+  const player = useSoundPlayer()
   useReveal(`${lang}-${status}-${country}`)
 
   // Le pays de l'adresse (?country=SN), pour les liens partagés.
   useEffect(() => {
     document.documentElement.lang = lang
-    const wanted = new URLSearchParams(window.location.search).get('country')?.toUpperCase()
+    const params = new URLSearchParams(window.location.search)
+    const wanted = params.get('country')?.toUpperCase()
     if (wanted && isRadarCountry(wanted)) setCountry(wanted)
+    const top = Number(params.get('top'))
+    const hash = decodeURIComponent(window.location.hash.slice(1))
+    deepLink.current = {
+      country: wanted && isRadarCountry(wanted) ? wanted : RADAR_DEFAULT,
+      top: Number.isInteger(top) && top >= 1 && top <= 5 ? top : null,
+      trend: hash.startsWith('trend-') ? hash : null,
+    }
   }, [lang])
 
   useEffect(() => {
@@ -507,7 +735,6 @@ export function Radar({ lang }: { lang: Lang }) {
     if (country === RADAR_DEFAULT) url.searchParams.delete('country')
     else url.searchParams.set('country', country)
     window.history.replaceState(null, '', url.toString())
-    setPageUrl(`${SITE}${RADAR_PATH[lang]}${country === RADAR_DEFAULT ? '' : `?country=${country}`}`)
   }, [country, lang])
 
   useEffect(() => {
@@ -562,6 +789,55 @@ export function Radar({ lang }: { lang: Lang }) {
   const top: TopData | null = period === 'day' ? data?.top ?? null : periodTop?.key === `${country}:${period}` ? periodTop.top : data?.top ?? null
   const topLoading = period !== 'day' && periodTop?.key !== `${country}:${period}`
 
+  // Le lien profond : défiler jusqu'à la ligne du Top 5 ou à la tendance, et la mettre en valeur.
+  useEffect(() => {
+    const link = deepLink.current
+    if (!link || status !== 'ready' || !data || country !== link.country) return
+    deepLink.current = null
+    if (!link.top && !link.trend) return
+    const id = link.trend ?? `top-${link.top}`
+    const frame = window.requestAnimationFrame(() => {
+      const el = document.getElementById(id)
+      if (!el) return
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center', inline: 'center' })
+      setFocus({ top: link.trend ? null : link.top, trend: link.trend })
+    })
+    const clear = window.setTimeout(() => setFocus({ top: null, trend: null }), 6000)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(clear)
+    }
+  }, [status, data, country])
+
+  const openShare = useCallback((r: ShareRequest) => setShareReq(r), [])
+  const shared = useCallback(() => setToast(true), [])
+  const closeToast = useCallback(() => setToast(false), [])
+
+  const trendRequest = (trend: RadarTrend): ShareRequest => {
+    const text = trend[lang]
+    const where = isRadarCountry(country) ? COUNTRY_NAMES[lang][country].in : country
+    const items = trend.items.map((id) => byId.get(id)).filter((i): i is RadarItem => !!i)
+    return {
+      layout: 'trend',
+      spec: {
+        brand: t.shareKit.brand,
+        kicker: t.shareKit.trendLabel,
+        country: countryName(country, lang),
+        date: dayLabel(data?.day, lang),
+        title: text.title,
+        body: text.why,
+        boxLabel: t.trend.format,
+        box: text.format,
+        thumbnail: safeUrl(items.find((i) => safeUrl(i.thumbnail))?.thumbnail ?? null),
+      },
+      text: t.shareKit.trendText(text.title, where),
+      country,
+      target: { trend: trend.key },
+      file: `stacbase-radar-${trendAnchor(trend.key)}-${country.toLowerCase()}-${data?.day ?? 'jour'}`,
+    }
+  }
+
   // « il y a … » reste juste sans recharger la page.
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 60_000)
@@ -589,9 +865,8 @@ export function Radar({ lang }: { lang: Lang }) {
       {t.cta.follow}
     </a>
   )
-  const share = encodeURIComponent(pageUrl)
-  const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${t.cta.shareText} ${pageUrl}`)}`
-  const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${share}`
+  const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${t.cta.shareText} ${radarShareUrl(lang, country, 'whatsapp')}`)}`
+  const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(radarShareUrl(lang, country, 'linkedin'))}`
 
   return (
     <div id='top' className={`${ui.theme} ${s.radar}`}>
@@ -707,13 +982,31 @@ export function Radar({ lang }: { lang: Lang }) {
 
         {status === 'ready' && data ? (
           <>
-            <Top5 top={top} period={period} onPeriod={setPeriod} country={country} lang={lang} pageUrl={pageUrl} loading={topLoading} />
+            <Top5
+              top={top}
+              period={period}
+              onPeriod={setPeriod}
+              country={country}
+              lang={lang}
+              loading={topLoading}
+              day={data.day}
+              onShare={openShare}
+              focus={focus.top}
+              brief={<BriefShare data={data} lang={lang} onShared={shared} />}
+            />
 
             {data.trends.length > 0 ? (
               <Rail id='tendances' title={t.sections.trends[0]} lead={t.sections.trends[1]} lang={lang} width='min(84vw, 360px)'>
                 {data.trends.map((trend, i) => (
                   <li key={trend.key}>
-                    <TrendCard trend={trend} byId={byId} lang={lang} index={i} />
+                    <TrendCard
+                      trend={trend}
+                      byId={byId}
+                      lang={lang}
+                      index={i}
+                      onShare={() => openShare(trendRequest(trend))}
+                      focus={focus.trend === trendAnchor(trend.key)}
+                    />
                   </li>
                 ))}
               </Rail>
@@ -739,7 +1032,7 @@ export function Radar({ lang }: { lang: Lang }) {
             {data.sounds.length > 0 ? (
               <Rail id='sons' title={t.sections.sounds[0]} lead={t.sections.sounds[1]} lang={lang} width='min(84vw, 340px)'>
                 {data.sounds.slice(0, 10).map((item, i) => (
-                  <li key={item.id}>
+                  <li key={item.id} className={s.soundItem}>
                     <Out href={item.url} className={s.sound} label={`${item.label} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
                       <span className={s.rank}>{String(i + 1).padStart(2, '0')}</span>
                       <span className={s.wave} aria-hidden>
@@ -756,6 +1049,7 @@ export function Radar({ lang }: { lang: Lang }) {
                         </small>
                       </span>
                     </Out>
+                    <SoundButton item={item} player={player} lang={lang} />
                   </li>
                 ))}
               </Rail>
@@ -866,6 +1160,18 @@ export function Radar({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
+
+      {shareReq ? (
+        <RadarShare
+          request={shareReq}
+          lang={lang}
+          onClose={(done) => {
+            setShareReq(null)
+            if (done) setToast(true)
+          }}
+        />
+      ) : null}
+      {toast ? <Toast lang={lang} onClose={closeToast} /> : null}
 
       <footer className={`${ui.wrap} ${ui.footer}`}>
         <a href='/' className={ui.brand}>
