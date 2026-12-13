@@ -1,10 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { LANGS, LINKS, type Lang } from '@/lib/copy'
 import {
-  PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_EXAMPLES, RADAR_PATH,
-  type Metrics, type Platform, type RadarData, type RadarItem, type RadarTrend,
+  COUNTRY_NAMES, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_EXAMPLES, RADAR_PATH, isRadarCountry,
+  type Metrics, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type TopData,
+  type TopEntry, type TopPeriod,
 } from '@/lib/radar'
 import { LinkedInIcon } from '../site/icons'
 import { useReveal, Words } from '../site/motion'
@@ -23,6 +24,7 @@ const compact = (n: number, lang: Lang) =>
   new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n)
 
 function countryName(code: string, lang: Lang): string {
+  if (isRadarCountry(code)) return COUNTRY_NAMES[lang][code].name
   try {
     return new Intl.DisplayNames([lang], { type: 'region' }).of(code) ?? code
   } catch {
@@ -171,18 +173,234 @@ function Ticker({ items, lang }: { items: RadarItem[]; lang: Lang }) {
 
 /* ─── Sections ─── */
 
-function Section({ id, title, lead, children }: { id: string; title: string; lead: string; children: ReactNode }) {
+/**
+ * Un carrousel horizontal compact : défilement accroché (scroll-snap), flèches
+ * précédent / suivant, clavier (← → Début Fin) sur la piste. Sans bibliothèque.
+ */
+function Rail({ id, title, lead, lang, width, children }: { id: string; title: string; lead: string; lang: Lang; width: string; children: ReactNode }) {
+  const t = RADAR[lang].rail
+  const track = useRef<HTMLUListElement>(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const update = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
+  }, [])
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [update, children])
+  const go = (dir: 1 | -1) => {
+    const el = track.current
+    if (!el) return
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollBy({ left: dir * Math.max(240, el.clientWidth * 0.85), behavior: smooth ? 'smooth' : 'auto' })
+  }
+  const onKey = (e: KeyboardEvent<HTMLUListElement>) => {
+    const el = track.current
+    if (!el || e.target !== el) return
+    if (e.key === 'ArrowRight') go(1)
+    else if (e.key === 'ArrowLeft') go(-1)
+    else if (e.key === 'Home') el.scrollTo({ left: 0 })
+    else if (e.key === 'End') el.scrollTo({ left: el.scrollWidth })
+    else return
+    e.preventDefault()
+  }
   return (
-    <section id={id} className={`${ui.wrap} ${s.section}`} aria-labelledby={`${id}-title`}>
-      <header className={s.sectionHead}>
-        <h2 id={`${id}-title`} className={`${ui.h2} ${s.h2}`}>
-          <Words text={title} />
-        </h2>
-        <p className={ui.lead} data-reveal>
-          {lead}
-        </p>
+    <section id={id} className={`${ui.wrap} ${s.rail}`} aria-labelledby={`${id}-title`} aria-roledescription='carousel'>
+      <header className={s.railHead}>
+        <div>
+          <h2 id={`${id}-title`} className={s.railTitle}>
+            {title}
+          </h2>
+          <p>{lead}</p>
+        </div>
+        <div className={s.arrows}>
+          <button type='button' aria-controls={`${id}-track`} aria-label={`${t.prev} — ${title}`} disabled={edge.start} onClick={() => go(-1)}>
+            <svg aria-hidden width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+              <path d='m15 6-6 6 6 6' />
+            </svg>
+          </button>
+          <button type='button' aria-controls={`${id}-track`} aria-label={`${t.next} — ${title}`} disabled={edge.end} onClick={() => go(1)}>
+            <svg aria-hidden width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+              <path d='m9 6 6 6-6 6' />
+            </svg>
+          </button>
+        </div>
       </header>
-      {children}
+      <ul
+        id={`${id}-track`}
+        ref={track}
+        className={s.track}
+        style={{ '--w': width } as CSSProperties}
+        tabIndex={0}
+        aria-label={`${title} — ${t.hint}`}
+        onKeyDown={onKey}
+      >
+        {children}
+      </ul>
+    </section>
+  )
+}
+
+/* ─── Top 5 du jour ─── */
+
+function MovementChip({ movement, lang }: { movement: Movement | null; lang: Lang }) {
+  const t = RADAR[lang].top
+  if (!movement) return null
+  if (movement.kind === 'new') return <span className={s.move} data-dir='new'>{t.isNew}</span>
+  if (movement.kind === 'same') return <span className={s.move} data-dir='same' title={t.same}>=</span>
+  const up = movement.kind === 'up'
+  return (
+    <span className={s.move} data-dir={movement.kind} title={`${up ? t.up : t.down} ${movement.by}`}>
+      <span aria-hidden>{up ? '▲' : '▼'}</span>
+      {movement.by}
+      <span className={s.sr}> {up ? t.up : t.down} {movement.by}</span>
+    </span>
+  )
+}
+
+function ShareEntry({ entry, period, country, lang, pageUrl }: { entry: TopEntry; period: TopPeriod; country: string; lang: Lang; pageUrl: string }) {
+  const t = RADAR[lang].top
+  const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const where = isRadarCountry(country) ? COUNTRY_NAMES[lang][country].in : country
+  const url = `${pageUrl.split('#')[0]}#top5`
+  const text = t.shareText(entry.rank, period, where, entry.handle)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
+  return (
+    <div className={s.shareEntry}>
+      <button type='button' className={s.topBtn} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <svg aria-hidden width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+          <circle cx='18' cy='5' r='3' />
+          <circle cx='6' cy='12' r='3' />
+          <circle cx='18' cy='19' r='3' />
+          <path d='m8.6 13.5 6.8 4M15.4 6.5l-6.8 4' />
+        </svg>
+        {t.share}
+      </button>
+      {open ? (
+        <div className={s.shareMenu}>
+          <a href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`} target='_blank' rel='noopener noreferrer'>
+            WhatsApp
+          </a>
+          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target='_blank' rel='noopener noreferrer'>
+            LinkedIn
+          </a>
+          <button type='button' onClick={copy}>
+            {copied ? t.copied : t.copy}
+          </button>
+          <span className={s.sr} aria-live='polite'>
+            {copied ? t.copied : ''}
+          </span>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function Top5({
+  top, period, onPeriod, country, lang, pageUrl, loading,
+}: { top: TopData | null; period: TopPeriod; onPeriod: (p: TopPeriod) => void; country: string; lang: Lang; pageUrl: string; loading: boolean }) {
+  const t = RADAR[lang].top
+  const m = t.metrics
+  const periods = (top?.availablePeriods ?? []).filter((p) => p !== 'day')
+  const entries = top?.entries.slice(0, 5) ?? []
+  return (
+    <section id='top5' className={`${ui.wrap} ${s.topWrap}`} aria-labelledby='top5-title'>
+      <div className={s.topCard} aria-busy={loading || undefined}>
+        <header className={s.topHead}>
+          <div>
+            <span className={s.topKicker}>
+              <i aria-hidden />
+              {countryName(country, lang)}
+            </span>
+            <h2 id='top5-title'>{t.titles[period]}</h2>
+            <p>{t.lead}</p>
+          </div>
+          {periods.length > 0 ? (
+            <div className={s.tabs} role='group' aria-label={t.periodLabel}>
+              {(['day', ...periods] as TopPeriod[]).map((p) => (
+                <button key={p} type='button' aria-pressed={period === p} onClick={() => onPeriod(p)}>
+                  {t.periods[p]}
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </header>
+        {entries.length === 0 ? (
+          <p className={s.topEmpty}>{t.empty}</p>
+        ) : (
+          <ol className={s.topList}>
+            {entries.map((e) => {
+              const handle = e.handle.replace(/^@/, '')
+              const avatar = safeUrl(e.avatar)
+              const link = safeUrl(e.url)
+              return (
+                <li key={e.id} className={s.topRow} data-rank={e.rank}>
+                  <span className={s.topRank}>#{e.rank}</span>
+                  <span className={s.avatar} data-p={e.platform}>
+                    {avatar ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={avatar}
+                        alt=''
+                        loading='lazy'
+                        referrerPolicy='no-referrer'
+                        onError={(ev) => {
+                          ev.currentTarget.style.display = 'none'
+                        }}
+                      />
+                    ) : null}
+                    <span aria-hidden>{handle.slice(0, 1).toUpperCase()}</span>
+                  </span>
+                  <span className={s.topWho}>
+                    <b>@{handle}</b>
+                    <small>
+                      <PlatformIcon platform={e.platform} size={13} />
+                      {PLATFORM_NAMES[e.platform]}
+                      {e.category ? ` · ${e.category}` : ''}
+                    </small>
+                  </span>
+                  <MovementChip movement={e.movement} lang={lang} />
+                  <dl className={s.topMetrics}>
+                    {(['likes', 'comments', 'shares', 'views'] as const).map((k) => (
+                      <div key={k}>
+                        <dt>{m[k]}</dt>
+                        <dd>{compact(e[k] ?? 0, lang)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <span className={s.topActions}>
+                    {link ? (
+                      <a href={link} className={s.topBtn} data-main target='_blank' rel='noopener noreferrer nofollow'>
+                        {t.view}
+                        <Arrow />
+                      </a>
+                    ) : null}
+                    <ShareEntry entry={e} period={period} country={country} lang={lang} pageUrl={pageUrl} />
+                  </span>
+                </li>
+              )
+            })}
+          </ol>
+        )}
+      </div>
     </section>
   )
 }
@@ -266,7 +484,9 @@ function Skeleton() {
 
 export function Radar({ lang }: { lang: Lang }) {
   const t = RADAR[lang]
-  const [country, setCountry] = useState<string>(RADAR_DEFAULT)
+  const [country, setCountry] = useState<RadarCountry>(RADAR_DEFAULT)
+  const [period, setPeriod] = useState<TopPeriod>('day')
+  const [periodTop, setPeriodTop] = useState<{ key: string; top: TopData | null } | null>(null)
   const [status, setStatus] = useState<Status>('loading')
   const [data, setData] = useState<RadarData | null>(null)
   const [known, setKnown] = useState<string[]>([])
@@ -279,7 +499,7 @@ export function Radar({ lang }: { lang: Lang }) {
   useEffect(() => {
     document.documentElement.lang = lang
     const wanted = new URLSearchParams(window.location.search).get('country')?.toUpperCase()
-    if (wanted && (RADAR_COUNTRIES as readonly string[]).includes(wanted)) setCountry(wanted)
+    if (wanted && isRadarCountry(wanted)) setCountry(wanted)
   }, [lang])
 
   useEffect(() => {
@@ -294,6 +514,8 @@ export function Radar({ lang }: { lang: Lang }) {
     const controller = new AbortController()
     setStatus('loading')
     setData(null)
+    setPeriod('day')
+    setPeriodTop(null)
     fetch(`${RADAR_API}?country=${encodeURIComponent(country)}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
       .then(async (res) => {
         if (res.status === 404) return setStatus('empty')
@@ -306,8 +528,9 @@ export function Radar({ lang }: { lang: Lang }) {
           ...value,
           countries: Array.isArray(value.countries) ? value.countries : [],
           hashtags: list('hashtags'), sounds: list('sounds'), videos: list('videos'), posts: list('posts'), creators: list('creators'),
+          top: value.top && Array.isArray(value.top.entries) ? { ...value.top, availablePeriods: Array.isArray(value.top.availablePeriods) ? value.top.availablePeriods : [] } : null,
         }
-        const nothing = !clean.trends.length && !clean.hashtags.length && !clean.sounds.length && !clean.videos.length && !clean.posts.length && !clean.creators.length
+        const nothing = !clean.top?.entries.length && !clean.trends.length && !clean.hashtags.length && !clean.sounds.length && !clean.videos.length && !clean.posts.length && !clean.creators.length
         setKnown(clean.countries)
         setData(clean)
         setStatus(nothing ? 'empty' : 'ready')
@@ -317,6 +540,27 @@ export function Radar({ lang }: { lang: Lang }) {
       })
     return () => controller.abort()
   }, [country, attempt])
+
+  // Semaine / mois : seul le classement est relu (l'API le calcule depuis les classements du jour gardés).
+  useEffect(() => {
+    if (period === 'day') return
+    const controller = new AbortController()
+    const key = `${country}:${period}`
+    fetch(`${RADAR_API}?country=${encodeURIComponent(country)}&period=${period}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
+      .then(async (res) => {
+        if (!res.ok) return setPeriodTop({ key, top: null })
+        const body = await res.json()
+        const value = (body && typeof body === 'object' && 'data' in body ? body.data : body) as RadarData | null
+        setPeriodTop({ key, top: value?.top && Array.isArray(value.top.entries) ? value.top : null })
+      })
+      .catch((err: unknown) => {
+        if ((err as Error)?.name !== 'AbortError') setPeriodTop({ key, top: null })
+      })
+    return () => controller.abort()
+  }, [country, period])
+
+  const top: TopData | null = period === 'day' ? data?.top ?? null : periodTop?.key === `${country}:${period}` ? periodTop.top : data?.top ?? null
+  const topLoading = period !== 'day' && periodTop?.key !== `${country}:${period}`
 
   // « il y a … » reste juste sans recharger la page.
   useEffect(() => {
@@ -336,8 +580,8 @@ export function Radar({ lang }: { lang: Lang }) {
   )
   const media = useMemo(() => (data ? [...data.videos, ...data.posts].sort((a, b) => (b.metrics.views ?? 0) - (a.metrics.views ?? 0) || a.rank - b.rank).slice(0, 12) : []), [data])
 
-  const pick = useCallback((code: string) => setCountry(code), [])
-  const label = (code: string) => (code === 'US' ? t.countries.world : countryName(code, lang))
+  const pick = useCallback((code: RadarCountry) => setCountry(code), [])
+  const label = (code: string) => countryName(code, lang)
 
   const brand = 'stacbase'
   const cta = (
@@ -395,8 +639,8 @@ export function Radar({ lang }: { lang: Lang }) {
                     {t.cta.follow}
                     <Arrow />
                   </a>
-                  <a href='#tendances' className={`${ui.btn} ${ui.btnLine}`}>
-                    {t.sections.trends[0]}
+                  <a href='#top5' className={`${ui.btn} ${ui.btnLine}`}>
+                    {t.top.title}
                   </a>
                 </div>
               </div>
@@ -414,11 +658,10 @@ export function Radar({ lang }: { lang: Lang }) {
                 type='button'
                 aria-pressed={country === code}
                 onClick={() => pick(code)}
-                title={code === 'US' ? t.countries.worldHint : undefined}
                 data-ready={known.includes(code) || undefined}
               >
                 <span className={s.code} aria-hidden>
-                  {code === 'US' ? '🌍' : code}
+                  {code}
                 </span>
                 {label(code)}
                 {known.includes(code) ? <span className={s.sr}> ({t.countries.ready})</span> : null}
@@ -462,134 +705,127 @@ export function Radar({ lang }: { lang: Lang }) {
 
         {status === 'ready' && data ? (
           <>
+            <Top5 top={top} period={period} onPeriod={setPeriod} country={country} lang={lang} pageUrl={pageUrl} loading={topLoading} />
+
             {data.trends.length > 0 ? (
-              <Section id='tendances' title={t.sections.trends[0]} lead={t.sections.trends[1]}>
-                <div className={s.trends}>
-                  {data.trends.map((trend, i) => (
-                    <TrendCard key={trend.key} trend={trend} byId={byId} lang={lang} index={i} />
-                  ))}
-                </div>
-              </Section>
+              <Rail id='tendances' title={t.sections.trends[0]} lead={t.sections.trends[1]} lang={lang} width='min(84vw, 360px)'>
+                {data.trends.map((trend, i) => (
+                  <li key={trend.key}>
+                    <TrendCard trend={trend} byId={byId} lang={lang} index={i} />
+                  </li>
+                ))}
+              </Rail>
             ) : null}
 
             {rising.length > 0 ? (
-              <Section id='hashtags' title={t.sections.hashtags[0]} lead={t.sections.hashtags[1]}>
-                <ol className={s.tags}>
-                  {rising.slice(0, 16).map((item, i) => (
-                    <li key={item.id} data-reveal style={{ '--d': `${(i % 4) * 60}ms` } as CSSProperties}>
-                      <Out href={item.url} className={s.tagCard} label={`${item.label} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
-                        <span className={s.tagTop}>
-                          <PlatformIcon platform={item.platform} size={14} />
-                          <b>{item.label.startsWith('#') ? item.label : `#${item.label}`}</b>
-                        </span>
-                        <Growth item={item} lang={lang} />
-                        {mainMetric(item.metrics, lang) ? <small>{mainMetric(item.metrics, lang)}</small> : null}
-                      </Out>
-                    </li>
-                  ))}
-                </ol>
-              </Section>
+              <Rail id='hashtags' title={t.sections.hashtags[0]} lead={t.sections.hashtags[1]} lang={lang} width='220px'>
+                {rising.slice(0, 16).map((item) => (
+                  <li key={item.id}>
+                    <Out href={item.url} className={s.tagCard} label={`${item.label} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
+                      <span className={s.tagTop}>
+                        <PlatformIcon platform={item.platform} size={14} />
+                        <b>{item.label.startsWith('#') ? item.label : `#${item.label}`}</b>
+                      </span>
+                      <Growth item={item} lang={lang} />
+                      {mainMetric(item.metrics, lang) ? <small>{mainMetric(item.metrics, lang)}</small> : null}
+                    </Out>
+                  </li>
+                ))}
+              </Rail>
             ) : null}
 
             {data.sounds.length > 0 ? (
-              <Section id='sons' title={t.sections.sounds[0]} lead={t.sections.sounds[1]}>
-                <ol className={s.sounds}>
-                  {data.sounds.slice(0, 10).map((item, i) => (
-                    <li key={item.id} data-reveal style={{ '--d': `${(i % 2) * 70}ms` } as CSSProperties}>
-                      <Out href={item.url} className={s.sound} label={`${item.label} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
-                        <span className={s.rank}>{String(i + 1).padStart(2, '0')}</span>
-                        <span className={s.wave} aria-hidden>
-                          <i />
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                        <span className={s.soundText}>
-                          <b>{item.label}</b>
-                          <small>
-                            {item.author ? `${t.by} ${item.author}` : PLATFORM_NAMES[item.platform]}
-                            {mainMetric(item.metrics, lang) ? ` · ${mainMetric(item.metrics, lang)}` : ''}
-                          </small>
-                        </span>
-                        <Growth item={item} lang={lang} />
-                      </Out>
-                    </li>
-                  ))}
-                </ol>
-              </Section>
+              <Rail id='sons' title={t.sections.sounds[0]} lead={t.sections.sounds[1]} lang={lang} width='min(84vw, 340px)'>
+                {data.sounds.slice(0, 10).map((item, i) => (
+                  <li key={item.id}>
+                    <Out href={item.url} className={s.sound} label={`${item.label} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
+                      <span className={s.rank}>{String(i + 1).padStart(2, '0')}</span>
+                      <span className={s.wave} aria-hidden>
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className={s.soundText}>
+                        <b>{item.label}</b>
+                        <small>
+                          {item.author ? `${t.by} ${item.author}` : PLATFORM_NAMES[item.platform]}
+                          {mainMetric(item.metrics, lang) ? ` · ${mainMetric(item.metrics, lang)}` : ''}
+                        </small>
+                      </span>
+                    </Out>
+                  </li>
+                ))}
+              </Rail>
             ) : null}
 
             {media.length > 0 ? (
-              <Section id='videos' title={t.sections.videos[0]} lead={t.sections.videos[1]}>
-                <ul className={s.media}>
-                  {media.map((item, i) => (
-                    <li key={item.id} data-reveal style={{ '--d': `${(i % 4) * 70}ms` } as CSSProperties}>
-                      <Out href={item.url} className={s.mediaCard} label={`${item.label} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
-                        <span className={s.thumb} data-p={item.platform}>
+              <Rail id='videos' title={t.sections.videos[0]} lead={t.sections.videos[1]} lang={lang} width='190px'>
+                {media.map((item) => (
+                  <li key={item.id}>
+                    <Out href={item.url} className={s.mediaCard} label={`${item.label} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
+                      <span className={s.thumb} data-p={item.platform}>
+                        {safeUrl(item.thumbnail) ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={safeUrl(item.thumbnail) as string}
+                            alt={item.label}
+                            loading='lazy'
+                            decoding='async'
+                            referrerPolicy='no-referrer'
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none'
+                            }}
+                          />
+                        ) : null}
+                        <span className={s.thumbIcon}>
+                          <PlatformIcon platform={item.platform} size={18} />
+                        </span>
+                        {mainMetric(item.metrics, lang) ? <span className={s.views}>{mainMetric(item.metrics, lang)}</span> : null}
+                      </span>
+                      <b>{item.label}</b>
+                      {item.handle ? <small>@{item.handle.replace(/^@/, '')}</small> : null}
+                    </Out>
+                  </li>
+                ))}
+              </Rail>
+            ) : null}
+
+            {data.creators.length > 0 ? (
+              <Rail id='createurs' title={t.sections.creators[0]} lead={t.sections.creators[1]} lang={lang} width='min(84vw, 300px)'>
+                {data.creators.slice(0, 12).map((item) => {
+                  const handle = (item.handle ?? item.label).replace(/^@/, '')
+                  return (
+                    <li key={item.id}>
+                      <Out href={item.url} className={s.creator} label={`@${handle} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
+                        <span className={s.avatar} data-p={item.platform}>
                           {safeUrl(item.thumbnail) ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
                               src={safeUrl(item.thumbnail) as string}
-                              alt={item.label}
+                              alt=''
                               loading='lazy'
-                              decoding='async'
                               referrerPolicy='no-referrer'
                               onError={(e) => {
                                 e.currentTarget.style.display = 'none'
                               }}
                             />
                           ) : null}
-                          <span className={s.thumbIcon}>
-                            <PlatformIcon platform={item.platform} size={18} />
-                          </span>
-                          {mainMetric(item.metrics, lang) ? <span className={s.views}>{mainMetric(item.metrics, lang)}</span> : null}
+                          <span aria-hidden>{handle.slice(0, 1).toUpperCase()}</span>
                         </span>
-                        <b>{item.label}</b>
-                        {item.handle ? <small>@{item.handle.replace(/^@/, '')}</small> : null}
+                        <span className={s.creatorText}>
+                          <b>@{handle}</b>
+                          <small>
+                            {PLATFORM_NAMES[item.platform]}
+                            {mainMetric(item.metrics, lang) ? ` · ${mainMetric(item.metrics, lang)}` : ''}
+                          </small>
+                        </span>
+                        <Growth item={item} lang={lang} />
                       </Out>
                     </li>
-                  ))}
-                </ul>
-              </Section>
-            ) : null}
-
-            {data.creators.length > 0 ? (
-              <Section id='createurs' title={t.sections.creators[0]} lead={t.sections.creators[1]}>
-                <ul className={s.creators}>
-                  {data.creators.slice(0, 12).map((item, i) => {
-                    const handle = (item.handle ?? item.label).replace(/^@/, '')
-                    return (
-                      <li key={item.id} data-reveal style={{ '--d': `${(i % 4) * 60}ms` } as CSSProperties}>
-                        <Out href={item.url} className={s.creator} label={`@${handle} — ${t.open} ${PLATFORM_NAMES[item.platform]}`}>
-                          <span className={s.avatar} data-p={item.platform}>
-                            {safeUrl(item.thumbnail) ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={safeUrl(item.thumbnail) as string}
-                                alt=''
-                                loading='lazy'
-                                referrerPolicy='no-referrer'
-                                onError={(e) => {
-                                  e.currentTarget.style.display = 'none'
-                                }}
-                              />
-                            ) : null}
-                            <span aria-hidden>{handle.slice(0, 1).toUpperCase()}</span>
-                          </span>
-                          <span className={s.creatorText}>
-                            <b>@{handle}</b>
-                            <small>
-                              {PLATFORM_NAMES[item.platform]}
-                              {mainMetric(item.metrics, lang) ? ` · ${mainMetric(item.metrics, lang)}` : ''}
-                            </small>
-                          </span>
-                          <Growth item={item} lang={lang} />
-                        </Out>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </Section>
+                  )
+                })}
+              </Rail>
             ) : null}
           </>
         ) : null}
