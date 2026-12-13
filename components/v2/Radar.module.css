@@ -300,7 +300,12 @@
   gap: 8px;
   overflow-x: auto;
   padding: 4px 2px 8px;
-  scrollbar-width: thin;
+  /* Barre des pays : défilement discret, sans barre visible (on glisse au doigt ou à la molette). */
+  scrollbar-width: none;
+}
+
+.countries::-webkit-scrollbar {
+  display: none;
 }
 
 .countries button {

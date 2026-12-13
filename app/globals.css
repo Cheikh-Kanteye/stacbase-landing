@@ -842,3 +842,30 @@ a.badge:hover {
   opacity: 0;
   pointer-events: none;
 }
+
+/* Barres de défilement aux couleurs de Stacbase : fines, arrondies, violettes. */
+html {
+  scrollbar-color: var(--violet) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--violet) 70%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet-strong);
+  background-clip: padding-box;
+}
