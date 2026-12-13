@@ -25,8 +25,17 @@ export function useReveal(dep?: unknown) {
       },
       { threshold: 0.14, rootMargin: '0px 0px -6% 0px' },
     )
-    document.querySelectorAll('[data-reveal]:not(.is-in), .words:not(.is-in)').forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    const pending = document.querySelectorAll('[data-reveal]:not(.is-in), .words:not(.is-in)')
+    pending.forEach((el) => io.observe(el))
+    // Filet de sécurité : rien ne doit rester invisible (capture pleine page, robots, onglet en
+    // arrière-plan) ; au bout de 2,5 s, tout ce qui n'est pas encore apparu s'affiche.
+    const safety = window.setTimeout(() => {
+      document.querySelectorAll('[data-reveal]:not(.is-in), .words:not(.is-in)').forEach((el) => el.classList.add('is-in'))
+    }, 2500)
+    return () => {
+      window.clearTimeout(safety)
+      io.disconnect()
+    }
   }, [dep])
 }
 
