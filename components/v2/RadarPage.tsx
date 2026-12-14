@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
 import type { Lang } from '@/lib/copy'
 import { RADAR_META, RADAR_PATH } from '@/lib/radar'
 import { Radar } from './Radar'
 
 const SITE = 'https://stacbase.com'
+
+// Police de la maquette du radar : Inter pour le texte (Space Grotesk pour les titres, déjà chargée par le site).
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
 
 /** Métadonnées d'une des deux versions : canonique, hreflang croisés, aperçu de partage. */
 export function radarMetadata(lang: Lang): Metadata {
@@ -31,5 +35,9 @@ export function radarMetadata(lang: Lang): Metadata {
 }
 
 export function RadarPage({ lang }: { lang: Lang }) {
-  return <Radar lang={lang} />
+  return (
+    <div className={inter.variable}>
+      <Radar lang={lang} />
+    </div>
+  )
 }
