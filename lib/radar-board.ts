@@ -59,6 +59,11 @@ export const BOARD = {
       best: 'meilleur créneau', now: 'maintenant',
       second: (slot: string) => `Deuxième créneau : ${slot}.`, avoid: (slot: string, x: number | null) => ` Évitez ${slot}${x ? `, l’engagement y est divisé par ${x}` : ''}.`,
       label: (slot: string) => `Courbe d’engagement par heure, pic ${slot}`,
+      nowBest: 'C’est le meilleur moment : publiez maintenant.',
+      wait: (h: number, slot: string) => `Meilleur créneau ${slot}, dans ${h} h.`,
+      vsBest: (pct: number) => `Maintenant : ${pct} % de l’engagement du pic.`,
+      tip: (slot: string, avg: string, n: number) => `${slot} · ${avg} interactions en moyenne · ${n} publication${n > 1 ? 's' : ''}`,
+      pick: 'Survolez la courbe pour voir chaque heure.',
     },
     cross: {
       title: 'Ce qui traverse les frontières', lead: 'Le parcours d’un hashtag d’un pays à l’autre, d’après nos relevés des 14 derniers jours', pick: 'Choisir un hashtag',
@@ -133,6 +138,11 @@ export const BOARD = {
       best: 'best slot', now: 'now',
       second: (slot: string) => `Second slot: ${slot}.`, avoid: (slot: string, x: number | null) => ` Avoid ${slot}${x ? `, engagement is ${x}× lower` : ''}.`,
       label: (slot: string) => `Engagement curve by hour, peak ${slot}`,
+      nowBest: 'This is the best time: post now.',
+      wait: (h: number, slot: string) => `Best slot ${slot}, in ${h} h.`,
+      vsBest: (pct: number) => `Right now: ${pct}% of peak engagement.`,
+      tip: (slot: string, avg: string, n: number) => `${slot} · ${avg} interactions on average · ${n} post${n > 1 ? 's' : ''}`,
+      pick: 'Hover the curve to see each hour.',
     },
     cross: {
       title: 'What crosses borders', lead: 'A hashtag’s path from one country to another, from our readings over the last 14 days', pick: 'Choose a hashtag',
@@ -305,6 +315,8 @@ export interface HourData {
   /** Combien de fois moins d'engagement dans le creux qu'au pic (arrondi), si ça a un sens. */
   ratio: number | null
   count: number
+  /** Publications lues par heure (avant lissage). */
+  perHour: number[]
 }
 
 /** Heure locale (0-23) d'une date ISO dans un fuseau. */
@@ -354,7 +366,7 @@ export function hourly(posts: Array<{ publishedAt?: string | null; interactions:
   }
   const lowAvg = low / 3
   const ratio = lowAvg > 0 ? Math.round(values[best] / lowAvg) : null
-  return { values, best, second, worst, ratio: ratio && ratio >= 2 ? ratio : null, count }
+  return { values, best, second, worst, ratio: ratio && ratio >= 2 ? ratio : null, count, perHour: cnt }
 }
 
 /** Engagement médian des vidéos TikTok (au moins 1 000 vues), et d'Instagram si possible ; `null` sous 5 vidéos. */
