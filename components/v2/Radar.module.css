@@ -2841,3 +2841,148 @@ div.radar :is(.h1, .h2, .h2s, .h2xs, .hourBest span, .actionRate, .tg, .sectionH
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
+/* ── Bento sans vide ─────────────────────────────────────────────────── */
+
+/* Une carte seule dans sa rangée prend toute la largeur (ex. hashtags sans courbe). */
+.rowWrap > :where(*) {
+  flex: 1 1 360px;
+}
+
+/* Idée du jour : les posts qui la prouvent remplissent la carte ; les boutons restent en bas. */
+.ideaProofs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ideaProofsTitle {
+  color: rgb(255 255 255 / 0.8);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ideaProofGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.ideaProof {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ideaProof small {
+  overflow: hidden;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ideaProofThumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.ideaProofThumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ideaProofText {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ideaBtns {
+  margin-top: auto;
+}
+
+/* Mur des mentions : il défile dans la hauteur de la rangée au lieu de la fixer. */
+.grid3b .wallWindow {
+  flex: 1;
+  height: auto;
+  min-height: 360px;
+  contain: size;
+}
+
+/* ── Filtre par industrie (au-dessus du pays) ────────────────────────── */
+
+.industryRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(23 17 42 / 0.04), 0 8px 24px rgb(23 17 42 / 0.06);
+  scrollbar-width: none;
+}
+
+.industryRow::-webkit-scrollbar {
+  display: none;
+}
+
+.industryRow .filterLabel {
+  flex: none;
+  margin-right: 6px;
+}
+
+.industryPill {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.industryPill small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.industryPill[aria-pressed='true'] {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+
+.industryPill[aria-pressed='true'] small {
+  color: rgb(255 255 255 / 0.7);
+}

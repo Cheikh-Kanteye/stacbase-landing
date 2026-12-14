@@ -159,6 +159,16 @@ export interface RadarData {
   series?: RadarSeries | null
   /** Hashtags du jour vus dans d'autres pays publics. */
   crossBorder?: CrossBorderTag[]
+  /** Secteur filtré (`industry=`), ou `null`. */
+  industry?: string | null
+  /** Les 11 secteurs et le nombre d'éléments du jour pour chacun ; absent avant l'API #322. */
+  industries?: RadarIndustry[]
+}
+
+export interface RadarIndustry {
+  key: string
+  label: { fr: string; en: string }
+  count: number
 }
 
 export interface RadarStats {

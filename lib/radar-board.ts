@@ -22,6 +22,7 @@ export const BOARD = {
     tickerLabel: 'Ce qui monte',
     isNew: 'nouveau',
     idea: {
+      proofs: 'Les posts sur lesquels l’idée s’appuie',
       tag: 'Idée du jour', linked: 'Liée à', safe: 'Sûr pour les marques', sensitive: 'Sujet sensible',
       format: 'Format', platforms: 'Plateformes', slot: 'Meilleur créneau', sector: 'Secteur', todo: 'À faire cette semaine :',
       copy: 'Copier le brief complet', copied: 'Brief copié', share: 'Partager l’idée',
@@ -77,6 +78,7 @@ export const BOARD = {
     cloud: { title: 'Hashtags en trend', when: 'Aujourd’hui', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Touchez un autre hashtag' },
     top: { title: 'Top 5 du jour', when: { day: 'Aujourd’hui', week: '7 jours', month: '30 jours' } as Record<TopPeriod, string>, see: 'Voir', foot: 'Classés par interactions (j’aime + commentaires + partages), créateurs et freelances seulement' },
     up: { title: 'Ça monte', all: 'Tout voir', less: 'Moins', filter: 'Filtrer', any: 'Tout', tags: 'Hashtags', sounds: 'Sons', videos: 'Vidéos', cols: ['#', 'Sujet', 'Plateforme', 'vs hier', 'Stade'] },
+    industry: { label: 'Industrie', all: 'Toutes' },
     waCard: { title: 'Le brief du jour sur WhatsApp', text: 'Envoyez le Top 5 et les tendances à votre équipe ou à vos clients, en un message.', cta: 'Partager sur WhatsApp' },
     summary: { tag: 'Hashtag qui monte', format: 'Format qui marche', hour: 'Meilleure heure', shortVideo: 'Vidéo courte' },
     sections: {
@@ -134,6 +136,7 @@ export const BOARD = {
     tickerLabel: 'Rising now',
     isNew: 'new',
     idea: {
+      proofs: 'The posts behind this idea',
       tag: 'Idea of the day', linked: 'Linked to', safe: 'Brand-safe', sensitive: 'Sensitive topic',
       format: 'Format', platforms: 'Platforms', slot: 'Best slot', sector: 'Sector', todo: 'To do this week:',
       copy: 'Copy the full brief', copied: 'Brief copied', share: 'Share the idea',
@@ -189,6 +192,7 @@ export const BOARD = {
     cloud: { title: 'Trending hashtags', when: 'Today', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Tap another hashtag' },
     top: { title: 'Today’s Top 5', when: { day: 'Today', week: '7 days', month: '30 days' } as Record<TopPeriod, string>, see: 'View', foot: 'Ranked by interactions (likes + comments + shares), creators and freelancers only' },
     up: { title: 'Rising', all: 'See all', less: 'Less', filter: 'Filter', any: 'All', tags: 'Hashtags', sounds: 'Sounds', videos: 'Videos', cols: ['#', 'Topic', 'Platform', 'vs yesterday', 'Stage'] },
+    industry: { label: 'Industry', all: 'All' },
     waCard: { title: 'Today’s brief on WhatsApp', text: 'Send the Top 5 and the trends to your team or your clients, in one message.', cta: 'Share on WhatsApp' },
     summary: { tag: 'Rising hashtag', format: 'Format that works', hour: 'Best hour', shortVideo: 'Short video' },
     sections: {

@@ -6,7 +6,7 @@ import { LANGS, LINKS, type Lang } from '@/lib/copy'
 import {
   COUNTRY_NAMES, COUNTRY_TZ, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_PATH, isRadarCountry, radarShareUrl,
   trendAnchor, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type TopData,
-  type TopEntry, type TopPeriod,
+  type TopEntry, type TopPeriod, type RadarIndustry,
 } from '@/lib/radar'
 import {
   BOARD, STAGE_STYLE, avatarColors, buildQuiz, compactNum, daysBetween, engagementBench, fmt, formatWord, hourSlot, hourly, initials,
@@ -448,6 +448,9 @@ export function Radar({ lang }: { lang: Lang }) {
   const t = RADAR[lang]
   const b = BOARD[lang]
   const [country, setCountry] = useState<RadarCountry>(RADAR_DEFAULT)
+  // Secteur filtré (null : tous) et la liste des secteurs, gardée pendant le rechargement.
+  const [industry, setIndustry] = useState<string | null>(null)
+  const [industries, setIndustries] = useState<RadarIndustry[]>([])
   const [heroPeriod, setHeroPeriod] = useState<HeroPeriod>('live')
   const period = HERO_TO_TOP[heroPeriod]
   const [periodTop, setPeriodTop] = useState<{ key: string; top: TopData | null } | null>(null)
@@ -504,7 +507,7 @@ export function Radar({ lang }: { lang: Lang }) {
     setHeroPeriod('live')
     setPeriodTop(null)
     setNewCount(null)
-    fetch(`${RADAR_API}?country=${encodeURIComponent(country)}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
+    fetch(`${RADAR_API}?country=${encodeURIComponent(country)}${industry ? `&industry=${encodeURIComponent(industry)}` : ''}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
       .then(async (res) => {
         if (res.status === 404) return setStatus('empty')
         if (!res.ok) return setStatus('error')
@@ -523,6 +526,7 @@ export function Radar({ lang }: { lang: Lang }) {
         }
         const nothing = !clean.top?.entries.length && !clean.trends.length && !clean.hashtags.length && !clean.sounds.length && !clean.videos.length && !clean.posts.length && !clean.creators.length
         setData(clean)
+        if (Array.isArray(value.industries)) setIndustries(value.industries.filter((x) => x && typeof x.key === 'string'))
         setStatus(nothing ? 'empty' : 'ready')
         if (!nothing) setNewCount(newSinceVisit(country, [...clean.hashtags, ...clean.sounds, ...clean.videos, ...clean.posts, ...clean.creators].map((i) => i.id)))
       })
@@ -530,14 +534,14 @@ export function Radar({ lang }: { lang: Lang }) {
         if ((err as Error)?.name !== 'AbortError') setStatus('error')
       })
     return () => controller.abort()
-  }, [country, attempt])
+  }, [country, attempt, industry])
 
   // Semaine / mois : seul le classement est relu (l'API le calcule depuis les classements du jour gardés).
   useEffect(() => {
     if (period === 'day') return
     const controller = new AbortController()
     const key = `${country}:${period}`
-    fetch(`${RADAR_API}?country=${encodeURIComponent(country)}&period=${period}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
+    fetch(`${RADAR_API}?country=${encodeURIComponent(country)}&period=${period}${industry ? `&industry=${encodeURIComponent(industry)}` : ''}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
       .then(async (res) => {
         if (!res.ok) return setPeriodTop({ key, top: null })
         const body = await readJson(res)
@@ -548,7 +552,7 @@ export function Radar({ lang }: { lang: Lang }) {
         if ((err as Error)?.name !== 'AbortError') setPeriodTop({ key, top: null })
       })
     return () => controller.abort()
-  }, [country, period])
+  }, [country, period, industry])
 
   const top: TopData | null = period === 'day' ? data?.top ?? null : periodTop?.key === `${country}:${period}` ? periodTop.top : data?.top ?? null
   const topLoading = period !== 'day' && periodTop?.key !== `${country}:${period}`
@@ -754,6 +758,22 @@ export function Radar({ lang }: { lang: Lang }) {
         {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
         <div className={s.stickyScope}>
           <div className={`${ui.wrap} ${s.bar}`}>
+            {industries.some((x) => x.count > 0) ? (
+              <div className={s.industryRow} role='group' aria-label={b.industry.label}>
+                <span className={s.filterLabel}>{b.industry.label}</span>
+                <button type='button' className={s.industryPill} aria-pressed={industry === null} onClick={() => setIndustry(null)}>
+                  {b.industry.all}
+                </button>
+                {industries
+                  .filter((x) => x.count > 0 || x.key === industry)
+                  .map((x) => (
+                    <button key={x.key} type='button' className={s.industryPill} aria-pressed={industry === x.key} onClick={() => setIndustry(x.key)}>
+                      {x.label[lang]}
+                      <small>{x.count}</small>
+                    </button>
+                  ))}
+              </div>
+            ) : null}
             <div className={s.filters}>
               <label className={s.filterField}>
                 <span className={s.filterLabel}>{t.countries.label}</span>
@@ -1263,12 +1283,14 @@ function ActionTarget({ data, lang, country, hours, media }: BoardProps) {
 }
 
 /* Idée du jour (jaune) : la première tendance sûre pour une marque. */
-function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
+function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, onPlay, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
   const b = BOARD[lang].idea
   const text = idea[lang]
   const [copied, setCopied] = useState(false)
   const items = trendItems(idea)
   const main = items[0]
+  // Les vidéos et publications sur lesquelles l'idée s'appuie : la preuve, jouable sur la page.
+  const proofs = items.filter((m) => m.type === 'video' || m.type === 'post').slice(0, 4)
   const growth = trendGrowth(idea)
   const format = formatWord(text.format, lang)
   const copy = async () => {
@@ -1332,6 +1354,31 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRe
         <p className={s.ideaTodo}>
           <b>{b.todo}</b> {text.format}
         </p>
+      ) : null}
+      {proofs.length > 0 ? (
+        <div className={s.ideaProofs}>
+          <span className={s.ideaProofsTitle}>{b.proofs}</span>
+          <div className={s.ideaProofGrid}>
+            {proofs.map((m) => (
+              <button key={m.id} type='button' className={s.ideaProof} onClick={() => onPlay(embedOf(m))}>
+                <span className={s.ideaProofThumb}>
+                  {safeUrl(m.thumbnail) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={safeUrl(m.thumbnail) as string} alt='' loading='lazy' decoding='async' referrerPolicy='no-referrer' />
+                  ) : null}
+                  <span className={s.videoPlay} aria-hidden>
+                    ▶
+                  </span>
+                </span>
+                <span className={s.ideaProofText}>{m.label}</span>
+                <small>
+                  {handleOf(m.handle) ?? PLATFORM_NAMES[m.platform]}
+                  {m.metrics.views ? ` · ${compactNum(m.metrics.views, lang)} ${RADAR[lang].metrics.views}` : ''}
+                </small>
+              </button>
+            ))}
+          </div>
+        </div>
       ) : null}
       <div className={s.ideaBtns}>
         <button type='button' className={`${ui.btn} ${ui.btnWhite} ${ui.btnSm}`} onClick={copy}>
