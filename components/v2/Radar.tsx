@@ -466,14 +466,16 @@ export function Radar({ lang }: { lang: Lang }) {
   const [active, setActive] = useState<string>('idee')
   // Ordre des pays tiré au hasard à chaque visite (après le rendu, pour garder la page statique identique).
   const [order, setOrder] = useState<readonly RadarCountry[]>(RADAR_COUNTRIES)
+  // Les pays proposés sont ceux que l'API lit (RADAR_PUBLIC_COUNTRIES) ; sinon la liste par défaut.
+  const [apiCountries, setApiCountries] = useState<RadarCountry[] | null>(null)
   useEffect(() => {
-    const list: RadarCountry[] = [...RADAR_COUNTRIES]
+    const list: RadarCountry[] = [...(apiCountries ?? RADAR_COUNTRIES)]
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1))
       ;[list[i], list[j]] = [list[j], list[i]]
     }
     setOrder(list)
-  }, [])
+  }, [apiCountries])
   const deepLink = useRef<{ country: string | null; top: number | null; trend: string | null } | null>(null)
   const player = useSoundPlayer()
   useReveal(`${lang}-${status}-${country}`)
@@ -526,6 +528,8 @@ export function Radar({ lang }: { lang: Lang }) {
         }
         const nothing = !clean.top?.entries.length && !clean.trends.length && !clean.hashtags.length && !clean.sounds.length && !clean.videos.length && !clean.posts.length && !clean.creators.length
         setData(clean)
+        const known = clean.countries.filter(isRadarCountry)
+        if (known.length) setApiCountries((prev) => (prev && prev.join() === known.join() ? prev : known))
         if (Array.isArray(value.industries)) setIndustries(value.industries.filter((x) => x && typeof x.key === 'string'))
         setStatus(nothing ? 'empty' : 'ready')
         if (!nothing) setNewCount(newSinceVisit(country, [...clean.hashtags, ...clean.sounds, ...clean.videos, ...clean.posts, ...clean.creators].map((i) => i.id)))
