@@ -80,6 +80,12 @@ export interface RadarItem {
   audioUrl?: string | null
   /** Sons : pochette. */
   cover?: string | null
+  /** Avatar public de l'auteur (publications, créateurs). */
+  avatar?: string | null
+  /** Publications et vidéos : date de publication (ISO) ; absente des anciennes réponses. */
+  publishedAt?: string | null
+  /** Publications et vidéos : format. */
+  format?: 'video' | 'reel' | 'carousel' | 'image' | null
 }
 
 export interface TrendText {
@@ -98,6 +104,8 @@ export interface RadarTrend {
   platforms: Platform[]
   /** Identifiants des éléments (`platform:type:key`). */
   items: string[]
+  /** Catégorie du lexique marketing. */
+  category?: string | null
 }
 
 export type TopPeriod = 'day' | 'week' | 'month'
@@ -119,6 +127,7 @@ export interface TopEntry {
   views: number
   interactions: number
   category: string | null
+  publishedAt?: string | null
   /** Par rapport à la veille (ou à la période décalée d'un jour) ; `null` : pas d'historique. */
   movement: Movement | null
 }
@@ -144,6 +153,38 @@ export interface RadarData {
   posts: RadarItem[]
   creators: RadarItem[]
   top: TopData | null
+  /** Publications lues / gardées par le filtre pays ; `null` pour les anciens relevés. */
+  stats?: RadarStats | null
+  /** Poids par jour sur 14 jours des hashtags et sons du jour ; `null` sans historique. */
+  series?: RadarSeries | null
+  /** Hashtags du jour vus dans d'autres pays publics. */
+  crossBorder?: CrossBorderTag[]
+}
+
+export interface RadarStats {
+  postsRead: number
+  postsKept: number
+  droppedOtherCountry: number
+  droppedOtherLanguage: number
+  droppedNoLocalSignal: number
+  brandPosts: number
+}
+
+export interface RadarSeries {
+  days: string[]
+  lines: Array<{ id: string; label: string; platform: Platform; type: ItemType; values: number[] }>
+}
+
+export interface CrossBorderTag {
+  key: string
+  label: string
+  stops: Array<{ country: string; firstDay: string; lastDay: string; weight: number }>
+}
+
+/** Fuseau de chaque pays : « Quand publier » se lit à l'heure locale. */
+export const COUNTRY_TZ: Record<RadarCountry, string> = {
+  SN: 'Africa/Dakar', CI: 'Africa/Abidjan', CM: 'Africa/Douala', GH: 'Africa/Accra', NG: 'Africa/Lagos', ZA: 'Africa/Johannesburg',
+  MA: 'Africa/Casablanca', KE: 'Africa/Nairobi', FR: 'Europe/Paris', PH: 'Asia/Manila', CA: 'America/Toronto',
 }
 
 export const PLATFORM_NAMES: Record<Platform, string> = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' }
