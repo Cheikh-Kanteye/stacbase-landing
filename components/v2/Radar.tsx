@@ -258,9 +258,9 @@ function SoundButton({ item, player, lang }: { item: RadarItem; player: ReturnTy
         <circle cx='18' cy='18' r={r} className={s.ringBack} />
         <circle cx='18' cy='18' r={r} className={s.ringFront} strokeDasharray={len} strokeDashoffset={len * (1 - (on ? player.progress : 0))} />
       </svg>
-      <span aria-hidden className={s.playIcon}>
-        {on ? '❚❚' : '▶'}
-      </span>
+      <svg aria-hidden viewBox='0 0 24 24' className={s.playIcon}>
+        {on ? <path d='M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' /> : <path d='M8.5 5.5v13l10-6.5z' />}
+      </svg>
     </button>
   )
 }

@@ -1765,7 +1765,13 @@
 
 .playIcon {
   position: relative;
-  font-size: 10px;
+  width: 14px;
+  height: 14px;
+  fill: #fff;
+}
+
+.play:hover:not([data-on]) {
+  background: var(--accent);
 }
 
 /* ── Créateurs (carrousel), chiffre, « on vous l'avait dit » ─────────── */
