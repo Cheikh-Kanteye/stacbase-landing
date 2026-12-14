@@ -68,6 +68,12 @@ const tagLabel = (label: string) => (label.startsWith('#') ? label : label)
 const dayLabel = (day: string | undefined, lang: Lang) =>
   new Date(`${day ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
 
+/** Lit la réponse JSON ; certaines légendes arrivent avec des émojis échappés en texte (« \\ud83d\\udcf1 ») : on les rétablit. */
+async function readJson(res: Response): Promise<unknown> {
+  const fix = (v: string) => (v.includes('\\u') ? v.replace(/\\u([0-9a-fA-F]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16))) : v)
+  return JSON.parse(await res.text(), (_k, v: unknown) => (typeof v === 'string' ? fix(v) : v))
+}
+
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Un nombre qui monte de 0 à sa valeur (1,4 s), sauf si l'animation est réduite. */
@@ -502,7 +508,7 @@ export function Radar({ lang }: { lang: Lang }) {
       .then(async (res) => {
         if (res.status === 404) return setStatus('empty')
         if (!res.ok) return setStatus('error')
-        const body = await res.json()
+        const body = await readJson(res)
         const value = (body && typeof body === 'object' && 'data' in body ? body.data : body) as RadarData | null
         if (!value || !Array.isArray(value.trends)) return setStatus('empty')
         const list = (key: keyof RadarData) => (Array.isArray(value[key]) ? (value[key] as RadarItem[]) : [])
@@ -534,7 +540,7 @@ export function Radar({ lang }: { lang: Lang }) {
     fetch(`${RADAR_API}?country=${encodeURIComponent(country)}&period=${period}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
       .then(async (res) => {
         if (!res.ok) return setPeriodTop({ key, top: null })
-        const body = await res.json()
+        const body = await readJson(res)
         const value = (body && typeof body === 'object' && 'data' in body ? body.data : body) as RadarData | null
         setPeriodTop({ key, top: value?.top && Array.isArray(value.top.entries) ? value.top : null })
       })
@@ -802,11 +808,7 @@ export function Radar({ lang }: { lang: Lang }) {
 
           <div className={`${ui.wrap} ${s.board}`}>
             {status === 'loading' ? (
-              <div className={s.skeleton} aria-hidden>
-                <i />
-                <i />
-                <i />
-              </div>
+              <RadarSkeleton />
             ) : null}
 
             {status === 'empty' || status === 'error' ? (
@@ -1540,13 +1542,19 @@ function Curve({ data, lang, curveLines }: BoardProps) {
 function Hours({ hours, lang, tz, now }: BoardProps & { hours: NonNullable<BoardProps['hours']> }) {
   const b = BOARD[lang].hour
   const max = Math.max(...hours.values, 1)
-  const hx = (i: number) => 10 + (i * 340) / 23
-  const hy = (v: number) => 130 - (v / max) * 115
-  const line = hours.values.map((v, i) => `${hx(i).toFixed(1)},${hy(v).toFixed(1)}`).join(' ')
-  const area = `M10 130 L${hours.values.map((v, i) => `${hx(i).toFixed(1)} ${hy(v).toFixed(1)}`).join(' L')} L350 130 Z`
+  // Le tracé s'étire en largeur (viewBox 0-230 × 0-100, sans garder les proportions) ; textes et points sont en HTML.
+  const x = (i: number) => (i * 230) / 23
+  const y = (v: number) => 100 - (v / max) * 92
+  const pct = (i: number) => (i * 100) / 23
+  const line = hours.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  const area = `M0 100 L${hours.values.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' L')} L230 100 Z`
   const hr = localHour(new Date(now).toISOString(), tz) ?? new Date(now).getHours()
+  const [sel, setSel] = useState<number | null>(null)
+  const cur = sel ?? hr
   const slot = (h: number) => hourSlot(h, lang)
   const worst = lang === 'fr' ? `${hours.worst} h – ${(hours.worst + 3) % 24} h` : `${hours.worst}:00 – ${(hours.worst + 3) % 24}:00`
+  const wait = (hours.best - hr + 24) % 24
+  const nowPct = Math.round((hours.values[hr] / max) * 100)
   return (
     <section id='quand-publier' aria-labelledby='hour' className={s.hours}>
       <div className={s.cardHead}>
@@ -1559,21 +1567,43 @@ function Hours({ hours, lang, tz, now }: BoardProps & { hours: NonNullable<Board
         <span>{slot(hours.best)}</span>
         <small>{b.best}</small>
       </div>
-      <svg viewBox='0 0 360 170' className={s.hourSvg} role='img' aria-label={b.label(slot(hours.best))}>
-        <path d='M10 130H350' stroke='rgb(255 255 255 / 0.16)' />
-        <path d={area} fill='#A78BFA' fillOpacity='.2' />
-        <polyline className={s.ln} points={line} fill='none' stroke='#C4B5FD' strokeWidth='2.5' strokeLinejoin='round' />
-        <path d={`M${hx(hr)} 10V130`} stroke='#fff' strokeDasharray='3 4' />
-        <circle cx={hx(hr)} cy={hy(hours.values[hr])} r='5' fill='#fff' />
-        <text x={hx(hr)} y='150' fontSize='11' fill='#fff' textAnchor='middle' className={s.svgText}>
-          {b.now}
-        </text>
-        {[0, 6, 12, 18].map((h) => (
-          <text key={h} x={hx(h)} y='166' fontSize='11' fill='rgb(255 255 255 / 0.55)' className={s.svgText}>
+      <p className={s.hourNow}>
+        {wait === 0 ? b.nowBest : `${b.wait(wait, slot(hours.best))} ${b.vsBest(nowPct)}`}
+      </p>
+      <div className={s.hourChart} onMouseLeave={() => setSel(null)}>
+        <svg viewBox='0 0 230 100' preserveAspectRatio='none' className={s.hourSvg} role='img' aria-label={b.label(slot(hours.best))}>
+          <path d='M0 100H230' stroke='rgb(255 255 255 / 0.16)' vectorEffect='non-scaling-stroke' />
+          <path d={area} fill='#A78BFA' fillOpacity='.2' />
+          <polyline className={s.ln} points={line} fill='none' stroke='#C4B5FD' strokeWidth='2' strokeLinejoin='round' vectorEffect='non-scaling-stroke' />
+        </svg>
+        <span className={s.hourNowLine} style={{ left: `${pct(hr)}%` }} aria-hidden>
+          <small>{b.now}</small>
+        </span>
+        <span className={s.hourDot} style={{ left: `${pct(cur)}%`, top: `${y(hours.values[cur])}%` }} aria-hidden />
+        <div className={s.hourHits}>
+          {hours.values.map((v, i) => (
+            <button
+              key={i}
+              type='button'
+              aria-label={b.tip(slot(i), compactNum(Math.round(v), lang), hours.perHour[i])}
+              aria-pressed={cur === i}
+              onMouseEnter={() => setSel(i)}
+              onFocus={() => setSel(i)}
+              onClick={() => setSel(i)}
+            />
+          ))}
+        </div>
+      </div>
+      <div className={s.hourAxis} aria-hidden>
+        {[0, 6, 12, 18, 23].map((h) => (
+          <span key={h} style={{ left: `${pct(h)}%` }}>
             {lang === 'fr' ? `${h} h` : `${h}:00`}
-          </text>
+          </span>
         ))}
-      </svg>
+      </div>
+      <p className={s.hourTip} aria-live='polite'>
+        {b.tip(slot(cur), compactNum(Math.round(hours.values[cur]), lang), hours.perHour[cur])}
+      </p>
       <p className={s.hourText}>
         {hours.second !== null ? b.second(slot(hours.second)) : ''}
         {b.avoid(worst, hours.ratio)}
@@ -1728,7 +1758,7 @@ function Cloud({ data, lang }: BoardProps) {
             className={s.tg}
             aria-pressed={sel === i}
             onClick={() => setSel(i)}
-            style={{ fontSize: `${Math.round(15 + Math.sqrt(weights[i] / max) * 25)}px`, color: CLOUD_COLORS[i % CLOUD_COLORS.length] }}
+            style={{ fontSize: `${Math.min(Math.round(15 + Math.sqrt(weights[i] / max) * 25), Math.max(15, Math.round(560 / tagLabel(h.label).length)))}px`, color: CLOUD_COLORS[i % CLOUD_COLORS.length] }}
           >
             {tagLabel(h.label)}
           </button>
@@ -2032,6 +2062,55 @@ function CountryBar({ order, country, lang, onPick }: { order: readonly RadarCou
           </button>
         </div>
       )}
+    </div>
+  )
+}
+
+/** Squelette de chargement : le même plan que la page (Idée du jour, vidéos, chiffres, trois colonnes). */
+function RadarSkeleton() {
+  const lines = (n: number) => Array.from({ length: n }, (_, i) => <i key={i} className={s.skLine} style={{ width: `${92 - i * 14}%` }} />)
+  return (
+    <div className={s.skeleton} aria-hidden>
+      <div className={s.skRow}>
+        <div className={`${s.skCard} ${s.skIdea}`}>
+          <i className={s.skPill} />
+          <i className={s.skTitle} />
+          {lines(3)}
+          <div className={s.skInline}>
+            <i className={s.skBtn} />
+            <i className={s.skBtn} />
+          </div>
+        </div>
+        <div className={s.skCard}>
+          <i className={s.skTitle} style={{ width: '55%' }} />
+          {lines(2)}
+          <i className={s.skBlock} />
+        </div>
+      </div>
+      <div className={s.skCard}>
+        <i className={s.skTitle} style={{ width: '30%' }} />
+        <div className={s.skVideos}>
+          {Array.from({ length: 6 }, (_, i) => (
+            <i key={i} className={s.skVideo} />
+          ))}
+        </div>
+      </div>
+      <div className={s.skKpis}>
+        {Array.from({ length: 3 }, (_, i) => (
+          <div key={i} className={s.skCard}>
+            {lines(1)}
+            <i className={s.skTitle} style={{ width: '30%' }} />
+          </div>
+        ))}
+      </div>
+      <div className={s.skKpis}>
+        {Array.from({ length: 3 }, (_, i) => (
+          <div key={i} className={s.skCard}>
+            <i className={s.skTitle} style={{ width: '50%' }} />
+            {lines(4)}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
