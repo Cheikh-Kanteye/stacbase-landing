@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { LANGS, LINKS, type Lang } from '@/lib/copy'
 import {
   COUNTRY_NAMES, COUNTRY_TZ, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_PATH, isRadarCountry, radarShareUrl,
@@ -15,6 +15,9 @@ import {
 import type { ShareRequest } from './RadarShare'
 import type { EmbedTarget } from './RadarEmbed'
 import shareCss from './RadarShare.module.css'
+import { useReveal, Words } from '../site/motion'
+import { Arrow, Dock, HeroHeader } from './Chrome'
+import ui from './ui.module.css'
 import s from './Radar.module.css'
 
 const APP = 'https://work.stacbase.com'
@@ -110,7 +113,7 @@ function PlatformIcon({ platform, size = 16 }: { platform: Platform; size?: numb
   )
 }
 
-const ShareGlyph = ({ color = '#3A3F4E' }: { color?: string }) => (
+const ShareGlyph = ({ color = 'currentColor' }: { color?: string }) => (
   <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke={color} strokeWidth='2' aria-hidden>
     <path d='M4 12v7h16v-7M12 3v12M7 8l5-5 5 5' />
   </svg>
@@ -314,7 +317,7 @@ function BriefShare({ data, lang, onShared }: { data: RadarData; lang: Lang; onS
   }
   return (
     <div className={s.briefShare}>
-      <button type='button' className={s.btnGhost} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <button type='button' className={`${ui.btn} ${ui.btnLine} ${s.btnXs}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <ShareGlyph />
         {t.brief.button}
       </button>
@@ -376,24 +379,24 @@ function MovementChip({ movement, lang }: { movement: Movement | null; lang: Lan
 /* ─── Hero : radar animé et bandeau ─── */
 
 const BLIPS = [
-  { cx: 212, cy: 78, r: 5, color: '#FFC93D', tx: 222, ty: 74, anchor: 'start', delay: '0s', ping: true, bright: true },
-  { cx: 96, cy: 112, r: 4, color: '#5C7CFF', tx: 88, ty: 100, anchor: 'end', delay: '.7s', ping: true, bright: false },
-  { cx: 196, cy: 204, r: 5, color: '#FF6A2B', tx: 196, ty: 226, anchor: 'middle', delay: '1.3s', ping: true, bright: true },
-  { cx: 84, cy: 206, r: 4, color: '#5C7CFF', tx: 84, ty: 226, anchor: 'middle', delay: '0s', ping: false, bright: false },
+  { cx: 212, cy: 78, r: 5, color: '#FFFFFF', tx: 222, ty: 74, anchor: 'start', delay: '0s', ping: true, bright: true },
+  { cx: 96, cy: 112, r: 4, color: '#C4B5FD', tx: 88, ty: 100, anchor: 'end', delay: '.7s', ping: true, bright: false },
+  { cx: 196, cy: 204, r: 5, color: '#A78BFA', tx: 196, ty: 226, anchor: 'middle', delay: '1.3s', ping: true, bright: true },
+  { cx: 84, cy: 206, r: 4, color: '#C4B5FD', tx: 84, ty: 226, anchor: 'middle', delay: '0s', ping: false, bright: false },
 ] as const
 
 function RadarScope({ labels, label }: { labels: string[]; label: string }) {
   const clip = (x: string) => (x.length > 18 ? `${x.slice(0, 17)}…` : x)
   return (
     <svg viewBox='0 0 300 300' className={s.scope} role='img' aria-label={labels.length ? `${label} : ${labels.join(', ')}` : label}>
-      <circle cx='150' cy='150' r='140' fill='#161A24' stroke='#2A2F3D' />
-      <circle cx='150' cy='150' r='100' fill='none' stroke='#2A2F3D' />
-      <circle cx='150' cy='150' r='60' fill='none' stroke='#2A2F3D' />
-      <circle cx='150' cy='150' r='20' fill='none' stroke='#2A2F3D' />
-      <path d='M150 10V290M10 150H290' stroke='#232836' />
+      <circle cx='150' cy='150' r='140' fill='rgb(23 17 42 / 0.55)' stroke='rgb(255 255 255 / 0.22)' />
+      <circle cx='150' cy='150' r='100' fill='none' stroke='rgb(255 255 255 / 0.16)' />
+      <circle cx='150' cy='150' r='60' fill='none' stroke='rgb(255 255 255 / 0.16)' />
+      <circle cx='150' cy='150' r='20' fill='none' stroke='rgb(255 255 255 / 0.16)' />
+      <path d='M150 10V290M10 150H290' stroke='rgb(255 255 255 / 0.1)' />
       <g className={s.sweep}>
-        <path d='M150 150 L150 10 A140 140 0 0 1 249 51 Z' fill='#FF6A2B' opacity='.16' />
-        <path d='M150 150 L150 10' stroke='#FF6A2B' strokeWidth='2' />
+        <path d='M150 150 L150 10 A140 140 0 0 1 249 51 Z' fill='#A78BFA' opacity='.22' />
+        <path d='M150 150 L150 10' stroke='#C4B5FD' strokeWidth='2' />
       </g>
       {labels.slice(0, 4).map((text, i) => {
         const b = BLIPS[i]
@@ -401,7 +404,7 @@ function RadarScope({ labels, label }: { labels: string[]; label: string }) {
           <g key={`${i}-${text}`}>
             {b.ping ? <circle className={s.ping} cx={b.cx} cy={b.cy} r={b.r + 1} fill={b.color} style={{ animationDelay: b.delay }} /> : null}
             <circle cx={b.cx} cy={b.cy} r={b.r} fill={b.color} />
-            <text x={b.tx} y={b.ty} fill={b.bright ? '#fff' : '#C9CDD9'} fontSize='11' className={s.svgText} textAnchor={b.anchor}>
+            <text x={b.tx} y={b.ty} fill={b.bright ? '#fff' : 'rgb(255 255 255 / 0.75)'} fontSize='11' className={s.svgText} textAnchor={b.anchor}>
               {clip(text)}
             </text>
           </g>
@@ -414,7 +417,7 @@ function RadarScope({ labels, label }: { labels: string[]; label: string }) {
 
 function Marquee({ items, lang }: { items: Array<{ id: string; label: string; growth: number | null }>; lang: Lang }) {
   if (items.length < 3) return null
-  const color = (g: number | null) => (g === null ? '#FFC93D' : g < 0 ? '#9AA1B5' : g >= 300 ? '#FF9A6B' : '#6EE7A0')
+  const color = (g: number | null) => (g === null ? '#C4B5FD' : g < 0 ? 'rgb(255 255 255 / 0.55)' : g >= 300 ? '#F0ABFC' : '#86EFAC')
   return (
     <div className={s.marquee}>
       <div className={s.mq} aria-hidden>
@@ -435,7 +438,7 @@ function Marquee({ items, lang }: { items: Array<{ id: string; label: string; gr
 type HeroPeriod = 'live' | 'd1' | 'd7' | 'd30'
 const HERO_TO_TOP: Record<HeroPeriod, TopPeriod> = { live: 'day', d1: 'day', d7: 'week', d30: 'month' }
 
-export function Radar({ lang, fontClass = '' }: { lang: Lang; fontClass?: string }) {
+export function Radar({ lang }: { lang: Lang }) {
   const t = RADAR[lang]
   const b = BOARD[lang]
   const [country, setCountry] = useState<RadarCountry>(RADAR_DEFAULT)
@@ -454,6 +457,7 @@ export function Radar({ lang, fontClass = '' }: { lang: Lang; fontClass?: string
   const [active, setActive] = useState<string>('idee')
   const deepLink = useRef<{ country: string | null; top: number | null; trend: string | null } | null>(null)
   const player = useSoundPlayer()
+  useReveal(`${lang}-${status}-${country}`)
 
   // Le pays et la cible de l'adresse (?country=SN&top=2, #trend-…), pour les liens partagés.
   useEffect(() => {
@@ -639,18 +643,6 @@ export function Radar({ lang, fontClass = '' }: { lang: Lang; fontClass?: string
     }
   }
 
-  const shareBrief = async () => {
-    if (!data) return
-    const text = briefText(data, lang, 'copy')
-    try {
-      if (typeof navigator.share === 'function') await navigator.share({ title: t.brief.title(countryName(country, lang), dayLabel(data.day, lang)), text })
-      else await navigator.clipboard.writeText(text)
-      setToast(true)
-    } catch {
-      /* partage annulé */
-    }
-  }
-
   const whatsappBrief = data ? `https://wa.me/?text=${encodeURIComponent(briefText(data, lang, 'whatsapp'))}` : `https://wa.me/?text=${encodeURIComponent(`${t.cta.shareText} ${radarShareUrl(lang, country, 'whatsapp')}`)}`
 
   /* ─── Rubriques présentes ─── */
@@ -688,86 +680,48 @@ export function Radar({ lang, fontClass = '' }: { lang: Lang; fontClass?: string
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, data])
 
+  const brand = 'stacbase'
+  const langSwitch = (
+    <div className={ui.lang} role='group' aria-label={t.langLabel}>
+      {LANGS.map((code) => (
+        <a key={code} href={RADAR_PATH[code]} hrefLang={code} lang={code} aria-current={lang === code ? 'true' : undefined}>
+          {code.toUpperCase()}
+        </a>
+      ))}
+    </div>
+  )
+
   return (
-    <div className={`${s.page} ${fontClass}`}>
-      <div className={s.shell}>
-        {/* ── Rail d'actions ─────────────────────────────────────────── */}
-        <nav aria-label={b.rail.label} className={s.rail}>
-          <a href='#hashtags' className={s.railBtn} aria-label={b.rail.search} title={b.rail.search}>
-            <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
-              <circle cx='11' cy='11' r='7' />
-              <path d='M20 20l-3.5-3.5' />
-            </svg>
+    <div id='top' className={`${ui.theme} ${s.radar}`}>
+      <Dock
+        brand={brand}
+        navLabel={t.navLabel}
+        links={t.nav}
+        menu={t.menu}
+        cta={
+          <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
+            {t.cta.follow}
           </a>
-          <a href={LINKS.signup} className={s.railBtn} data-pop aria-label={b.rail.follow} title={b.rail.follow}>
-            <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#11131A' strokeWidth='2.4' aria-hidden>
-              <path d='M12 5v14M5 12h14' />
-            </svg>
-          </a>
-          <a href='#top5' className={s.railBtn} aria-label={b.rail.watch} title={b.rail.watch}>
-            <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
-              <path d='M6 3h12v18l-6-4-6 4z' />
-            </svg>
-          </a>
-          <a href='#signaux' className={s.railBtn} aria-label={b.rail.alerts} title={b.rail.alerts}>
-            <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
-              <path d='M6 16V11a6 6 0 0112 0v5l2 2H4z' />
-              <path d='M10 21h4' />
-            </svg>
-            {newCount ? <span className={s.railDot} /> : null}
-          </a>
-          <span className={s.railSep} aria-hidden />
-          <button type='button' className={s.railBtn} aria-label={b.rail.share} title={b.rail.share} onClick={shareBrief} disabled={!data}>
-            <ShareGlyph color='#C9CDD9' />
-          </button>
-        </nav>
+        }
+      />
 
-        <div className={s.main}>
-          {/* ── En-tête ───────────────────────────────────────────────── */}
-          <header className={s.header}>
-            <a href={RADAR_PATH[lang]} className={s.logo}>
-              <span className={s.logoMark}>
-                <svg width='26' height='26' viewBox='0 0 30 30' aria-hidden>
-                  <circle cx='15' cy='15' r='12' fill='none' stroke='#5C7CFF' strokeWidth='2' />
-                  <circle cx='15' cy='15' r='6' fill='none' stroke='#5C7CFF' strokeWidth='2' opacity='.6' />
-                  <path d='M15 15 L25 9' stroke='#FF6A2B' strokeWidth='2.5' strokeLinecap='round' />
-                </svg>
-              </span>
-              <span className={s.logoText}>
-                <b>{b.logo[0]}</b>
-                <small>{b.logo[1]}</small>
-              </span>
-            </a>
-            {shown.length > 0 ? (
-              <nav aria-label={b.rubrics.label} className={s.rubrics}>
-                {shown.map(([id, label]) => (
-                  <a key={id} href={`#${id}`} className={s.pill} aria-current={active === id ? 'true' : undefined}>
-                    {label}
-                  </a>
-                ))}
-              </nav>
-            ) : null}
-            <div className={s.headActions}>
-              <label className={s.market}>
-                <span className={s.sr}>{b.market}</span>
-                <select value={country} onChange={(e) => isRadarCountry(e.target.value) && setCountry(e.target.value)}>
-                  {RADAR_COUNTRIES.map((code) => (
-                    <option key={code} value={code}>
-                      {countryName(code, lang)}
-                    </option>
-                  ))}
-                </select>
-                <span aria-hidden>▾</span>
-              </label>
-              <a href={whatsappBrief} target='_blank' rel='noopener noreferrer' className={s.waBtn} onClick={data ? shared : undefined}>
-                {b.whatsapp}
-              </a>
-            </div>
-          </header>
-
-          {/* ── Hero sombre ───────────────────────────────────────────── */}
-          <section aria-labelledby='hero' className={s.hero}>
-            <div className={s.heroGrid}>
+      <main>
+        {/* ── Hero : la photo du radar, comme les autres pages ─────────── */}
+        <div className={ui.heroWrap}>
+          <section className={`${ui.hero} ${s.hero}`} aria-labelledby='radar-title'>
+            <HeroHeader
+              brand={brand}
+              navLabel={t.navLabel}
+              links={t.nav}
+              menu={t.menu}
+              lang={langSwitch}
+              cta={
+                <a href={LINKS.login} className={`${ui.btn} ${ui.btnWhite} ${ui.btnSm}`}>
+                  {t.signIn}
+                </a>
+              }
+            />
+            <div className={s.heroBody}>
               <div className={s.heroText}>
                 <div className={s.heroChips}>
                   <span className={s.liveChip}>
@@ -776,12 +730,21 @@ export function Radar({ lang, fontClass = '' }: { lang: Lang; fontClass?: string
                   </span>
                   {newCount ? <span className={s.newChip}>{b.newSince(newCount)}</span> : null}
                 </div>
-                <h1 id='hero' className={s.h1}>
-                  {b.heroTitle[0]}
-                  <br />
-                  {b.heroTitle[1]}
+                <h1 id='radar-title' className={`${ui.h1} ${s.h1}`}>
+                  <Words text={t.hero.title} delay={120} />
                 </h1>
-                <p className={s.heroLead}>{b.heroLead}</p>
+                <p className={ui.heroLead} data-reveal style={{ '--d': '420ms' } as CSSProperties}>
+                  {t.hero.lead}
+                </p>
+                <div className={s.heroCta} data-reveal style={{ '--d': '560ms' } as CSSProperties}>
+                  <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop}`}>
+                    {t.cta.follow}
+                    <Arrow />
+                  </a>
+                  <a href='#top5' className={`${ui.btn} ${ui.btnLine}`}>
+                    {t.top.title}
+                  </a>
+                </div>
                 <div role='group' aria-label={b.periodLabel} className={s.periods}>
                   {(['live', 'd1', 'd7', 'd30'] as HeroPeriod[]).map((p) => {
                     const ok = HERO_TO_TOP[p] === 'day' || available.includes(HERO_TO_TOP[p])
@@ -801,98 +764,124 @@ export function Radar({ lang, fontClass = '' }: { lang: Lang; fontClass?: string
                   })}
                 </div>
               </div>
-              <div className={s.heroScope}>
-                <RadarScope labels={ready ? blipLabels : []} label={b.radarLabel} />
-              </div>
+              <RadarScope labels={ready ? blipLabels : []} label={b.radarLabel} />
             </div>
             {ready ? <Marquee items={ticker} lang={lang} /> : null}
           </section>
+        </div>
 
-          {status === 'loading' ? (
-            <div className={s.skeleton} aria-hidden>
-              <i />
-              <i />
-              <i />
-            </div>
-          ) : null}
-
-          {status === 'empty' || status === 'error' ? (
-            <section className={s.emptyCard} aria-labelledby='empty-title'>
-              <h2 id='empty-title'>{t.empty.title}</h2>
-              <p>{status === 'error' ? t.empty.error : t.empty.body}</p>
-              {status === 'error' ? (
-                <button type='button' className={s.btnInk} onClick={() => setAttempt((n) => n + 1)}>
-                  {t.empty.retry}
+        {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
+        <div className={s.stickyScope}>
+          <div className={`${ui.wrap} ${s.bar}`}>
+            <div className={s.countries} role='group' aria-label={t.countries.label}>
+              {RADAR_COUNTRIES.map((code) => (
+                <button key={code} type='button' aria-pressed={country === code} onClick={() => setCountry(code)}>
+                  <span className={s.code} aria-hidden>
+                    {code}
+                  </span>
+                  {countryName(code, lang)}
                 </button>
-              ) : null}
-            </section>
-          ) : null}
-
-          {ready && data ? (
-            <Board
-              data={data}
-              lang={lang}
-              country={country}
-              now={now}
-              idea={idea}
-              trendItems={trendItems}
-              trendGrowth={trendGrowth}
-              media={media}
-              rising={rising}
-              hours={hours}
-              tz={tz}
-              quiz={quiz}
-              bench={bench}
-              told={told}
-              curveLines={curveLines}
-              top={top}
-              topLoading={topLoading}
-              period={period}
-              onPeriod={(p) => setHeroPeriod(p === 'day' ? 'live' : p === 'week' ? 'd7' : 'd30')}
-              focus={focus}
-              player={player}
-              onPlay={play}
-              onShare={openShare}
-              onShared={shared}
-              trendRequest={trendRequest}
-            />
-          ) : null}
-
-          {/* ── Appel à l'action ─────────────────────────────────────── */}
-          <section className={s.cta} aria-labelledby='radar-cta'>
-            <div>
-              <h2 id='radar-cta'>{t.cta.title}</h2>
-              <p>{t.cta.lead}</p>
+              ))}
             </div>
-            <div className={s.ctaBtns}>
-              <a href={LINKS.signup} className={s.btnPop}>
+            {shown.length > 0 ? (
+              <div className={s.barRow}>
+                <nav aria-label={b.rubrics.label} className={s.rubrics}>
+                  {shown.map(([id, label]) => (
+                    <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+                <a href={whatsappBrief} target='_blank' rel='noopener noreferrer' className={`${ui.btn} ${ui.btnInk} ${s.btnXs}`} onClick={shared}>
+                  {b.whatsapp}
+                </a>
+              </div>
+            ) : null}
+          </div>
+
+          <div className={`${ui.wrap} ${s.board}`}>
+            {status === 'loading' ? (
+              <div className={s.skeleton} aria-hidden>
+                <i />
+                <i />
+                <i />
+              </div>
+            ) : null}
+
+            {status === 'empty' || status === 'error' ? (
+              <section className={s.emptyCard} aria-labelledby='empty-title'>
+                <h2 id='empty-title' className={s.h2}>
+                  {t.empty.title}
+                </h2>
+                <p>{status === 'error' ? t.empty.error : t.empty.body}</p>
+                {status === 'error' ? (
+                  <button type='button' className={`${ui.btn} ${ui.btnInk} ${ui.btnSm}`} onClick={() => setAttempt((n) => n + 1)}>
+                    {t.empty.retry}
+                  </button>
+                ) : null}
+              </section>
+            ) : null}
+
+            {ready && data ? (
+              <Board
+                data={data}
+                lang={lang}
+                country={country}
+                now={now}
+                idea={idea}
+                trendItems={trendItems}
+                trendGrowth={trendGrowth}
+                media={media}
+                rising={rising}
+                hours={hours}
+                tz={tz}
+                quiz={quiz}
+                bench={bench}
+                told={told}
+                curveLines={curveLines}
+                top={top}
+                topLoading={topLoading}
+                period={period}
+                onPeriod={(p) => setHeroPeriod(p === 'day' ? 'live' : p === 'week' ? 'd7' : 'd30')}
+                focus={focus}
+                player={player}
+                onPlay={play}
+                onShare={openShare}
+                onShared={shared}
+                trendRequest={trendRequest}
+              />
+            ) : null}
+          </div>
+        </div>
+
+        {/* ── Appel à l'action ─────────────────────────────────────────── */}
+        <div className={s.ctaWrap}>
+          <section className={s.cta} aria-labelledby='radar-cta'>
+            <h2 id='radar-cta'>
+              <Words text={t.cta.title} />
+            </h2>
+            <p data-reveal>{t.cta.lead}</p>
+            <div className={s.ctaBtns} data-reveal>
+              <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop}`}>
                 {t.cta.follow}
+                <Arrow />
               </a>
-              <a href={APP} className={s.btnLine}>
+              <a href={APP} className={`${ui.btn} ${ui.btnLine}`}>
                 {t.cta.discover}
               </a>
-              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(radarShareUrl(lang, country, 'linkedin'))}`} target='_blank' rel='noopener noreferrer' className={s.btnLine}>
+            </div>
+            <div className={s.share} data-reveal>
+              <span>{t.cta.share}</span>
+              <a href={whatsappBrief} target='_blank' rel='noopener noreferrer' className={s.shareBtn} onClick={data ? shared : undefined}>
+                WhatsApp
+              </a>
+              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(radarShareUrl(lang, country, 'linkedin'))}`} target='_blank' rel='noopener noreferrer' className={s.shareBtn}>
                 LinkedIn
               </a>
             </div>
           </section>
-
-          <footer className={s.footer}>
-            <a href='/' className={s.footBrand}>
-              stacbase
-            </a>
-            <span>{t.footer}</span>
-            <span className={s.langs} role='group' aria-label={t.langLabel}>
-              {LANGS.map((code) => (
-                <a key={code} href={RADAR_PATH[code]} hrefLang={code} lang={code} aria-current={lang === code ? 'true' : undefined}>
-                  {code.toUpperCase()}
-                </a>
-              ))}
-            </span>
-            <span>© {new Date().getFullYear()} Stacbase</span>
-          </footer>
         </div>
-      </div>
+      </main>
 
       {shareReq ? (
         <RadarShare
@@ -906,6 +895,21 @@ export function Radar({ lang, fontClass = '' }: { lang: Lang; fontClass?: string
       ) : null}
       {embed ? <RadarEmbed target={embed} lang={lang} onClose={() => setEmbed(null)} /> : null}
       {toast ? <Toast lang={lang} onClose={closeToast} /> : null}
+
+      <footer className={`${ui.wrap} ${ui.footer}`}>
+        <a href='/' className={ui.brand}>
+          {brand}
+        </a>
+        <span className={s.footNote}>{t.footer}</span>
+        <span className={s.langs} role='group' aria-label={t.langLabel}>
+          {LANGS.map((code) => (
+            <a key={code} href={RADAR_PATH[code]} hrefLang={code} lang={code} aria-current={lang === code ? 'true' : undefined}>
+              {code.toUpperCase()}
+            </a>
+          ))}
+        </span>
+        <span className={ui.footMeta}>© {new Date().getFullYear()} Stacbase</span>
+      </footer>
     </div>
   )
 }
@@ -985,7 +989,7 @@ function Board(p: BoardProps) {
             <h2 id='told'>{b.told.title}</h2>
             <p>{b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)}</p>
             <a
-              className={s.waBtn}
+              className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.start}`}
               href={`https://wa.me/?text=${encodeURIComponent(`${b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)} ${radarShareUrl(lang, p.country, 'whatsapp')}`)}`}
               target='_blank'
               rel='noopener noreferrer'
@@ -1023,7 +1027,7 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRe
       <span id={trendAnchor(idea.key)} className={s.anchor} />
       <div className={s.chipsRow}>
         <span className={s.ideaTag}>
-          <svg width='14' height='14' viewBox='0 0 24 24' fill='#FFC93D' aria-hidden>
+          <svg width='14' height='14' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
             <path d='M12 2l3 7 7 .6-5.3 4.6 1.6 7.1L12 17.6 5.7 21.3l1.6-7.1L2 9.6 9 9z' />
           </svg>
           {b.tag}
@@ -1072,10 +1076,10 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRe
         </p>
       ) : null}
       <div className={s.ideaBtns}>
-        <button type='button' className={s.btnInkLg} onClick={copy}>
+        <button type='button' className={`${ui.btn} ${ui.btnWhite} ${ui.btnSm}`} onClick={copy}>
           {copied ? b.copied : b.copy}
         </button>
-        <button type='button' className={s.btnOutline} onClick={() => onShare(trendRequest(idea))}>
+        <button type='button' className={`${ui.btn} ${ui.btnLine} ${ui.btnSm}`} onClick={() => onShare(trendRequest(idea))}>
           {b.share}
         </button>
         <span className={s.sr} aria-live='polite'>
@@ -1170,10 +1174,10 @@ function Inspiration({ data, lang, idea, trendItems, focus }: BoardProps) {
         ) : null}
       </div>
       <div className={s.museBtns}>
-        <button type='button' className={s.btnInkLg} onClick={() => { setIx((i) => i + 1); setFlip((f) => f + 1) }}>
+        <button type='button' className={`${ui.btn} ${ui.btnInk} ${ui.btnSm} ${s.grow}`} onClick={() => { setIx((i) => i + 1); setFlip((f) => f + 1) }}>
           {b.next}
         </button>
-        <button type='button' className={s.btnWhite} onClick={copy}>
+        <button type='button' className={`${ui.btn} ${ui.btnLine} ${ui.btnSm}`} onClick={copy}>
           {copied ? b.copied : b.copy}
         </button>
       </div>
@@ -1271,10 +1275,10 @@ function Signals({ data, lang, trendItems, trendGrowth, onShare, trendRequest }:
                 {g !== null ? <span className={s.bigNum}>{pctLabel(g, lang)}</span> : null}
                 <span className={s.sub}>{g !== null ? `${main?.label ?? ''} · ${b.sub}` : tr.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')}</span>
               </div>
-              {line ? <Spark values={line.values} color={i === 0 ? '#2B4BE0' : '#6B7BB3'} /> : null}
+              {line ? <Spark values={line.values} color={i === 0 ? '#5B2BE0' : '#A78BFA'} /> : null}
             </div>
             <div className={s.sigBtns}>
-              <button type='button' className={s.btnInk} aria-expanded={open === tr.key} onClick={() => setOpen(open === tr.key ? null : tr.key)}>
+              <button type='button' className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.grow}`} aria-expanded={open === tr.key} onClick={() => setOpen(open === tr.key ? null : tr.key)}>
                 {b.what}
               </button>
               <button type='button' className={s.iconBtn} aria-label={b.share} onClick={() => onShare(trendRequest(tr))}>
@@ -1426,7 +1430,7 @@ function Quiz({ quiz, lang, data }: BoardProps & { quiz: NonNullable<BoardProps[
   )
 }
 
-const CURVE_COLORS = [['#2B4BE0', '#2B4BE0'], ['#C2510C', '#C2510C'], ['#7B8AC2', '#4E5E99']] as const
+const CURVE_COLORS = [['#5B2BE0', '#5B2BE0'], ['#1A1523', '#1A1523'], ['#C084FC', '#9333EA']] as const
 
 /* Courbe des tendances : 14 jours, 3 lignes, celle qu'on met en avant. */
 function Curve({ data, lang, curveLines }: BoardProps) {
@@ -1481,7 +1485,7 @@ function Curve({ data, lang, curveLines }: BoardProps) {
         </div>
       </div>
       <svg viewBox='0 0 1000 300' className={s.curveSvg} role='img' aria-label={`${b.title} : ${curveLines.map((l) => l.label).join(', ')}`}>
-        <path d='M50 20H900M50 80H900M50 140H900M50 200H900M50 260H900' stroke='#EEEEF1' />
+        <path d='M50 20H900M50 80H900M50 140H900M50 200H900M50 260H900' stroke='#EDE7E0' />
         <text x='42' y='24' textAnchor='end' className={s.axis}>
           {compactNum(max, lang)}
         </text>
@@ -1496,7 +1500,7 @@ function Curve({ data, lang, curveLines }: BoardProps) {
             {shortDay(series.days[i], lang)}
           </text>
         ))}
-        <path d='M900 14V260' stroke='#11131A' strokeDasharray='4 4' />
+        <path d='M900 14V260' stroke='#1A1523' strokeDasharray='4 4' />
         <text x='900' y='288' textAnchor='middle' className={s.axisStrong}>
           {b.today}
         </text>
@@ -1553,16 +1557,16 @@ function Hours({ hours, lang, tz, now }: BoardProps & { hours: NonNullable<Board
         <small>{b.best}</small>
       </div>
       <svg viewBox='0 0 360 170' className={s.hourSvg} role='img' aria-label={b.label(slot(hours.best))}>
-        <path d='M10 130H350' stroke='#2A2F3D' />
-        <path d={area} fill='#FFC93D' fillOpacity='.14' />
-        <polyline className={s.ln} points={line} fill='none' stroke='#FFC93D' strokeWidth='2.5' strokeLinejoin='round' />
+        <path d='M10 130H350' stroke='rgb(255 255 255 / 0.16)' />
+        <path d={area} fill='#A78BFA' fillOpacity='.2' />
+        <polyline className={s.ln} points={line} fill='none' stroke='#C4B5FD' strokeWidth='2.5' strokeLinejoin='round' />
         <path d={`M${hx(hr)} 10V130`} stroke='#fff' strokeDasharray='3 4' />
         <circle cx={hx(hr)} cy={hy(hours.values[hr])} r='5' fill='#fff' />
         <text x={hx(hr)} y='150' fontSize='11' fill='#fff' textAnchor='middle' className={s.svgText}>
           {b.now}
         </text>
         {[0, 6, 12, 18].map((h) => (
-          <text key={h} x={hx(h)} y='166' fontSize='11' fill='#9AA1B5' className={s.svgText}>
+          <text key={h} x={hx(h)} y='166' fontSize='11' fill='rgb(255 255 255 / 0.55)' className={s.svgText}>
             {lang === 'fr' ? `${h} h` : `${h}:00`}
           </text>
         ))}
@@ -1694,7 +1698,7 @@ function Wall({ media, lang, onPlay }: BoardProps) {
   )
 }
 
-const CLOUD_COLORS = ['#2B4BE0', '#11131A', '#C2510C', '#2B4BE0', '#4E5E99', '#17703F', '#3A3F4E', '#8A4A00']
+const CLOUD_COLORS = ['#5B2BE0', '#1A1523', '#7C3AED', '#3E1BA8', '#5E5870', '#5B2BE0', '#3B3548', '#7C3AED']
 
 /* Hashtags en trend : la taille suit le poids du jour. */
 function Cloud({ data, lang }: BoardProps) {
@@ -1900,49 +1904,109 @@ function Rising({ rising, media, lang, player, onPlay }: BoardProps) {
   )
 }
 
-/* Creator Radar : les créateurs du jour (pages de marques écartées par l'API). */
+/**
+ * Carrousel compact des longues listes : piste sans barre de défilement visible,
+ * flèches précédent / suivant, clavier (← → Début Fin) sur la piste.
+ */
+function Carousel({ id, title, lang, children }: { id: string; title: string; lang: Lang; children: ReactNode }) {
+  const t = RADAR[lang].rail
+  const track = useRef<HTMLUListElement>(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const update = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
+  }, [])
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [update, children])
+  const go = (dir: 1 | -1) => {
+    const el = track.current
+    if (el) el.scrollBy({ left: dir * Math.max(200, el.clientWidth * 0.85), behavior: reducedMotion() ? 'auto' : 'smooth' })
+  }
+  const onKey = (e: KeyboardEvent<HTMLUListElement>) => {
+    const el = track.current
+    if (!el || e.target !== el) return
+    if (e.key === 'ArrowRight') go(1)
+    else if (e.key === 'ArrowLeft') go(-1)
+    else if (e.key === 'Home') el.scrollTo({ left: 0 })
+    else if (e.key === 'End') el.scrollTo({ left: el.scrollWidth })
+    else return
+    e.preventDefault()
+  }
+  const arrows = (
+    <div className={s.arrows}>
+      <button type='button' aria-controls={`${id}-track`} aria-label={`${t.prev} — ${title}`} disabled={edge.start} onClick={() => go(-1)}>
+        <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+          <path d='m15 6-6 6 6 6' />
+        </svg>
+      </button>
+      <button type='button' aria-controls={`${id}-track`} aria-label={`${t.next} — ${title}`} disabled={edge.end} onClick={() => go(1)}>
+        <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+          <path d='m9 6 6 6-6 6' />
+        </svg>
+      </button>
+    </div>
+  )
+  return (
+    <>
+      <div className={s.between}>
+        <h2 id={id} className={s.h2xs}>
+          {title}
+        </h2>
+        {edge.start && edge.end ? null : arrows}
+      </div>
+      <ul id={`${id}-track`} ref={track} className={s.slides} tabIndex={0} aria-roledescription='carousel' aria-label={`${title} — ${t.hint}`} onKeyDown={onKey}>
+        {children}
+      </ul>
+    </>
+  )
+}
+
+/* Creator Radar : les créateurs du jour (pages de marques écartées par l'API), en carrousel. */
 function Creators({ data, lang }: BoardProps) {
   const b = BOARD[lang].creators
-  const [all, setAll] = useState(false)
-  const list = [...data.creators].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
+  const list = [...data.creators].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank).slice(0, 10)
   return (
     <section id='createurs' aria-labelledby='creators' className={s.cardLg}>
-      <div className={s.between}>
-        <h2 id='creators' className={s.h2xs}>
-          {b.title}
-        </h2>
-        {list.length > 3 ? (
-          <button type='button' className={s.linkBtn} aria-expanded={all} onClick={() => setAll((x) => !x)}>
-            {all ? b.less : b.all}
-          </button>
-        ) : null}
-      </div>
-      {list.slice(0, all ? 10 : 3).map((c) => {
-        const handle = handleOf(c.handle ?? c.label) ?? c.label
-        const link = safeUrl(c.url)
-        const inner = (
-          <>
-            <Avatar handle={handle} src={c.avatar ?? c.thumbnail} size={40} />
-            <div className={s.creatorText}>
-              <b>{handle}</b>
-              <span className={s.sub}>
-                {PLATFORM_NAMES[c.platform]}
-                {c.metrics.followers ? ` · ${compactNum(c.metrics.followers, lang)} ${b.followers}` : ''}
-              </span>
-            </div>
-            <span className={s.creatorGrowth}>{c.growth === null ? RADAR[lang].isNew : pctLabel(c.growth, lang)}</span>
-          </>
-        )
-        return link ? (
-          <a key={c.id} href={link} target='_blank' rel='noopener noreferrer nofollow' className={s.creatorRow}>
-            {inner}
-          </a>
-        ) : (
-          <div key={c.id} className={s.creatorRow}>
-            {inner}
-          </div>
-        )
-      })}
+      <Carousel id='creators' title={b.title} lang={lang}>
+        {list.map((c) => {
+          const handle = handleOf(c.handle ?? c.label) ?? c.label
+          const link = safeUrl(c.url)
+          const inner = (
+            <>
+              <Avatar handle={handle} src={c.avatar ?? c.thumbnail} size={44} />
+              <div className={s.creatorText}>
+                <b>{handle}</b>
+                <span className={s.sub}>
+                  {PLATFORM_NAMES[c.platform]}
+                  {c.metrics.followers ? ` · ${compactNum(c.metrics.followers, lang)} ${b.followers}` : ''}
+                </span>
+              </div>
+              <span className={s.creatorGrowth}>{c.growth === null ? RADAR[lang].isNew : pctLabel(c.growth, lang)}</span>
+            </>
+          )
+          return (
+            <li key={c.id}>
+              {link ? (
+                <a href={link} target='_blank' rel='noopener noreferrer nofollow' className={s.creatorCard}>
+                  {inner}
+                </a>
+              ) : (
+                <div className={s.creatorCard}>{inner}</div>
+              )}
+            </li>
+          )
+        })}
+      </Carousel>
     </section>
   )
 }
@@ -1969,7 +2033,7 @@ function Bench({ bench, lang, country }: BoardProps & { bench: NonNullable<Board
       </h2>
       <span className={s.benchNum}>{pct(bench.tiktok)}</span>
       <p className={s.benchText}>{text}</p>
-      <button type='button' className={s.btnSmall} onClick={copy}>
+      <button type='button' className={`${ui.btn} ${ui.btnLine} ${s.btnXs} ${s.start}`} onClick={copy}>
         {copied ? b.copied : b.copy}
       </button>
     </section>

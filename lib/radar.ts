@@ -240,7 +240,7 @@ export const RADAR = {
     navLabel: 'Principal',
     menu: { open: 'Menu', close: 'Fermer le menu' },
     langLabel: 'Langue',
-    nav: [['#top5', 'Top 5'], ['#tendances', 'Tendances'], ['#hashtags', 'Hashtags'], ['#sons', 'Sons'], ['#videos', 'Vidéos'], ['#createurs', 'Créateurs']],
+    nav: [['#idee', 'Idée du jour'], ['#top5', 'Top 5'], ['#inspiration', 'Tendances'], ['#ca-monte', 'Ça monte'], ['#createurs', 'Créateurs']],
     signIn: 'Se connecter',
     hero: {
       tag: 'Radar social · gratuit',
@@ -358,7 +358,7 @@ export const RADAR = {
     navLabel: 'Main',
     menu: { open: 'Menu', close: 'Close the menu' },
     langLabel: 'Language',
-    nav: [['#top5', 'Top 5'], ['#tendances', 'Trends'], ['#hashtags', 'Hashtags'], ['#sons', 'Sounds'], ['#videos', 'Videos'], ['#createurs', 'Creators']],
+    nav: [['#idee', 'Idea of the day'], ['#top5', 'Top 5'], ['#inspiration', 'Trends'], ['#ca-monte', 'Rising'], ['#createurs', 'Creators']],
     signIn: 'Sign in',
     hero: {
       tag: 'Social radar · free',

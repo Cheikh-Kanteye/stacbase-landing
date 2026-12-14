@@ -11,15 +11,10 @@ import type { Platform, RadarItem, RadarSeries, Stage, TopPeriod } from './radar
 
 export const BOARD = {
   fr: {
-    rail: { label: 'Actions rapides', search: 'Chercher un hashtag', follow: 'Suivre ma marque — 2 $/mois', watch: 'Top 5 du jour', alerts: 'Signaux à ne pas rater', share: 'Partager le brief' },
-    logo: ['radar social', 'par Stacbase'],
     rubrics: { label: 'Rubriques', idea: 'Brief du jour', up: 'Ça monte', formats: 'Formats', brands: 'Mentions', creators: 'Créateurs', map: 'Carte', bench: 'Benchmarks', calendar: 'Calendrier' },
-    market: 'Choisir un marché',
     whatsapp: 'Brief sur WhatsApp',
     live: 'Live · mis à jour',
     newSince: (n: number) => `${n} nouveau${n > 1 ? 'x' : ''} depuis votre visite`,
-    heroTitle: ['Ce qui fait parler', 'aujourd’hui.'],
-    heroLead: 'Les tendances qui montent, les créateurs qui cartonnent, et quoi publier. En 3 minutes, sans inscription.',
     periodLabel: 'Période',
     periods: { live: '● Live', d1: '24 h', d7: '7 j', d30: '30 j' },
     periodSoon: 'Disponible après assez de jours de relevés',
@@ -89,15 +84,10 @@ export const BOARD = {
     soundOnly: 'Écouter',
   },
   en: {
-    rail: { label: 'Quick actions', search: 'Find a hashtag', follow: 'Track my brand — $2/month', watch: 'Today’s Top 5', alerts: 'Signals not to miss', share: 'Share the brief' },
-    logo: ['social radar', 'by Stacbase'],
     rubrics: { label: 'Sections', idea: 'Daily brief', up: 'Rising', formats: 'Formats', brands: 'Mentions', creators: 'Creators', map: 'Map', bench: 'Benchmarks', calendar: 'Calendar' },
-    market: 'Choose a market',
     whatsapp: 'Brief on WhatsApp',
     live: 'Live · updated',
     newSince: (n: number) => `${n} new since your last visit`,
-    heroTitle: ['What people are', 'talking about today.'],
-    heroLead: 'The rising trends, the creators who are winning, and what to post. In 3 minutes, no sign-up.',
     periodLabel: 'Period',
     periods: { live: '● Live', d1: '24 h', d7: '7 d', d30: '30 d' },
     periodSoon: 'Available once enough days are recorded',
@@ -201,7 +191,7 @@ export function initials(handle: string): string {
 }
 
 /** Une paire de couleurs (fond, texte) de la palette, stable pour un même pseudo. */
-const AVATARS: Array<[string, string]> = [['#E9EDFF', '#2B4BE0'], ['#FFF2D6', '#8A4A00'], ['#EEF0F6', '#3B4A7A'], ['#E3F5EA', '#17703F'], ['#FFC93D', '#11131A'], ['#11131A', '#FFFFFF']]
+const AVATARS: Array<[string, string]> = [['#EDE7FE', '#5B2BE0'], ['#F2ECE6', '#3B3548'], ['#E7E1DA', '#1A1523'], ['#E3F5EA', '#17703F'], ['#5B2BE0', '#FFFFFF'], ['#1A1523', '#FFFFFF']]
 export function avatarColors(seed: string): [string, string] {
   let h = 0
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
@@ -420,8 +410,8 @@ export function quizStreak(day: string, answered: boolean): number {
 }
 
 export const STAGE_STYLE: Record<Stage, { bg: string; fg: string }> = {
-  emerging: { bg: '#EEF0F6', fg: '#3B4A7A' },
-  accelerating: { bg: '#E9EDFF', fg: '#2B4BE0' },
-  peak: { bg: '#C2510C', fg: '#FFFFFF' },
-  declining: { bg: '#F0F0F3', fg: '#5C6275' },
+  emerging: { bg: '#F2ECE6', fg: '#3B3548' },
+  accelerating: { bg: '#EDE7FE', fg: '#5B2BE0' },
+  peak: { bg: '#5B2BE0', fg: '#FFFFFF' },
+  declining: { bg: '#EFEBE7', fg: '#5E5870' },
 }
