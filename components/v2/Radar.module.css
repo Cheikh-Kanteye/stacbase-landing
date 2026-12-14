@@ -2654,3 +2654,42 @@ a.creatorCard:hover {
 .grid3 .stack > :last-child {
   flex: 1;
 }
+
+/* Carte WhatsApp : ferme la colonne En direct. */
+.waCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 200px;
+  padding: 22px;
+  border-radius: 24px;
+  background: radial-gradient(80% 80% at 100% 0%, rgb(37 211 102 / 0.35), transparent 70%), var(--night);
+  color: #fff;
+}
+
+.waCard p {
+  margin: 0;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.waBtn {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #0b2a17;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+.waBtn:hover {
+  filter: brightness(1.08);
+}
