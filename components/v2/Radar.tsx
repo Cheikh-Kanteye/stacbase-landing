@@ -16,7 +16,7 @@ import type { ShareRequest } from './RadarShare'
 import type { EmbedTarget } from './RadarEmbed'
 import shareCss from './RadarShare.module.css'
 import { useReveal, Words } from '../site/motion'
-import { Arrow, Dock } from './Chrome'
+import { Arrow } from './Chrome'
 import ui from './ui.module.css'
 import s from './Radar.module.css'
 
@@ -714,18 +714,6 @@ export function Radar({ lang }: { lang: Lang }) {
   const brand = 'stacbase'
   return (
     <div id='top' className={`${ui.theme} ${s.radar}`}>
-      <Dock
-        brand={brand}
-        navLabel={t.navLabel}
-        links={t.nav}
-        menu={t.menu}
-        cta={
-          <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
-            {t.cta.follow}
-          </a>
-        }
-      />
-
       <main>
         {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
         <div className={s.stickyScope}>
