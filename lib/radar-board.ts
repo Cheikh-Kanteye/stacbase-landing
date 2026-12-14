@@ -82,10 +82,35 @@ export const BOARD = {
     sections: {
       works: ['Ce qui marche aujourd’hui', 'Les posts, les sujets et les vidéos qui font réagir dans votre pays.'],
       post: ['Quoi publier', 'L’idée du jour, le format à copier et le bon moment pour publier.'],
-      live: ['En direct', 'Les signaux du relevé, le fil des publications et ce qui passe d’un pays à l’autre.'],
-      who: ['Qui en parle', 'Les mentions, les hashtags et les créateurs qui montent.'],
+      deeper: ['Pour aller plus loin', 'L’évolution des tendances, les hashtags, les posts et les conversations.'],
+      actions: ['3 actions à lancer', 'Avec qui travailler, quels formats pousser et qui viser.'],
     },
-    videos: { title: 'Vidéos du jour', lead: 'TikTok, Reels et Shorts qui marchent aujourd’hui. Cliquez pour regarder ici.', play: 'Regarder' },
+    topPosts: {
+      title: 'Top 10 des posts', by: 'Classer par', tabs: { comments: 'Commentaires', likes: 'Likes', shares: 'Partages' }, see: 'Voir',
+      note: (k: string) => `Classés par nombre de ${k}.`, none: 'Pas encore de chiffres pour ce classement.',
+    },
+    shareBand: {
+      title: 'Ce radar vous a été utile ?', text: (c: string) => `Envoyez-le à un collègue CM. Il arrivera directement sur ${c}, sans inscription.`,
+      linkLabel: 'Lien du radar', copy: 'Copier le lien', copied: 'Lien copié',
+    },
+    actions: {
+      copied: 'Copié',
+      creators: {
+        kicker: 'Créateurs', title: 'Les créateurs avec qui travailler', lead: 'Classés par croissance sur le relevé. Pages de marques écartées.',
+        followers: 'abonnés', cta: 'Préparer un message de contact',
+        message: (c: string) => `Bonjour, je vous suis depuis le radar Stacbase (${c}). Votre contenu marche très bien en ce moment : seriez-vous ouvert(e) à une collaboration avec notre marque ? Je vous envoie les détails si cela vous intéresse.`,
+      },
+      formats: {
+        kicker: 'Formats', title: 'Les formats qui engagent le plus', lead: 'Engagement médian (likes + commentaires + partages ÷ vues) des publications du relevé.',
+        names: { video: 'Vidéo', reel: 'Reel', carousel: 'Carrousel', image: 'Image' } as Record<string, string>,
+        count: (n: number) => `${n} publication${n > 1 ? 's' : ''}`, note: 'À confirmer sur vos propres campagnes.',
+      },
+      target: {
+        kicker: 'Ciblage', title: 'La cible à viser', lead: 'Ce que le relevé dit du public qui réagit le plus.',
+        moment: 'Moment', platform: 'Plateforme', interests: 'Centres d’intérêt', zone: 'Zone', cta: 'Copier la cible',
+      },
+    },
+    videos: { title: 'Vidéos et posts qui cartonnent', lead: 'TikTok, Reels et Shorts qui marchent aujourd’hui. Cliquez pour regarder ici.', play: 'Regarder' },
     creators: { title: 'Creator Radar', all: 'Tout voir', less: 'Moins', followers: 'abonnés' },
     bench: {
       title: 'Le chiffre à citer', copy: 'Copier avec la source', copied: 'Copié',
@@ -169,10 +194,35 @@ export const BOARD = {
     sections: {
       works: ['What works today', 'The posts, topics and videos people react to in your country.'],
       post: ['What to post', 'The idea of the day, the format to copy and the right time to post.'],
-      live: ['Live', 'Reading signals, the post feed and what crosses borders.'],
-      who: ['Who’s talking', 'Mentions, hashtags and rising creators.'],
+      deeper: ['Go further', 'How trends evolve, the hashtags, the posts and the conversations.'],
+      actions: ['3 actions to launch', 'Who to work with, which formats to push and who to target.'],
     },
-    videos: { title: 'Videos of the day', lead: 'TikToks, Reels and Shorts that work today. Click to watch here.', play: 'Watch' },
+    topPosts: {
+      title: 'Top 10 posts', by: 'Rank by', tabs: { comments: 'Comments', likes: 'Likes', shares: 'Shares' }, see: 'View',
+      note: (k: string) => `Ranked by number of ${k}.`, none: 'No figures yet for this ranking.',
+    },
+    shareBand: {
+      title: 'Was this radar useful?', text: (c: string) => `Send it to a fellow CM. It opens straight on ${c}, no sign-up.`,
+      linkLabel: 'Radar link', copy: 'Copy the link', copied: 'Link copied',
+    },
+    actions: {
+      copied: 'Copied',
+      creators: {
+        kicker: 'Creators', title: 'Creators to work with', lead: 'Ranked by growth in the reading. Brand pages left out.',
+        followers: 'followers', cta: 'Draft a contact message',
+        message: (c: string) => `Hello, I found you through the Stacbase radar (${c}). Your content is doing really well right now: would you be open to a collaboration with our brand? Happy to send details if you're interested.`,
+      },
+      formats: {
+        kicker: 'Formats', title: 'Formats that engage the most', lead: 'Median engagement (likes + comments + shares ÷ views) of the posts in the reading.',
+        names: { video: 'Video', reel: 'Reel', carousel: 'Carousel', image: 'Image' } as Record<string, string>,
+        count: (n: number) => `${n} post${n > 1 ? 's' : ''}`, note: 'To confirm on your own campaigns.',
+      },
+      target: {
+        kicker: 'Targeting', title: 'The audience to target', lead: 'What the reading says about the audience that reacts the most.',
+        moment: 'Moment', platform: 'Platform', interests: 'Interests', zone: 'Zone', cta: 'Copy the target',
+      },
+    },
+    videos: { title: 'Videos and posts that perform', lead: 'TikToks, Reels and Shorts that work today. Click to watch here.', play: 'Watch' },
     creators: { title: 'Creator Radar', all: 'See all', less: 'Less', followers: 'followers' },
     bench: {
       title: 'The number to quote', copy: 'Copy with the source', copied: 'Copied',

@@ -977,8 +977,7 @@ function SectionHead({ n, title, lead }: { n: number; title: string; lead: strin
 
 function Board(p: BoardProps) {
   const { data, lang } = p
-  const b = BOARD[lang]
-  const sec = b.sections
+  const sec = BOARD[lang].sections
   return (
     <>
       <div className={s.firstRow}>
@@ -990,71 +989,275 @@ function Board(p: BoardProps) {
       <SectionHead n={2} title={sec.post[0]} lead={sec.post[1]} />
       <div className={s.rowWrap}>
         {p.idea ? <IdeaCard {...p} idea={p.idea} /> : null}
-        {data.trends.length > 1 ? <Inspiration {...p} /> : null}
-      </div>
-      {data.series || p.hours ? (
-        <div className={s.rowWrap}>
-          {data.series && p.curveLines.length > 0 ? <Curve {...p} /> : null}
-          {p.hours ? <Hours {...p} hours={p.hours} /> : null}
-        </div>
-      ) : null}
-
-      <SectionHead n={3} title={sec.live[0]} lead={sec.live[1]} />
-      <Kpis {...p} />
-      <div className={s.grid3}>
-        {data.trends.length > 0 ? <Signals {...p} /> : null}
-        {p.media.length > 0 ? <LiveFeed {...p} /> : null}
-        {p.media.length > 0 || p.quiz ? (
-          <div className={s.colStack}>
-            {p.quiz ? <Quiz {...p} quiz={p.quiz} /> : null}
-            {p.bench ? <Bench {...p} bench={p.bench} /> : null}
-            {p.told ? (
-              <section aria-labelledby='told' className={s.told}>
-                <h2 id='told'>{b.told.title}</h2>
-                <p>{b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)}</p>
-                <a
-                  className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.start}`}
-                  href={`https://wa.me/?text=${encodeURIComponent(`${b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)} ${radarShareUrl(lang, p.country, 'whatsapp')}`)}`}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  onClick={p.onShared}
-                >
-                  {b.told.share}
-                </a>
-              </section>
-            ) : null}
-            <WhatsAppCard {...p} />
+        {data.trends.length > 1 || p.hours ? (
+          <div className={s.sideStack}>
+            {data.trends.length > 1 ? <Inspiration {...p} /> : null}
+            {p.hours ? <Hours {...p} hours={p.hours} /> : null}
           </div>
         ) : null}
       </div>
+      <ShareBand {...p} />
+
+      <SectionHead n={3} title={sec.deeper[0]} lead={sec.deeper[1]} />
+      {data.series || data.hashtags.length > 0 ? (
+        <div className={s.rowWrap}>
+          {data.series && p.curveLines.length > 0 ? <Curve {...p} /> : null}
+          {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
+        </div>
+      ) : null}
+      {p.media.length > 0 ? (
+        <div className={s.grid3b}>
+          <TopPosts {...p} />
+          {p.media.length >= 3 ? <Wall {...p} /> : null}
+        </div>
+      ) : null}
       {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : null}
 
-      <SectionHead n={4} title={sec.who[0]} lead={sec.who[1]} />
-      <div className={s.grid3b}>
-        {p.media.length >= 3 ? <Wall {...p} /> : null}
-        {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
+      <SectionHead n={4} title={sec.actions[0]} lead={sec.actions[1]} />
+      <div className={s.grid3c}>
+        {data.creators.length > 0 ? <ActionCreators {...p} /> : null}
+        {p.media.length > 0 ? <ActionFormats {...p} /> : null}
+        <ActionTarget {...p} />
       </div>
-      {data.creators.length > 0 ? <Creators {...p} /> : null}
     </>
   )
 }
 
-/* Partage du brief du jour sur WhatsApp : la carte qui ferme la colonne En direct. */
-function WhatsAppCard({ data, lang, onShared }: BoardProps) {
-  const b = BOARD[lang].waCard
-  const href = `https://wa.me/?text=${encodeURIComponent(briefText(data, lang, 'whatsapp'))}`
+/* Top 10 des posts : classés par commentaires, likes ou partages. */
+function TopPosts({ media, lang, onPlay }: BoardProps) {
+  const b = BOARD[lang].topPosts
+  const [by, setBy] = useState<'comments' | 'likes' | 'shares'>('comments')
+  const list = [...media].filter((m) => (m.metrics[by] ?? 0) > 0).sort((a, c) => (c.metrics[by] ?? 0) - (a.metrics[by] ?? 0)).slice(0, 10)
   return (
-    <section aria-labelledby='wa-card' className={s.waCard}>
-      <svg aria-hidden width='34' height='34' viewBox='0 0 24 24' fill='#fff'>
-        <path d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z' />
-      </svg>
-      <h2 id='wa-card' className={s.h2xs}>
-        {b.title}
+    <section aria-labelledby='top-posts' className={s.cardLg}>
+      <div className={s.between}>
+        <h2 id='top-posts' className={s.h2s}>
+          {b.title}
+        </h2>
+        <div role='group' aria-label={b.by} className={s.pillGroup}>
+          {(['comments', 'likes', 'shares'] as const).map((k) => (
+            <button key={k} type='button' className={s.pillBtn} aria-pressed={by === k} onClick={() => setBy(k)}>
+              {b.tabs[k]}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ol className={s.topList}>
+        {list.map((m, i) => (
+          <li key={m.id} className={s.topRow}>
+            <span className={s.rankBadge} data-top={i < 3 || undefined}>
+              {i + 1}
+            </span>
+            <div className={s.topText}>
+              <span className={s.topCaption}>{m.label}</span>
+              <span className={s.sub}>
+                {handleOf(m.handle) ?? m.author ?? ''} · {PLATFORM_NAMES[m.platform]}
+              </span>
+            </div>
+            <span className={s.topVal}>{compactNum(m.metrics[by] ?? 0, lang)}</span>
+            <button type='button' className={s.linkBtn} onClick={() => onPlay(embedOf(m))}>
+              {b.see}
+            </button>
+          </li>
+        ))}
+      </ol>
+      {list.length === 0 ? <p className={s.sub}>{b.none}</p> : <p className={s.sub}>{b.note(b.tabs[by].toLowerCase())}</p>}
+    </section>
+  )
+}
+
+/* « Ce radar vous a été utile ? » : le lien du pays à copier ou à envoyer. */
+function ShareBand({ data, lang, country, onShared }: BoardProps) {
+  const b = BOARD[lang].shareBand
+  const link = radarShareUrl(lang, country, 'copy')
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link)
+      setCopied(true)
+      onShared()
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* presse-papiers refusé */
+    }
+  }
+  return (
+    <section aria-labelledby='share-band' className={s.shareBand}>
+      <div>
+        <h2 id='share-band' className={s.h2xs}>
+          {b.title}
+        </h2>
+        <p>{b.text(countryName(country, lang))}</p>
+      </div>
+      <div className={s.shareBandActions}>
+        <input className={s.shareLink} readOnly value={link.replace(/^https:\/\//, '')} aria-label={b.linkLabel} onFocus={(e) => e.currentTarget.select()} />
+        <button type='button' className={`${ui.btn} ${ui.btnPop} ${s.btnXs}`} onClick={copy}>
+          {copied ? b.copied : b.copy}
+        </button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(briefText(data, lang, 'whatsapp'))}`} target='_blank' rel='noopener noreferrer' className={s.waBtn} onClick={onShared}>
+          WhatsApp
+        </a>
+      </div>
+    </section>
+  )
+}
+
+/* Action A : les créateurs avec qui travailler (en croissance, pages de marques écartées par l'API). */
+function ActionCreators({ data, lang, country }: BoardProps) {
+  const b = BOARD[lang].actions
+  const list = [...data.creators].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank).slice(0, 3)
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(b.creators.message(countryName(country, lang)))
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* presse-papiers refusé */
+    }
+  }
+  return (
+    <section id='createurs' aria-labelledby='act-a' className={s.cardLg}>
+      <span className={s.actionKicker}>A · {b.creators.kicker}</span>
+      <h2 id='act-a' className={s.h2xs}>
+        {b.creators.title}
       </h2>
-      <p>{b.text}</p>
-      <a href={href} target='_blank' rel='noopener noreferrer' className={s.waBtn} onClick={onShared}>
-        {b.cta}
-      </a>
+      <p className={s.sub}>{b.creators.lead}</p>
+      <ul className={s.actionList}>
+        {list.map((c) => {
+          const handle = handleOf(c.handle ?? c.label) ?? c.label
+          const link = safeUrl(c.url)
+          return (
+            <li key={c.id} className={s.actionItem}>
+              <Avatar handle={handle} src={c.avatar ?? c.thumbnail} size={36} />
+              <div className={s.topText}>
+                {link ? (
+                  <a href={link} target='_blank' rel='noopener noreferrer nofollow' className={s.topCaption}>
+                    {handle}
+                  </a>
+                ) : (
+                  <span className={s.topCaption}>{handle}</span>
+                )}
+                <span className={s.sub}>
+                  {PLATFORM_NAMES[c.platform]}
+                  {c.metrics.followers ? ` · ${compactNum(c.metrics.followers, lang)} ${b.creators.followers}` : ''}
+                </span>
+              </div>
+              <span className={s.growthCell}>{c.growth === null ? RADAR[lang].isNew : pctLabel(c.growth, lang)}</span>
+            </li>
+          )
+        })}
+      </ul>
+      <button type='button' className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.actionBtn}`} onClick={copy}>
+        {copied ? b.copied : b.creators.cta}
+      </button>
+    </section>
+  )
+}
+
+/* Action B : les formats qui engagent le plus (interactions ÷ vues, médiane du relevé). */
+function ActionFormats({ media, lang }: BoardProps) {
+  const b = BOARD[lang].actions
+  const groups = new Map<string, number[]>()
+  for (const m of media) {
+    if (!m.metrics.views || m.metrics.views < 500) continue
+    const key = `${PLATFORM_NAMES[m.platform]} · ${b.formats.names[m.format ?? (m.type === 'post' ? 'image' : 'video')] ?? b.formats.names.video}`
+    groups.set(key, [...(groups.get(key) ?? []), interactionsOf(m) / m.metrics.views])
+  }
+  const med = (xs: number[]) => {
+    const a = [...xs].sort((x, y) => x - y)
+    return a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2
+  }
+  const rows = [...groups.entries()].map(([k, xs]) => ({ k, rate: med(xs), n: xs.length })).sort((a, c) => c.rate - a.rate).slice(0, 3)
+  return (
+    <section aria-labelledby='act-b' className={s.cardLg}>
+      <span className={s.actionKicker}>B · {b.formats.kicker}</span>
+      <h2 id='act-b' className={s.h2xs}>
+        {b.formats.title}
+      </h2>
+      <p className={s.sub}>{b.formats.lead}</p>
+      <ol className={s.actionList}>
+        {rows.map((r, i) => (
+          <li key={r.k} className={s.actionRow}>
+            <b>
+              {i + 1}. {r.k}
+            </b>
+            <span className={s.actionRate}>{(r.rate * 100).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 1 })} %</span>
+            <span className={s.sub}>{b.formats.count(r.n)}</span>
+          </li>
+        ))}
+      </ol>
+      <p className={s.sub}>{b.formats.note}</p>
+    </section>
+  )
+}
+
+/* Action C : la cible à viser, d'après le relevé (moment, centres d'intérêt, plateforme, zone). */
+function ActionTarget({ data, lang, country, hours, media }: BoardProps) {
+  const b = BOARD[lang].actions
+  const views = new Map<string, number>()
+  for (const m of media) views.set(m.platform, (views.get(m.platform) ?? 0) + (m.metrics.views ?? 0))
+  const platform = [...views.entries()].sort((a, c) => c[1] - a[1])[0]?.[0] as Platform | undefined
+  const interests = data.hashtags.slice(0, 5).map((h) => tagLabel(h.label))
+  const moment = hours ? hourSlot(hours.best, lang) : null
+  const lines = [
+    moment ? `${b.target.moment} : ${moment}` : null,
+    platform ? `${b.target.platform} : ${PLATFORM_NAMES[platform]}` : null,
+    interests.length ? `${b.target.interests} : ${interests.join(', ')}` : null,
+    `${b.target.zone} : ${countryName(country, lang)}`,
+  ].filter(Boolean) as string[]
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'))
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* presse-papiers refusé */
+    }
+  }
+  return (
+    <section aria-labelledby='act-c' className={s.cardLg}>
+      <span className={s.actionKicker}>C · {b.target.kicker}</span>
+      <h2 id='act-c' className={s.h2xs}>
+        {b.target.title}
+      </h2>
+      <p className={s.sub}>{b.target.lead}</p>
+      <div className={s.targetGrid}>
+        {moment ? (
+          <div className={s.targetCell}>
+            <span className={s.sub}>{b.target.moment}</span>
+            <b>{moment}</b>
+          </div>
+        ) : null}
+        {platform ? (
+          <div className={s.targetCell}>
+            <span className={s.sub}>{b.target.platform}</span>
+            <b>{PLATFORM_NAMES[platform]}</b>
+          </div>
+        ) : null}
+      </div>
+      {interests.length ? (
+        <div className={s.col}>
+          <span className={s.sub}>{b.target.interests}</span>
+          <div className={s.chipRow}>
+            {interests.map((x) => (
+              <span key={x} className={s.targetChip}>
+                {x}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+      <div className={s.col}>
+        <span className={s.sub}>{b.target.zone}</span>
+        <div className={s.chipRow}>
+          <span className={s.targetChip}>{countryName(country, lang)}</span>
+        </div>
+      </div>
+      <button type='button' className={`${ui.btn} ${ui.btnLine} ${s.btnXs} ${s.actionBtn}`} onClick={copy}>
+        {copied ? b.copied : b.target.cta}
+      </button>
     </section>
   )
 }
@@ -1260,27 +1463,6 @@ function Kpi({ label, value, badge, tone, k, lang }: { label: string; value: num
   )
 }
 
-/* Les 4 chiffres : comptés dans la réponse, rien d'autre. */
-function Kpis({ data, lang, media }: BoardProps) {
-  const b = BOARD[lang].kpi
-  const k = `${data.country}-${data.day}`
-  const newTags = data.hashtags.filter((h) => h.growth === null).length
-  const newCreators = data.creators.filter((c) => c.growth === null).length
-  const rising = data.creators.filter((c) => c.growth === null || c.growth > 0).length
-  return (
-    <div className={s.kpis}>
-      {data.stats ? (
-        <Kpi lang={lang} k={k} label={b.posts} value={data.stats.postsKept} badge={b.postsOf(fmt(data.stats.postsRead, lang))} tone='grey' />
-      ) : (
-        <Kpi lang={lang} k={k} label={b.kept} value={media.length} />
-      )}
-      <Kpi lang={lang} k={k} label={b.trends} value={data.trends.length} badge={newTags > 0 ? b.newToday(newTags) : null} />
-      {data.stats ? <Kpi lang={lang} k={k} label={b.brands} value={data.stats.brandPosts} badge={b.brandsNote} tone='grey' /> : null}
-      <Kpi lang={lang} k={k} label={b.creators} value={rising} badge={newCreators > 0 ? b.newCreators(newCreators) : null} tone='amber' />
-    </div>
-  )
-}
-
 /** Petite courbe d'un élément (14 jours) si l'historique existe. */
 function Spark({ values, color }: { values: number[]; color: string }) {
   const max = Math.max(...values, 1)
@@ -1289,199 +1471,6 @@ function Spark({ values, color }: { values: number[]; color: string }) {
     <svg width='110' height='40' viewBox='0 0 120 44' aria-hidden>
       <polyline className={s.spark} points={pts} fill='none' stroke={color} strokeWidth='2.5' strokeLinecap='round' />
     </svg>
-  )
-}
-
-/* Les 2 signaux à ne pas rater : les tendances qui montent le plus. */
-function Signals({ data, lang, trendItems, trendGrowth, onShare, trendRequest }: BoardProps) {
-  const b = BOARD[lang].signals
-  const list = [...data.trends].sort((a, c) => (trendGrowth(c) ?? -Infinity) - (trendGrowth(a) ?? -Infinity)).slice(0, 2)
-  const [open, setOpen] = useState<string | null>(list[0]?.key ?? null)
-  return (
-    <section id='signaux' aria-labelledby='sig' className={s.stack}>
-      <div className={s.stackHead}>
-        <h2 id='sig' className={s.h2s}>
-          {b.title(list.length)}
-        </h2>
-      </div>
-      {list.map((tr, i) => {
-        const items = trendItems(tr)
-        const main = items[0]
-        const g = trendGrowth(tr)
-        const line = main ? data.series?.lines.find((l) => l.id === main.id) : undefined
-        const stage = main?.stage
-        return (
-          <article key={tr.key} className={s.card}>
-            <div className={s.between}>
-              {stage ? (
-                <span className={s.stageChip} style={{ background: STAGE_STYLE[stage].bg, color: STAGE_STYLE[stage].fg }}>
-                  {RADAR[lang].stage[stage]}
-                </span>
-              ) : (
-                <span />
-              )}
-              <span className={s.safe} data-sensitive={tr.safety === 'sensitive' || undefined}>
-                {tr.safety === 'safe' ? BOARD[lang].idea.safe : BOARD[lang].idea.sensitive}
-              </span>
-            </div>
-            <span className={s.sigTitle}>{tr[lang].title}</span>
-            <div className={s.sigRow}>
-              <div className={s.col}>
-                {g !== null ? <span className={s.bigNum}>{pctLabel(g, lang)}</span> : null}
-                <span className={s.sub}>{g !== null ? `${main?.label ?? ''} · ${b.sub}` : tr.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')}</span>
-              </div>
-              {line ? <Spark values={line.values} color={i === 0 ? '#5B2BE0' : '#A78BFA'} /> : null}
-            </div>
-            <div className={s.sigBtns}>
-              <button type='button' className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.grow}`} aria-expanded={open === tr.key} onClick={() => setOpen(open === tr.key ? null : tr.key)}>
-                {b.what}
-              </button>
-              <button type='button' className={s.iconBtn} aria-label={b.share} onClick={() => onShare(trendRequest(tr))}>
-                <ShareGlyph />
-              </button>
-            </div>
-            {open === tr.key ? (
-              <div className={`${s.soft} ${s.n0}`}>
-                <div>
-                  <b>{b.format}</b> {tr[lang].format}
-                </div>
-                <div>
-                  <b>{b.why}</b> {tr[lang].why}
-                </div>
-              </div>
-            ) : null}
-          </article>
-        )
-      })}
-    </section>
-  )
-}
-
-/* En direct : les publications les plus récentes, une nouvelle entre toutes les 4 s. */
-function LiveFeed({ media, lang, now, onPlay }: BoardProps) {
-  const b = BOARD[lang].feed
-  const [filter, setFilter] = useState<Platform | null>(null)
-  const [tick, setTick] = useState(0)
-  const platforms = Array.from(new Set(media.map((m) => m.platform)))
-  const pool = useMemo(
-    () => [...media].filter((m) => !filter || m.platform === filter).sort((a, c) => (c.publishedAt ?? '').localeCompare(a.publishedAt ?? '') || a.rank - c.rank),
-    [media, filter],
-  )
-  useEffect(() => {
-    if (pool.length <= 5 || reducedMotion()) return
-    const id = window.setInterval(() => setTick((x) => x + 1), 4200)
-    return () => window.clearInterval(id)
-  }, [pool.length])
-  const start = pool.length > 5 ? tick % pool.length : 0
-  const list = Array.from({ length: Math.min(5, pool.length) }, (_, i) => pool[(start + pool.length - i) % pool.length]).filter(Boolean)
-  const kw = (text: string) => {
-    const m = text.match(/#[\p{L}\p{N}_]+/u)
-    if (!m || m.index === undefined) return [text, '', '']
-    return [text.slice(0, m.index), m[0], text.slice(m.index + m[0].length)]
-  }
-  return (
-    <section aria-labelledby='feed' className={s.cardLg}>
-      <div className={s.between}>
-        <h2 id='feed' className={s.h2s}>
-          {b.title}
-        </h2>
-        <span className={s.liveTag}>
-          <span className={s.liveDotSm} />
-          {b.live}
-        </span>
-      </div>
-      {platforms.length > 1 ? (
-        <div role='group' aria-label={b.filter} className={s.pillGroup}>
-          <button type='button' className={s.pillBtn} aria-pressed={!filter} onClick={() => setFilter(null)}>
-            {b.all}
-          </button>
-          {platforms.map((x) => (
-            <button key={x} type='button' className={s.pillBtn} aria-pressed={filter === x} onClick={() => setFilter(x)}>
-              {PLATFORM_NAMES[x]}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      <div className={s.feedList}>
-        {list.map((it, i) => {
-          const who = handleOf(it.handle) ?? PLATFORM_NAMES[it.platform]
-          const [pre, k, post] = kw(it.label)
-          return (
-            <div key={`${it.id}-${i === 0 ? tick : 'x'}`} className={`${s.feedItem} ${i === 0 && tick > 0 ? s.n0 : ''}`}>
-              <div className={s.feedHead}>
-                <Avatar handle={who} src={it.avatar} />
-                <div className={s.feedWho}>
-                  <b>{who}</b>
-                  <span>
-                    {PLATFORM_NAMES[it.platform]}
-                    {it.publishedAt ? ` · ${ago(it.publishedAt, now, lang)}` : ''}
-                  </span>
-                </div>
-                <Thumb item={embedOf(it)} onPlay={onPlay} label={`${b.play} — ${who}`} />
-              </div>
-              <p className={s.feedText}>
-                {pre}
-                {k ? <mark>{k}</mark> : null}
-                {post}
-              </p>
-            </div>
-          )
-        })}
-      </div>
-    </section>
-  )
-}
-
-/* Quiz du jour : une question calculée sur les publications du relevé. */
-function Quiz({ quiz, lang, data }: BoardProps & { quiz: NonNullable<BoardProps['quiz']> }) {
-  const b = BOARD[lang].quiz
-  const key = `stacbase-radar-quiz-${data.country}-${data.day}`
-  const [answer, setAnswer] = useState<string | null>(null)
-  const [streak, setStreak] = useState(0)
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(key)
-      setAnswer(saved)
-      setStreak(quizStreak(data.day, false))
-    } catch {
-      setAnswer(null)
-    }
-  }, [key, data.day])
-  const pick = (k: string) => {
-    if (answer) return
-    setAnswer(k)
-    try {
-      window.localStorage.setItem(key, k)
-    } catch {
-      /* stockage refusé */
-    }
-    setStreak(quizStreak(data.day, true))
-  }
-  const right = quiz.options.find((o) => o.key === quiz.answer)
-  const lines = [...quiz.options].sort((a, c) => c.value - a.value).map((o) => `${o.label} ${compactNum(o.value, lang)}`).join(', ')
-  return (
-    <div className={s.colStack}>
-      <section aria-labelledby='quiz' className={s.quiz}>
-        <div className={s.between}>
-          <span className={s.quizKicker}>{b.kicker}</span>
-          <span className={s.quizStreak}>{b.streak(streak)}</span>
-        </div>
-        <h2 id='quiz' className={s.quizQ}>
-          {quiz.kind === 'format' ? b.formatQ : b.platformQ}
-        </h2>
-        {quiz.options.map((o, i) => (
-          <button key={o.key} type='button' className={s.qo} aria-pressed={answer === o.key} onClick={() => pick(o.key)}>
-            {String.fromCharCode(65 + i)} · {o.label}
-          </button>
-        ))}
-        {answer && right ? (
-          <div className={`${s.quizAnswer} ${s.n0}`} role='status'>
-            <b>{answer === quiz.answer ? b.right : b.wrong(right.label)}</b>
-            <span>{quiz.measure === 'median' ? b.explainMedian(lines) : b.explainTotal(lines)}</span>
-          </div>
-        ) : null}
-      </section>
-    </div>
   )
 }
 
@@ -2144,71 +2133,3 @@ function Videos({ media, lang, onPlay }: BoardProps) {
   )
 }
 
-/* Creator Radar : les créateurs du jour (pages de marques écartées par l'API), en carrousel. */
-function Creators({ data, lang }: BoardProps) {
-  const b = BOARD[lang].creators
-  const list = [...data.creators].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank).slice(0, 10)
-  return (
-    <section id='createurs' aria-labelledby='creators' className={s.cardLg}>
-      <Carousel id='creators' title={b.title} lang={lang}>
-        {list.map((c) => {
-          const handle = handleOf(c.handle ?? c.label) ?? c.label
-          const link = safeUrl(c.url)
-          const inner = (
-            <>
-              <Avatar handle={handle} src={c.avatar ?? c.thumbnail} size={44} />
-              <div className={s.creatorText}>
-                <b>{handle}</b>
-                <span className={s.sub}>
-                  {PLATFORM_NAMES[c.platform]}
-                  {c.metrics.followers ? ` · ${compactNum(c.metrics.followers, lang)} ${b.followers}` : ''}
-                </span>
-              </div>
-              <span className={s.creatorGrowth}>{c.growth === null ? RADAR[lang].isNew : pctLabel(c.growth, lang)}</span>
-            </>
-          )
-          return (
-            <li key={c.id}>
-              {link ? (
-                <a href={link} target='_blank' rel='noopener noreferrer nofollow' className={s.creatorCard}>
-                  {inner}
-                </a>
-              ) : (
-                <div className={s.creatorCard}>{inner}</div>
-              )}
-            </li>
-          )
-        })}
-      </Carousel>
-    </section>
-  )
-}
-
-/* Le chiffre à citer : l'engagement médian des vidéos TikTok du relevé. */
-function Bench({ bench, lang, country }: BoardProps & { bench: NonNullable<BoardProps['bench']> }) {
-  const b = BOARD[lang].bench
-  const [copied, setCopied] = useState(false)
-  const pct = (x: number) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'percent', maximumFractionDigits: 1 }).format(x)
-  const text = b.text(bench.n, countryIn(country, lang), bench.instagram !== null ? pct(bench.instagram) : null)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${pct(bench.tiktok)} : ${text}\n${b.source} — ${radarShareUrl(lang, country, 'copy')}`)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setCopied(false)
-    }
-  }
-  return (
-    <section id='chiffre' aria-labelledby='bench' className={s.cardLg}>
-      <h2 id='bench' className={s.h2xs}>
-        {b.title}
-      </h2>
-      <span className={s.benchNum}>{pct(bench.tiktok)}</span>
-      <p className={s.benchText}>{text}</p>
-      <button type='button' className={`${ui.btn} ${ui.btnLine} ${s.btnXs} ${s.start}`} onClick={copy}>
-        {copied ? b.copied : b.copy}
-      </button>
-    </section>
-  )
-}

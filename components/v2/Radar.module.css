@@ -2693,3 +2693,151 @@ a.creatorCard:hover {
 .waBtn:hover {
   filter: brightness(1.08);
 }
+
+/* ── Maquette complète : colonne de droite, bandeau de partage, 3 actions ── */
+
+.sideStack {
+  display: flex;
+  flex: 2 1 380px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.sideStack > * {
+  flex: 1 1 auto;
+}
+
+.shareBand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-radius: 24px;
+  background: radial-gradient(60% 120% at 100% 0%, rgb(91 43 224 / 0.45), transparent 70%), var(--night);
+  color: #fff;
+}
+
+.shareBand p {
+  margin: 4px 0 0;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 14px;
+}
+
+.shareBandActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.shareLink {
+  width: min(340px, 100%);
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.actionKicker {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--violet-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.actionList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actionItem {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.actionRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.actionRow b {
+  font-size: 14.5px;
+}
+
+.actionRate {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.actionBtn {
+  margin-top: auto;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.targetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.targetCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--cream);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.targetChip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--violet-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── Police de la maquette : Space Grotesk pour les titres, Inter pour le texte ── */
+
+div.radar {
+  --serif: var(--font-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  font-family: var(--sans);
+}
+
+div.radar :is(.h1, .h2, .h2s, .h2xs, .hourBest span, .actionRate, .tg, .sectionHead h2) {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
