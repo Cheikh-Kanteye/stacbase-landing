@@ -775,16 +775,12 @@ export function Radar({ lang }: { lang: Lang }) {
               </div>
             ) : null}
             <div className={s.filters}>
-              <label className={s.filterField}>
-                <span className={s.filterLabel}>{t.countries.label}</span>
-                <select className={s.countrySelect} value={country} onChange={(e) => isRadarCountry(e.target.value) && setCountry(e.target.value)}>
-                  {order.map((code) => (
-                    <option key={code} value={code}>
-                      {countryName(code, lang)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className={s.filterField}>
+                <span className={s.filterLabel} id='country-label'>
+                  {t.countries.label}
+                </span>
+                <CountryMenu order={order} country={country} lang={lang} onPick={setCountry} />
+              </div>
               <div className={s.summary}>
                 {summary.map(([label, value]) => (
                   <span key={label} className={s.summaryChip}>
@@ -2087,6 +2083,54 @@ function Carousel({ id, title, lang, children }: { id: string; title: string; la
         {children}
       </ul>
     </>
+  )
+}
+
+/** Choix du pays : bouton + liste (un menu à nous, plus sûr qu'un select natif dans la barre collée). */
+function CountryMenu({ order, country, lang, onPick }: { order: readonly RadarCountry[]; country: RadarCountry; lang: Lang; onPick: (c: RadarCountry) => void }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  return (
+    <div ref={box} className={s.countryMenu}>
+      <button type='button' className={s.countrySelect} aria-haspopup='listbox' aria-expanded={open} aria-labelledby='country-label country-current' onClick={() => setOpen((x) => !x)}>
+        <span id='country-current'>{countryName(country, lang)}</span>
+      </button>
+      {open ? (
+        <ul role='listbox' aria-labelledby='country-label' className={s.countryList}>
+          {order.map((code) => (
+            <li key={code} role='option' aria-selected={country === code}>
+              <button
+                type='button'
+                onClick={() => {
+                  onPick(code)
+                  setOpen(false)
+                }}
+              >
+                <span className={s.code} aria-hidden>
+                  {code}
+                </span>
+                {countryName(code, lang)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   )
 }
 
