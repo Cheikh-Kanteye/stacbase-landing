@@ -223,6 +223,19 @@
   background: linear-gradient(var(--cream) 85%, rgb(250 246 242 / 0));
 }
 
+.countryRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.countryRow .countries {
+  flex: 1;
+  min-width: 0;
+  scroll-behavior: smooth;
+}
+
 .countries,
 .rubrics {
   display: flex;

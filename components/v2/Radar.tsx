@@ -783,16 +783,7 @@ export function Radar({ lang }: { lang: Lang }) {
         {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
         <div className={s.stickyScope}>
           <div className={`${ui.wrap} ${s.bar}`}>
-            <div className={s.countries} role='group' aria-label={t.countries.label}>
-              {order.map((code) => (
-                <button key={code} type='button' aria-pressed={country === code} onClick={() => setCountry(code)}>
-                  <span className={s.code} aria-hidden>
-                    {code}
-                  </span>
-                  {countryName(code, lang)}
-                </button>
-              ))}
-            </div>
+            <CountryBar order={order} country={country} lang={lang} onPick={setCountry} />
             {shown.length > 0 ? (
               <div className={s.barRow}>
                 <nav aria-label={b.rubrics.label} className={s.rubrics}>
@@ -1980,6 +1971,68 @@ function Carousel({ id, title, lang, children }: { id: string; title: string; la
         {children}
       </ul>
     </>
+  )
+}
+
+/** Barre des pays : défilement horizontal avec flèches ; le pays choisi reste visible. */
+function CountryBar({ order, country, lang, onPick }: { order: readonly RadarCountry[]; country: RadarCountry; lang: Lang; onPick: (c: RadarCountry) => void }) {
+  const t = RADAR[lang]
+  const track = useRef<HTMLDivElement>(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const update = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
+  }, [])
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [update, order])
+  useEffect(() => {
+    const el = track.current
+    const btn = el?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+    if (!el || !btn) return
+    const left = btn.offsetLeft - el.offsetLeft
+    if (left < el.scrollLeft || left + btn.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollTo({ left: Math.max(0, left - 40), behavior: reducedMotion() ? 'auto' : 'smooth' })
+  }, [country, order])
+  const go = (dir: 1 | -1) => {
+    const el = track.current
+    if (el) el.scrollBy({ left: dir * Math.max(200, el.clientWidth * 0.7), behavior: reducedMotion() ? 'auto' : 'smooth' })
+  }
+  return (
+    <div className={s.countryRow}>
+      <div ref={track} id='radar-countries' className={s.countries} role='group' aria-label={t.countries.label}>
+        {order.map((code) => (
+          <button key={code} type='button' aria-pressed={country === code} onClick={() => onPick(code)}>
+            <span className={s.code} aria-hidden>
+              {code}
+            </span>
+            {countryName(code, lang)}
+          </button>
+        ))}
+      </div>
+      {edge.start && edge.end ? null : (
+        <div className={s.arrows}>
+          <button type='button' aria-controls='radar-countries' aria-label={`${t.rail.prev} — ${t.countries.label}`} disabled={edge.start} onClick={() => go(-1)}>
+            <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+              <path d='m15 6-6 6 6 6' />
+            </svg>
+          </button>
+          <button type='button' aria-controls='radar-countries' aria-label={`${t.rail.next} — ${t.countries.label}`} disabled={edge.end} onClick={() => go(1)}>
+            <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+              <path d='m9 6 6 6-6 6' />
+            </svg>
+          </button>
+        </div>
+      )}
+    </div>
   )
 }
 
