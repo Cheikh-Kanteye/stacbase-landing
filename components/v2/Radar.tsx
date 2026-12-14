@@ -1887,7 +1887,7 @@ function Rising({ rising, media, lang, player, onPlay }: BoardProps) {
   const rows = [...rising, ...media]
     .filter((i) => filter === 'all' || (filter === 'video' ? i.type === 'video' || i.type === 'post' : i.type === filter))
     .sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
-  const shown = rows.slice(0, all ? 15 : 5)
+  const shown = rows.slice(0, all ? 15 : 7)
   const kinds = (['hashtag', 'sound', 'video'] as const).filter((k) => [...rising, ...media].some((i) => (k === 'video' ? i.type === 'video' || i.type === 'post' : i.type === k)))
   return (
     <section id='ca-monte' aria-labelledby='up' className={s.cardLg}>
@@ -1908,7 +1908,7 @@ function Rising({ rising, media, lang, player, onPlay }: BoardProps) {
               ))}
             </div>
           ) : null}
-          {rows.length > 5 ? (
+          {rows.length > 7 ? (
             <button type='button' className={s.linkBtn} aria-expanded={all} onClick={() => setAll((x) => !x)}>
               {all ? b.less : b.all}
             </button>

@@ -365,7 +365,7 @@
 }
 
 .grid3 {
-  align-items: start;
+  align-items: stretch;
 }
 
 .grid3c {
@@ -2585,7 +2585,7 @@ a.creatorCard:hover {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (max-width: 960px) {
@@ -2627,4 +2627,13 @@ a.creatorCard:hover {
 
 .heroBlock svg {
   max-height: 300px;
+}
+
+/* Bento : les cartes d'une même rangée ont la même hauteur, sans vide en bas. */
+.firstRow > *,
+.grid3 > *,
+.grid3b > *,
+.grid3c > * {
+  height: 100%;
+  min-height: 0;
 }
