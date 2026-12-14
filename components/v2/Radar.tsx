@@ -1004,7 +1004,27 @@ function Board(p: BoardProps) {
       <div className={s.grid3}>
         {data.trends.length > 0 ? <Signals {...p} /> : null}
         {p.media.length > 0 ? <LiveFeed {...p} /> : null}
-        {p.quiz ? <Quiz {...p} quiz={p.quiz} /> : null}
+        {p.quiz || p.bench || p.told ? (
+          <div className={s.colStack}>
+            {p.quiz ? <Quiz {...p} quiz={p.quiz} /> : null}
+            {p.bench ? <Bench {...p} bench={p.bench} /> : null}
+            {p.told ? (
+              <section aria-labelledby='told' className={s.told}>
+                <h2 id='told'>{b.told.title}</h2>
+                <p>{b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)}</p>
+                <a
+                  className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.start}`}
+                  href={`https://wa.me/?text=${encodeURIComponent(`${b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)} ${radarShareUrl(lang, p.country, 'whatsapp')}`)}`}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  onClick={p.onShared}
+                >
+                  {b.told.share}
+                </a>
+              </section>
+            ) : null}
+          </div>
+        ) : null}
       </div>
       {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : null}
 
@@ -1013,25 +1033,7 @@ function Board(p: BoardProps) {
         {p.media.length >= 3 ? <Wall {...p} /> : null}
         {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
       </div>
-      <div className={s.grid3c}>
-        {data.creators.length > 0 ? <Creators {...p} /> : null}
-        {p.bench ? <Bench {...p} bench={p.bench} /> : null}
-        {p.told ? (
-          <section aria-labelledby='told' className={s.told}>
-            <h2 id='told'>{b.told.title}</h2>
-            <p>{b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)}</p>
-            <a
-              className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.start}`}
-              href={`https://wa.me/?text=${encodeURIComponent(`${b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)} ${radarShareUrl(lang, p.country, 'whatsapp')}`)}`}
-              target='_blank'
-              rel='noopener noreferrer'
-              onClick={p.onShared}
-            >
-              {b.told.share}
-            </a>
-          </section>
-        ) : null}
-      </div>
+      {data.creators.length > 0 ? <Creators {...p} /> : null}
     </>
   )
 }
@@ -1887,7 +1889,7 @@ function Rising({ rising, media, lang, player, onPlay }: BoardProps) {
   const rows = [...rising, ...media]
     .filter((i) => filter === 'all' || (filter === 'video' ? i.type === 'video' || i.type === 'post' : i.type === filter))
     .sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
-  const shown = rows.slice(0, all ? 15 : 5)
+  const shown = rows.slice(0, all ? 15 : 7)
   const kinds = (['hashtag', 'sound', 'video'] as const).filter((k) => [...rising, ...media].some((i) => (k === 'video' ? i.type === 'video' || i.type === 'post' : i.type === k)))
   return (
     <section id='ca-monte' aria-labelledby='up' className={s.cardLg}>
@@ -1908,7 +1910,7 @@ function Rising({ rising, media, lang, player, onPlay }: BoardProps) {
               ))}
             </div>
           ) : null}
-          {rows.length > 5 ? (
+          {rows.length > 7 ? (
             <button type='button' className={s.linkBtn} aria-expanded={all} onClick={() => setAll((x) => !x)}>
               {all ? b.less : b.all}
             </button>
