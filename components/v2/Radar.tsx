@@ -16,7 +16,7 @@ import type { ShareRequest } from './RadarShare'
 import type { EmbedTarget } from './RadarEmbed'
 import shareCss from './RadarShare.module.css'
 import { useReveal, Words } from '../site/motion'
-import { Arrow, Dock, HeroHeader } from './Chrome'
+import { Arrow, Dock } from './Chrome'
 import ui from './ui.module.css'
 import s from './Radar.module.css'
 
@@ -712,16 +712,6 @@ export function Radar({ lang }: { lang: Lang }) {
   }, [ready, data])
 
   const brand = 'stacbase'
-  const langSwitch = (
-    <div className={ui.lang} role='group' aria-label={t.langLabel}>
-      {LANGS.map((code) => (
-        <a key={code} href={RADAR_PATH[code]} hrefLang={code} lang={code} aria-current={lang === code ? 'true' : undefined}>
-          {code.toUpperCase()}
-        </a>
-      ))}
-    </div>
-  )
-
   return (
     <div id='top' className={`${ui.theme} ${s.radar}`}>
       <Dock
@@ -737,24 +727,6 @@ export function Radar({ lang }: { lang: Lang }) {
       />
 
       <main>
-        {/* ── Bandeau du site, léger : on est en mode outil ─────────────── */}
-        <div className={ui.heroWrap}>
-          <section className={`${ui.hero} ${s.band}`} aria-label={t.navLabel}>
-            <HeroHeader
-              brand={brand}
-              navLabel={t.navLabel}
-              links={t.nav}
-              menu={t.menu}
-              lang={langSwitch}
-              cta={
-                <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
-                  {t.cta.follow}
-                </a>
-              }
-            />
-          </section>
-        </div>
-
         {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
         <div className={s.stickyScope}>
           <div className={`${ui.wrap} ${s.bar}`}>
@@ -1015,19 +987,17 @@ function Board(p: BoardProps) {
       <ShareBand {...p} />
 
       <SectionHead n={3} title={sec.deeper[0]} lead={sec.deeper[1]} />
-      {data.series || data.hashtags.length > 0 ? (
-        <div className={s.rowWrap}>
-          {data.series && p.curveLines.length > 0 ? <Curve {...p} /> : null}
-          {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
-        </div>
-      ) : null}
+      <div className={s.rowWrap}>
+        {data.series && p.curveLines.length > 0 ? <Curve {...p} /> : <Waiting id='courbe' title={BOARD[lang].curve.title} text={BOARD[lang].waiting.curve} />}
+        {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
+      </div>
       {p.media.length > 0 ? (
         <div className={s.grid3b}>
           <TopPosts {...p} />
           {p.media.length >= 3 ? <Wall {...p} /> : null}
         </div>
       ) : null}
-      {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : null}
+      {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : <Waiting id='frontieres' title={BOARD[lang].cross.title} text={BOARD[lang].waiting.cross} />}
 
       <SectionHead n={4} title={sec.actions[0]} lead={sec.actions[1]} />
       <div className={s.grid3c}>
@@ -1036,6 +1006,18 @@ function Board(p: BoardProps) {
         <ActionTarget {...p} />
       </div>
     </>
+  )
+}
+
+/** Bloc de la maquette dont les données ne sont pas encore là : on garde sa place et on dit pourquoi. */
+function Waiting({ id, title, text }: { id: string; title: string; text: string }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-t`} className={s.cardLg}>
+      <h2 id={`${id}-t`} className={s.h2s}>
+        {title}
+      </h2>
+      <p className={s.sub}>{text}</p>
+    </section>
   )
 }
 
@@ -1279,14 +1261,12 @@ function ActionTarget({ data, lang, country, hours, media }: BoardProps) {
 }
 
 /* Idée du jour (jaune) : la première tendance sûre pour une marque. */
-function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, onPlay, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
+function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
   const b = BOARD[lang].idea
   const text = idea[lang]
   const [copied, setCopied] = useState(false)
   const items = trendItems(idea)
   const main = items[0]
-  // Les vidéos et publications sur lesquelles l'idée s'appuie : la preuve, jouable sur la page.
-  const proofs = items.filter((m) => m.type === 'video' || m.type === 'post').slice(0, 4)
   const growth = trendGrowth(idea)
   const format = formatWord(text.format, lang)
   const copy = async () => {
@@ -1317,10 +1297,10 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, onPlay,
         <span className={s.ideaChip}>{idea.safety === 'safe' ? b.safe : b.sensitive}</span>
       </div>
       <h2 id='idea' className={s.ideaTitle}>
-        « {text.title} »
+        « {text.format || text.title} »
       </h2>
       <p className={s.ideaLead}>
-        {text.what} {text.why}
+        <b>{b.theme}</b> {text.title}. {text.why}
       </p>
       <div className={s.ideaTiles}>
         {format ? (
@@ -1346,36 +1326,6 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, onPlay,
           </div>
         ) : null}
       </div>
-      {text.format ? (
-        <p className={s.ideaTodo}>
-          <b>{b.todo}</b> {text.format}
-        </p>
-      ) : null}
-      {proofs.length > 0 ? (
-        <div className={s.ideaProofs}>
-          <span className={s.ideaProofsTitle}>{b.proofs}</span>
-          <div className={s.ideaProofGrid}>
-            {proofs.map((m) => (
-              <button key={m.id} type='button' className={s.ideaProof} onClick={() => onPlay(embedOf(m))}>
-                <span className={s.ideaProofThumb}>
-                  {safeUrl(m.thumbnail) ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={safeUrl(m.thumbnail) as string} alt='' loading='lazy' decoding='async' referrerPolicy='no-referrer' />
-                  ) : null}
-                  <span className={s.videoPlay} aria-hidden>
-                    ▶
-                  </span>
-                </span>
-                <span className={s.ideaProofText}>{m.label}</span>
-                <small>
-                  {handleOf(m.handle) ?? PLATFORM_NAMES[m.platform]}
-                  {m.metrics.views ? ` · ${compactNum(m.metrics.views, lang)} ${RADAR[lang].metrics.views}` : ''}
-                </small>
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : null}
       <div className={s.ideaBtns}>
         <button type='button' className={`${ui.btn} ${ui.btnWhite} ${ui.btnSm}`} onClick={copy}>
           {copied ? b.copied : b.copy}
@@ -1464,15 +1414,10 @@ function Inspiration({ data, lang, idea, trendItems, focus }: BoardProps) {
           <span className={s.tagBlue}>{cur.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')}</span>
           {cur.category ? <span className={s.tagWhite}>{cur.category}</span> : null}
         </div>
-        <span className={s.museHook}>« {text.title} »</span>
+        <span className={s.museHook}>« {text.format || text.title} »</span>
         <span className={s.museWhy}>
-          <b>{b.why}</b> {text.why}
+          <b>{b.theme}</b> {text.title}
         </span>
-        {items.length ? (
-          <span className={s.museBase}>
-            {b.base} {items.slice(0, 3).map((i) => i.label).join(', ')}
-          </span>
-        ) : null}
       </div>
       <div className={s.museBtns}>
         <button type='button' className={`${ui.btn} ${ui.btnInk} ${ui.btnSm} ${s.grow}`} onClick={() => { setIx((i) => i + 1); setFlip((f) => f + 1) }}>
@@ -1935,15 +1880,23 @@ function Top5({ top, topLoading, period, onPeriod, data, lang, country, onShare,
 }
 
 /* Ça monte : hashtags, sons (à écouter) et vidéos, par évolution depuis la veille. */
-function Rising({ rising, media, lang, player, onPlay }: BoardProps) {
+function Rising({ rising, data, lang, player, onPlay, trendItems, trendGrowth }: BoardProps) {
   const b = BOARD[lang].up
-  const [filter, setFilter] = useState<'all' | 'hashtag' | 'sound' | 'video'>('all')
+  const [filter, setFilter] = useState<'all' | 'topic' | 'hashtag' | 'sound'>('all')
   const [all, setAll] = useState(false)
-  const rows = [...rising, ...media]
-    .filter((i) => filter === 'all' || (filter === 'video' ? i.type === 'video' || i.type === 'post' : i.type === filter))
-    .sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
+  // Les sujets de l'IA (tendances) avec la croissance et le stade de leur élément principal.
+  const topics: RadarItem[] = data.trends.map((tr, n) => {
+    const main = trendItems(tr)[0]
+    return {
+      id: `topic:${tr.key}`, platform: tr.platforms[0] ?? main?.platform ?? 'tiktok', type: 'topic' as unknown as RadarItem['type'], label: tr[lang].title, url: null,
+      rank: n + 1, metrics: {}, growth: trendGrowth(tr), stage: main?.stage ?? 'emerging', handle: null, author: null, thumbnail: null,
+    }
+  })
+  const subjects = [...topics, ...rising.filter((i) => i.type === 'hashtag' || i.type === 'sound')]
+  const kindOf = (i: RadarItem) => (i.type as string) as 'topic' | 'hashtag' | 'sound'
+  const rows = subjects.filter((i) => filter === 'all' || kindOf(i) === filter).sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
   const shown = rows.slice(0, all ? 15 : 7)
-  const kinds = (['hashtag', 'sound', 'video'] as const).filter((k) => [...rising, ...media].some((i) => (k === 'video' ? i.type === 'video' || i.type === 'post' : i.type === k)))
+  const kinds = (['topic', 'hashtag', 'sound'] as const).filter((k) => subjects.some((i) => kindOf(i) === k))
   return (
     <section id='ca-monte' aria-labelledby='up' className={s.cardLg}>
       <div className={s.betweenWrap}>
@@ -1958,7 +1911,7 @@ function Rising({ rising, media, lang, player, onPlay }: BoardProps) {
               </button>
               {kinds.map((k) => (
                 <button key={k} type='button' className={s.pillBtn} aria-pressed={filter === k} onClick={() => setFilter(k)}>
-                  {k === 'hashtag' ? b.tags : k === 'sound' ? b.sounds : b.videos}
+                  {k === 'hashtag' ? b.tags : k === 'sound' ? b.sounds : b.topics}
                 </button>
               ))}
             </div>
