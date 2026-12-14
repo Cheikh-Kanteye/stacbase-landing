@@ -16,7 +16,7 @@ import type { ShareRequest } from './RadarShare'
 import type { EmbedTarget } from './RadarEmbed'
 import shareCss from './RadarShare.module.css'
 import { useReveal, Words } from '../site/motion'
-import { Arrow } from './Chrome'
+import { Arrow, Dock } from './Chrome'
 import ui from './ui.module.css'
 import s from './Radar.module.css'
 
@@ -712,12 +712,31 @@ export function Radar({ lang }: { lang: Lang }) {
   }, [ready, data])
 
   const brand = 'stacbase'
+  // Même seuil que le menu flottant (Dock) : quand il descend, la barre des filtres se range dessous.
+  const [docked, setDocked] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setDocked(window.scrollY > window.innerHeight * 0.85)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
     <div id='top' className={`${ui.theme} ${s.radar}`}>
+      <Dock
+        brand={brand}
+        navLabel={t.navLabel}
+        links={t.nav}
+        menu={t.menu}
+        cta={
+          <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
+            {t.cta.follow}
+          </a>
+        }
+      />
       <main>
         {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
         <div className={s.stickyScope}>
-          <div className={`${ui.wrap} ${s.bar}`}>
+          <div className={`${ui.wrap} ${s.bar}`} data-docked={docked || undefined}>
             {industries.some((x) => x.count > 0) ? (
               <div className={s.industryRow} role='group' aria-label={b.industry.label}>
                 <span className={s.filterLabel}>{b.industry.label}</span>
