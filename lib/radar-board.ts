@@ -72,6 +72,7 @@ export const BOARD = {
     cloud: { title: 'Hashtags en trend', when: 'Aujourd’hui', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Touchez un autre hashtag' },
     top: { title: 'Top 5 du jour', when: { day: 'Aujourd’hui', week: '7 jours', month: '30 jours' } as Record<TopPeriod, string>, see: 'Voir', foot: 'Classés par interactions (j’aime + commentaires + partages), créateurs et freelances seulement' },
     up: { title: 'Ça monte', all: 'Tout voir', less: 'Moins', filter: 'Filtrer', any: 'Tout', tags: 'Hashtags', sounds: 'Sons', videos: 'Vidéos', cols: ['#', 'Sujet', 'Plateforme', 'vs hier', 'Stade'] },
+    videos: { title: 'Vidéos du jour', lead: 'TikTok, Reels et Shorts qui marchent aujourd’hui. Cliquez pour regarder ici.', play: 'Regarder' },
     creators: { title: 'Creator Radar', all: 'Tout voir', less: 'Moins', followers: 'abonnés' },
     bench: {
       title: 'Le chiffre à citer', copy: 'Copier avec la source', copied: 'Copié',
@@ -145,6 +146,7 @@ export const BOARD = {
     cloud: { title: 'Trending hashtags', when: 'Today', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Tap another hashtag' },
     top: { title: 'Today’s Top 5', when: { day: 'Today', week: '7 days', month: '30 days' } as Record<TopPeriod, string>, see: 'View', foot: 'Ranked by interactions (likes + comments + shares), creators and freelancers only' },
     up: { title: 'Rising', all: 'See all', less: 'Less', filter: 'Filter', any: 'All', tags: 'Hashtags', sounds: 'Sounds', videos: 'Videos', cols: ['#', 'Topic', 'Platform', 'vs yesterday', 'Stage'] },
+    videos: { title: 'Videos of the day', lead: 'TikToks, Reels and Shorts that work today. Click to watch here.', play: 'Watch' },
     creators: { title: 'Creator Radar', all: 'See all', less: 'Less', followers: 'followers' },
     bench: {
       title: 'The number to quote', copy: 'Copy with the source', copied: 'Copied',
