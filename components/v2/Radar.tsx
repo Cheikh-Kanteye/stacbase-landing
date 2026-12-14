@@ -1263,12 +1263,14 @@ function ActionTarget({ data, lang, country, hours, media }: BoardProps) {
 }
 
 /* Idée du jour (jaune) : la première tendance sûre pour une marque. */
-function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
+function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, onPlay, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
   const b = BOARD[lang].idea
   const text = idea[lang]
   const [copied, setCopied] = useState(false)
   const items = trendItems(idea)
   const main = items[0]
+  // Les vidéos et publications sur lesquelles l'idée s'appuie : la preuve, jouable sur la page.
+  const proofs = items.filter((m) => m.type === 'video' || m.type === 'post').slice(0, 4)
   const growth = trendGrowth(idea)
   const format = formatWord(text.format, lang)
   const copy = async () => {
@@ -1332,6 +1334,31 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRe
         <p className={s.ideaTodo}>
           <b>{b.todo}</b> {text.format}
         </p>
+      ) : null}
+      {proofs.length > 0 ? (
+        <div className={s.ideaProofs}>
+          <span className={s.ideaProofsTitle}>{b.proofs}</span>
+          <div className={s.ideaProofGrid}>
+            {proofs.map((m) => (
+              <button key={m.id} type='button' className={s.ideaProof} onClick={() => onPlay(embedOf(m))}>
+                <span className={s.ideaProofThumb}>
+                  {safeUrl(m.thumbnail) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={safeUrl(m.thumbnail) as string} alt='' loading='lazy' decoding='async' referrerPolicy='no-referrer' />
+                  ) : null}
+                  <span className={s.videoPlay} aria-hidden>
+                    ▶
+                  </span>
+                </span>
+                <span className={s.ideaProofText}>{m.label}</span>
+                <small>
+                  {handleOf(m.handle) ?? PLATFORM_NAMES[m.platform]}
+                  {m.metrics.views ? ` · ${compactNum(m.metrics.views, lang)} ${RADAR[lang].metrics.views}` : ''}
+                </small>
+              </button>
+            ))}
+          </div>
+        </div>
       ) : null}
       <div className={s.ideaBtns}>
         <button type='button' className={`${ui.btn} ${ui.btnWhite} ${ui.btnSm}`} onClick={copy}>

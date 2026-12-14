@@ -22,6 +22,7 @@ export const BOARD = {
     tickerLabel: 'Ce qui monte',
     isNew: 'nouveau',
     idea: {
+      proofs: 'Les posts sur lesquels l’idée s’appuie',
       tag: 'Idée du jour', linked: 'Liée à', safe: 'Sûr pour les marques', sensitive: 'Sujet sensible',
       format: 'Format', platforms: 'Plateformes', slot: 'Meilleur créneau', sector: 'Secteur', todo: 'À faire cette semaine :',
       copy: 'Copier le brief complet', copied: 'Brief copié', share: 'Partager l’idée',
@@ -134,6 +135,7 @@ export const BOARD = {
     tickerLabel: 'Rising now',
     isNew: 'new',
     idea: {
+      proofs: 'The posts behind this idea',
       tag: 'Idea of the day', linked: 'Linked to', safe: 'Brand-safe', sensitive: 'Sensitive topic',
       format: 'Format', platforms: 'Platforms', slot: 'Best slot', sector: 'Sector', todo: 'To do this week:',
       copy: 'Copy the full brief', copied: 'Brief copied', share: 'Share the idea',
