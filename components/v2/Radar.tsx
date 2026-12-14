@@ -455,6 +455,16 @@ export function Radar({ lang }: { lang: Lang }) {
   const [newCount, setNewCount] = useState<number | null>(null)
   const [focus, setFocus] = useState<{ top: number | null; trend: string | null }>({ top: null, trend: null })
   const [active, setActive] = useState<string>('idee')
+  // Ordre des pays tiré au hasard à chaque visite (après le rendu, pour garder la page statique identique).
+  const [order, setOrder] = useState<readonly RadarCountry[]>(RADAR_COUNTRIES)
+  useEffect(() => {
+    const list: RadarCountry[] = [...RADAR_COUNTRIES]
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[list[i], list[j]] = [list[j], list[i]]
+    }
+    setOrder(list)
+  }, [])
   const deepLink = useRef<{ country: string | null; top: number | null; trend: string | null } | null>(null)
   const player = useSoundPlayer()
   useReveal(`${lang}-${status}-${country}`)
@@ -774,7 +784,7 @@ export function Radar({ lang }: { lang: Lang }) {
         <div className={s.stickyScope}>
           <div className={`${ui.wrap} ${s.bar}`}>
             <div className={s.countries} role='group' aria-label={t.countries.label}>
-              {RADAR_COUNTRIES.map((code) => (
+              {order.map((code) => (
                 <button key={code} type='button' aria-pressed={country === code} onClick={() => setCountry(code)}>
                   <span className={s.code} aria-hidden>
                     {code}
@@ -955,6 +965,8 @@ function Board(p: BoardProps) {
         {p.idea ? <IdeaCard {...p} idea={p.idea} /> : null}
         {data.trends.length > 1 ? <Inspiration {...p} /> : null}
       </div>
+
+      {p.media.length > 0 ? <Videos {...p} /> : null}
 
       <Kpis {...p} />
 
@@ -1968,6 +1980,47 @@ function Carousel({ id, title, lang, children }: { id: string; title: string; la
         {children}
       </ul>
     </>
+  )
+}
+
+/* Vidéos du jour : les TikTok, Reels et Shorts du relevé, en grandes cartes verticales lisibles sur la page. */
+function Videos({ media, lang, onPlay }: BoardProps) {
+  const b = BOARD[lang].videos
+  const m = RADAR[lang].metrics
+  const list = [...media].sort((a, c) => (c.metrics.views ?? c.metrics.likes ?? 0) - (a.metrics.views ?? a.metrics.likes ?? 0)).slice(0, 12)
+  return (
+    <section id='videos' aria-labelledby='videos-title' className={s.cardLg}>
+      <p className={s.sub}>{b.lead}</p>
+      <Carousel id='videos-title' title={b.title} lang={lang}>
+        {list.map((v) => {
+          const who = handleOf(v.handle) ?? PLATFORM_NAMES[v.platform]
+          const url = safeUrl(v.thumbnail)
+          const metric = v.metrics.views ? `${compactNum(v.metrics.views, lang)} ${m.views}` : v.metrics.likes ? `${compactNum(v.metrics.likes, lang)} ${m.likes}` : null
+          return (
+            <li key={v.id} className={s.videoSlide}>
+              <button type='button' className={s.videoCard} aria-label={`${b.play} — ${who}`} onClick={() => onPlay(embedOf(v))}>
+                <span className={s.videoThumb} data-p={v.platform}>
+                  {url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={url} alt='' loading='lazy' decoding='async' referrerPolicy='no-referrer' onError={(e) => (e.currentTarget.style.display = 'none')} />
+                  ) : null}
+                  <span className={s.videoPlatform}>
+                    <PlatformIcon platform={v.platform} size={14} />
+                    {PLATFORM_NAMES[v.platform]}
+                  </span>
+                  <span className={s.videoPlay} aria-hidden>
+                    ▶
+                  </span>
+                  {metric ? <span className={s.videoMetric}>{metric}</span> : null}
+                </span>
+                <span className={s.videoCaption}>{v.label}</span>
+                <span className={s.sub}>{who}</span>
+              </button>
+            </li>
+          )
+        })}
+      </Carousel>
+    </section>
   )
 }
 
