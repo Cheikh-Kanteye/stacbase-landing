@@ -2929,3 +2929,60 @@ div.radar :is(.h1, .h2, .h2s, .h2xs, .hourBest span, .actionRate, .tg, .sectionH
   min-height: 360px;
   contain: size;
 }
+
+/* ── Filtre par industrie (au-dessus du pays) ────────────────────────── */
+
+.industryRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(23 17 42 / 0.04), 0 8px 24px rgb(23 17 42 / 0.06);
+  scrollbar-width: none;
+}
+
+.industryRow::-webkit-scrollbar {
+  display: none;
+}
+
+.industryRow .filterLabel {
+  flex: none;
+  margin-right: 6px;
+}
+
+.industryPill {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.industryPill small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.industryPill[aria-pressed='true'] {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+
+.industryPill[aria-pressed='true'] small {
+  color: rgb(255 255 255 / 0.7);
+}
