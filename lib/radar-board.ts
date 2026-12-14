@@ -77,6 +77,13 @@ export const BOARD = {
     cloud: { title: 'Hashtags en trend', when: 'Aujourd’hui', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Touchez un autre hashtag' },
     top: { title: 'Top 5 du jour', when: { day: 'Aujourd’hui', week: '7 jours', month: '30 jours' } as Record<TopPeriod, string>, see: 'Voir', foot: 'Classés par interactions (j’aime + commentaires + partages), créateurs et freelances seulement' },
     up: { title: 'Ça monte', all: 'Tout voir', less: 'Moins', filter: 'Filtrer', any: 'Tout', tags: 'Hashtags', sounds: 'Sons', videos: 'Vidéos', cols: ['#', 'Sujet', 'Plateforme', 'vs hier', 'Stade'] },
+    summary: { tag: 'Hashtag qui monte', format: 'Format qui marche', hour: 'Meilleure heure', shortVideo: 'Vidéo courte' },
+    sections: {
+      works: ['Ce qui marche aujourd’hui', 'Les posts, les sujets et les vidéos qui font réagir dans votre pays.'],
+      post: ['Quoi publier', 'L’idée du jour, le format à copier et le bon moment pour publier.'],
+      live: ['En direct', 'Les signaux du relevé, le fil des publications et ce qui passe d’un pays à l’autre.'],
+      who: ['Qui en parle', 'Les mentions, les hashtags et les créateurs qui montent.'],
+    },
     videos: { title: 'Vidéos du jour', lead: 'TikTok, Reels et Shorts qui marchent aujourd’hui. Cliquez pour regarder ici.', play: 'Regarder' },
     creators: { title: 'Creator Radar', all: 'Tout voir', less: 'Moins', followers: 'abonnés' },
     bench: {
@@ -156,6 +163,13 @@ export const BOARD = {
     cloud: { title: 'Trending hashtags', when: 'Today', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Tap another hashtag' },
     top: { title: 'Today’s Top 5', when: { day: 'Today', week: '7 days', month: '30 days' } as Record<TopPeriod, string>, see: 'View', foot: 'Ranked by interactions (likes + comments + shares), creators and freelancers only' },
     up: { title: 'Rising', all: 'See all', less: 'Less', filter: 'Filter', any: 'All', tags: 'Hashtags', sounds: 'Sounds', videos: 'Videos', cols: ['#', 'Topic', 'Platform', 'vs yesterday', 'Stage'] },
+    summary: { tag: 'Rising hashtag', format: 'Format that works', hour: 'Best hour', shortVideo: 'Short video' },
+    sections: {
+      works: ['What works today', 'The posts, topics and videos people react to in your country.'],
+      post: ['What to post', 'The idea of the day, the format to copy and the right time to post.'],
+      live: ['Live', 'Reading signals, the post feed and what crosses borders.'],
+      who: ['Who’s talking', 'Mentions, hashtags and rising creators.'],
+    },
     videos: { title: 'Videos of the day', lead: 'TikToks, Reels and Shorts that work today. Click to watch here.', play: 'Watch' },
     creators: { title: 'Creator Radar', all: 'See all', less: 'Less', followers: 'followers' },
     bench: {

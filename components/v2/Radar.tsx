@@ -679,6 +679,17 @@ export function Radar({ lang }: { lang: Lang }) {
     ['createurs', b.rubrics.creators], ['frontieres', b.rubrics.map], ['chiffre', b.rubrics.bench], ['quand-publier', b.rubrics.calendar],
   ]
   const shown = rubrics.filter(([id]) => blocks[id])
+  // Résumé de la carte de filtres : hashtag qui monte, format qui marche, meilleure heure.
+  const summary = useMemo(() => {
+    const out: Array<[string, string]> = []
+    if (!data || !ready) return out
+    const tag = [...data.hashtags].sort((a, c) => (c.growth ?? -1) - (a.growth ?? -1))[0]
+    if (tag) out.push([b.summary.tag, tag.label])
+    const fmt = idea ? formatWord(idea[lang].format, lang) ?? b.summary.shortVideo : null
+    if (fmt) out.push([b.summary.format, fmt])
+    if (hours) out.push([b.summary.hour, hourSlot(hours.best, lang)])
+    return out
+  }, [data, ready, idea, hours, lang, b])
 
   // La rubrique en cours de lecture (pilule active).
   useEffect(() => {
@@ -789,21 +800,28 @@ export function Radar({ lang }: { lang: Lang }) {
         {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
         <div className={s.stickyScope}>
           <div className={`${ui.wrap} ${s.bar}`}>
-            <CountryBar order={order} country={country} lang={lang} onPick={setCountry} />
-            {shown.length > 0 ? (
-              <div className={s.barRow}>
-                <nav aria-label={b.rubrics.label} className={s.rubrics}>
-                  {shown.map(([id, label]) => (
-                    <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>
-                      {label}
-                    </a>
+            <div className={s.filters}>
+              <label className={s.filterField}>
+                <span className={s.filterLabel}>{t.countries.label}</span>
+                <select className={s.countrySelect} value={country} onChange={(e) => isRadarCountry(e.target.value) && setCountry(e.target.value)}>
+                  {order.map((code) => (
+                    <option key={code} value={code}>
+                      {countryName(code, lang)}
+                    </option>
                   ))}
-                </nav>
-                <a href={whatsappBrief} target='_blank' rel='noopener noreferrer' className={`${ui.btn} ${ui.btnInk} ${s.btnXs}`} onClick={shared}>
-                  {b.whatsapp}
-                </a>
+                </select>
+              </label>
+              <div className={s.summary}>
+                {summary.map(([label, value]) => (
+                  <span key={label} className={s.summaryChip}>
+                    {label} <b>{value}</b>
+                  </span>
+                ))}
               </div>
-            ) : null}
+              <a href={whatsappBrief} target='_blank' rel='noopener noreferrer' className={`${ui.btn} ${ui.btnInk} ${s.btnXs}`} onClick={shared}>
+                {b.whatsapp}
+              </a>
+            </div>
           </div>
 
           <div className={`${ui.wrap} ${s.board}`}>
@@ -949,26 +967,37 @@ interface BoardProps {
 
 const embedOf = (i: RadarItem): EmbedTarget => ({ id: i.id, platform: i.platform, url: i.url, label: i.label, thumbnail: i.thumbnail })
 
+/** Titre de section numéroté (« 1 · Ce qui marche aujourd'hui »). */
+function SectionHead({ n, title, lead }: { n: number; title: string; lead: string }) {
+  return (
+    <div className={s.sectionHead}>
+      <span className={s.sectionNum}>{n}</span>
+      <div>
+        <h2 className={s.h2s}>{title}</h2>
+        <p className={s.sub}>{lead}</p>
+      </div>
+    </div>
+  )
+}
+
 function Board(p: BoardProps) {
   const { data, lang } = p
   const b = BOARD[lang]
+  const sec = b.sections
   return (
     <>
+      <SectionHead n={1} title={sec.works[0]} lead={sec.works[1]} />
+      <div className={s.topRow}>
+        <Top5 {...p} />
+        {p.rising.length + p.media.length > 0 ? <Rising {...p} /> : null}
+      </div>
+      {p.media.length > 0 ? <Videos {...p} /> : null}
+
+      <SectionHead n={2} title={sec.post[0]} lead={sec.post[1]} />
       <div className={s.rowWrap}>
         {p.idea ? <IdeaCard {...p} idea={p.idea} /> : null}
         {data.trends.length > 1 ? <Inspiration {...p} /> : null}
       </div>
-
-      {p.media.length > 0 ? <Videos {...p} /> : null}
-
-      <Kpis {...p} />
-
-      <div className={s.grid3}>
-        {data.trends.length > 0 ? <Signals {...p} /> : null}
-        {p.media.length > 0 ? <LiveFeed {...p} /> : null}
-        {p.quiz ? <Quiz {...p} quiz={p.quiz} /> : null}
-      </div>
-
       {data.series || p.hours ? (
         <div className={s.rowWrap}>
           {data.series && p.curveLines.length > 0 ? <Curve {...p} /> : null}
@@ -976,16 +1005,20 @@ function Board(p: BoardProps) {
         </div>
       ) : null}
 
+      <SectionHead n={3} title={sec.live[0]} lead={sec.live[1]} />
+      <Kpis {...p} />
+      <div className={s.grid3}>
+        {data.trends.length > 0 ? <Signals {...p} /> : null}
+        {p.media.length > 0 ? <LiveFeed {...p} /> : null}
+        {p.quiz ? <Quiz {...p} quiz={p.quiz} /> : null}
+      </div>
       {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : null}
 
+      <SectionHead n={4} title={sec.who[0]} lead={sec.who[1]} />
       <div className={s.grid3b}>
         {p.media.length >= 3 ? <Wall {...p} /> : null}
         {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
-        <Top5 {...p} />
       </div>
-
-      {p.rising.length + p.media.length > 0 ? <Rising {...p} /> : null}
-
       <div className={s.grid3c}>
         {data.creators.length > 0 ? <Creators {...p} /> : null}
         {p.bench ? <Bench {...p} bench={p.bench} /> : null}
@@ -2001,68 +2034,6 @@ function Carousel({ id, title, lang, children }: { id: string; title: string; la
         {children}
       </ul>
     </>
-  )
-}
-
-/** Barre des pays : défilement horizontal avec flèches ; le pays choisi reste visible. */
-function CountryBar({ order, country, lang, onPick }: { order: readonly RadarCountry[]; country: RadarCountry; lang: Lang; onPick: (c: RadarCountry) => void }) {
-  const t = RADAR[lang]
-  const track = useRef<HTMLDivElement>(null)
-  const [edge, setEdge] = useState({ start: true, end: false })
-  const update = useCallback(() => {
-    const el = track.current
-    if (!el) return
-    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
-  }, [])
-  useEffect(() => {
-    const el = track.current
-    if (!el) return
-    update()
-    el.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      el.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [update, order])
-  useEffect(() => {
-    const el = track.current
-    const btn = el?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
-    if (!el || !btn) return
-    const left = btn.offsetLeft - el.offsetLeft
-    if (left < el.scrollLeft || left + btn.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollTo({ left: Math.max(0, left - 40), behavior: reducedMotion() ? 'auto' : 'smooth' })
-  }, [country, order])
-  const go = (dir: 1 | -1) => {
-    const el = track.current
-    if (el) el.scrollBy({ left: dir * Math.max(200, el.clientWidth * 0.7), behavior: reducedMotion() ? 'auto' : 'smooth' })
-  }
-  return (
-    <div className={s.countryRow}>
-      <div ref={track} id='radar-countries' className={s.countries} role='group' aria-label={t.countries.label}>
-        {order.map((code) => (
-          <button key={code} type='button' aria-pressed={country === code} onClick={() => onPick(code)}>
-            <span className={s.code} aria-hidden>
-              {code}
-            </span>
-            {countryName(code, lang)}
-          </button>
-        ))}
-      </div>
-      {edge.start && edge.end ? null : (
-        <div className={s.arrows}>
-          <button type='button' aria-controls='radar-countries' aria-label={`${t.rail.prev} — ${t.countries.label}`} disabled={edge.start} onClick={() => go(-1)}>
-            <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
-              <path d='m15 6-6 6 6 6' />
-            </svg>
-          </button>
-          <button type='button' aria-controls='radar-countries' aria-label={`${t.rail.next} — ${t.countries.label}`} disabled={edge.end} onClick={() => go(1)}>
-            <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
-              <path d='m9 6 6 6-6 6' />
-            </svg>
-          </button>
-        </div>
-      )}
-    </div>
   )
 }
 
