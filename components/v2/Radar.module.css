@@ -1656,6 +1656,7 @@
 
 .table {
   width: 100%;
+  table-layout: fixed;
   border-spacing: 0;
   border-collapse: separate;
 }
@@ -2580,7 +2581,7 @@ a.creatorCard:hover {
   font-weight: 700;
 }
 
-.topRow {
+.firstRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 16px;
@@ -2588,11 +2589,42 @@ a.creatorCard:hover {
 }
 
 @media (max-width: 960px) {
-  .topRow {
+  .firstRow {
     grid-template-columns: 1fr;
   }
 
   .summary {
     justify-content: flex-start;
   }
+}
+
+/* ── Mode outil : bandeau fin et bloc radar compact ──────────────────── */
+
+.band {
+  min-height: 0 !important;
+}
+
+.heroBlock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgb(91 43 224 / 0.45), transparent 70%),
+    var(--night);
+  color: #fff;
+}
+
+.heroBlock .heroBody {
+  padding: 28px 32px 20px;
+  gap: 24px;
+}
+
+.heroBlock .h1 {
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.heroBlock svg {
+  max-height: 300px;
 }
