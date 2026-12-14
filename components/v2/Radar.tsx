@@ -733,9 +733,9 @@ export function Radar({ lang }: { lang: Lang }) {
       />
 
       <main>
-        {/* ── Hero : la photo du radar, comme les autres pages ─────────── */}
+        {/* ── Bandeau du site, léger : on est en mode outil ─────────────── */}
         <div className={ui.heroWrap}>
-          <section className={`${ui.hero} ${s.hero}`} aria-labelledby='radar-title'>
+          <section className={`${ui.hero} ${s.band}`} aria-label={t.navLabel}>
             <HeroHeader
               brand={brand}
               navLabel={t.navLabel}
@@ -743,57 +743,11 @@ export function Radar({ lang }: { lang: Lang }) {
               menu={t.menu}
               lang={langSwitch}
               cta={
-                <a href={LINKS.login} className={`${ui.btn} ${ui.btnWhite} ${ui.btnSm}`}>
-                  {t.signIn}
+                <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
+                  {t.cta.follow}
                 </a>
               }
             />
-            <div className={s.heroBody}>
-              <div className={s.heroText}>
-                <div className={s.heroChips}>
-                  <span className={s.liveChip}>
-                    <span className={s.liveDot} />
-                    {status === 'loading' ? t.loading : data?.updatedAt ? `${b.live} ${since(data.updatedAt, now, lang)}` : data?.day ? `${t.updatedNever} ${dayLabel(data.day, lang)}` : countryName(country, lang)}
-                  </span>
-                  {newCount ? <span className={s.newChip}>{b.newSince(newCount)}</span> : null}
-                </div>
-                <h1 id='radar-title' className={`${ui.h1} ${s.h1}`}>
-                  <Words text={t.hero.title} delay={120} />
-                </h1>
-                <p className={ui.heroLead} data-reveal style={{ '--d': '420ms' } as CSSProperties}>
-                  {t.hero.lead}
-                </p>
-                <div className={s.heroCta} data-reveal style={{ '--d': '560ms' } as CSSProperties}>
-                  <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop}`}>
-                    {t.cta.follow}
-                    <Arrow />
-                  </a>
-                  <a href='#top5' className={`${ui.btn} ${ui.btnLine}`}>
-                    {t.top.title}
-                  </a>
-                </div>
-                <div role='group' aria-label={b.periodLabel} className={s.periods}>
-                  {(['live', 'd1', 'd7', 'd30'] as HeroPeriod[]).map((p) => {
-                    const ok = HERO_TO_TOP[p] === 'day' || available.includes(HERO_TO_TOP[p])
-                    return (
-                      <button
-                        key={p}
-                        type='button'
-                        className={s.dp}
-                        aria-pressed={heroPeriod === p}
-                        disabled={!ok}
-                        title={ok ? undefined : b.periodSoon}
-                        onClick={() => setHeroPeriod(p)}
-                      >
-                        {b.periods[p]}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-              <RadarScope labels={ready ? blipLabels : []} label={b.radarLabel} />
-            </div>
-            {ready ? <Marquee items={ticker} lang={lang} /> : null}
           </section>
         </div>
 
@@ -825,6 +779,47 @@ export function Radar({ lang }: { lang: Lang }) {
           </div>
 
           <div className={`${ui.wrap} ${s.board}`}>
+            <SectionHead n={1} title={b.sections.works[0]} lead={b.sections.works[1]} />
+            <section className={s.heroBlock} aria-labelledby='radar-title'>
+              <div className={s.heroBody}>
+                <div className={s.heroText}>
+                  <div className={s.heroChips}>
+                    <span className={s.liveChip}>
+                      <span className={s.liveDot} />
+                      {status === 'loading' ? t.loading : data?.updatedAt ? `${b.live} ${since(data.updatedAt, now, lang)}` : data?.day ? `${t.updatedNever} ${dayLabel(data.day, lang)}` : countryName(country, lang)}
+                    </span>
+                    {newCount ? <span className={s.newChip}>{b.newSince(newCount)}</span> : null}
+                  </div>
+                  <h1 id='radar-title' className={`${ui.h1} ${s.h1}`}>
+                    <Words text={t.hero.title} delay={120} />
+                  </h1>
+                  <p className={ui.heroLead} data-reveal style={{ '--d': '420ms' } as CSSProperties}>
+                    {t.hero.lead}
+                  </p>
+                  <div role='group' aria-label={b.periodLabel} className={s.periods}>
+                    {(['live', 'd1', 'd7', 'd30'] as HeroPeriod[]).map((p) => {
+                      const ok = HERO_TO_TOP[p] === 'day' || available.includes(HERO_TO_TOP[p])
+                      return (
+                        <button
+                          key={p}
+                          type='button'
+                          className={s.dp}
+                          aria-pressed={heroPeriod === p}
+                          disabled={!ok}
+                          title={ok ? undefined : b.periodSoon}
+                          onClick={() => setHeroPeriod(p)}
+                        >
+                          {b.periods[p]}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+                <RadarScope labels={ready ? blipLabels : []} label={b.radarLabel} />
+              </div>
+              {ready ? <Marquee items={ticker} lang={lang} /> : null}
+            </section>
+
             {status === 'loading' ? (
               <RadarSkeleton />
             ) : null}
@@ -986,8 +981,7 @@ function Board(p: BoardProps) {
   const sec = b.sections
   return (
     <>
-      <SectionHead n={1} title={sec.works[0]} lead={sec.works[1]} />
-      <div className={s.topRow}>
+      <div className={s.firstRow}>
         <Top5 {...p} />
         {p.rising.length + p.media.length > 0 ? <Rising {...p} /> : null}
       </div>
