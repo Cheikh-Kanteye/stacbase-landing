@@ -213,8 +213,9 @@
 
 .bar {
   position: sticky;
-  /* Mode outil : pas de menu flottant, la barre des filtres se colle tout en haut. */
+  /* Tout en haut ; sous le menu flottant quand il apparaît (data-docked). */
   top: 0;
+  transition: top 0.25s ease;
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -3046,4 +3047,8 @@ div.radar :is(.h1, .h2, .h2s, .h2xs, .hourBest span, .actionRate, .tg, .sectionH
   color: var(--accent);
   font-size: 11px;
   font-weight: 700;
+}
+
+.bar[data-docked] {
+  top: 76px;
 }
