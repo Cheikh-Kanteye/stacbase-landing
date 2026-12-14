@@ -1,0 +1,427 @@
+import type { Lang } from './copy'
+import type { Platform, RadarItem, RadarSeries, Stage, TopPeriod } from './radar'
+
+/**
+ * LA PAGE DU RADAR (maquette d'Abdou) : textes des blocs et calculs tirés des
+ * vraies données de l'API. Aucun chiffre n'est inventé : un calcul impossible
+ * rend `null`, et le bloc se cache.
+ */
+
+/* ─── Textes ─── */
+
+export const BOARD = {
+  fr: {
+    rail: { label: 'Actions rapides', search: 'Chercher un hashtag', follow: 'Suivre ma marque — 2 $/mois', watch: 'Top 5 du jour', alerts: 'Signaux à ne pas rater', share: 'Partager le brief' },
+    logo: ['radar social', 'par Stacbase'],
+    rubrics: { label: 'Rubriques', idea: 'Brief du jour', up: 'Ça monte', formats: 'Formats', brands: 'Mentions', creators: 'Créateurs', map: 'Carte', bench: 'Benchmarks', calendar: 'Calendrier' },
+    market: 'Choisir un marché',
+    whatsapp: 'Brief sur WhatsApp',
+    live: 'Live · mis à jour',
+    newSince: (n: number) => `${n} nouveau${n > 1 ? 'x' : ''} depuis votre visite`,
+    heroTitle: ['Ce qui fait parler', 'aujourd’hui.'],
+    heroLead: 'Les tendances qui montent, les créateurs qui cartonnent, et quoi publier. En 3 minutes, sans inscription.',
+    periodLabel: 'Période',
+    periods: { live: '● Live', d1: '24 h', d7: '7 j', d30: '30 j' },
+    periodSoon: 'Disponible après assez de jours de relevés',
+    radarLabel: 'Radar des sujets en montée',
+    tickerLabel: 'Ce qui monte',
+    isNew: 'nouveau',
+    idea: {
+      tag: 'Idée du jour', linked: 'Liée à', safe: 'Sûr pour les marques', sensitive: 'Sujet sensible',
+      format: 'Format', platforms: 'Plateformes', slot: 'Meilleur créneau', sector: 'Secteur', todo: 'À faire cette semaine :',
+      copy: 'Copier le brief complet', copied: 'Brief copié', share: 'Partager l’idée',
+    },
+    muse: {
+      title: 'Panne d’inspiration ?', lead: 'Choisissez un secteur et une plateforme : on vous propose une idée prête à adapter, tirée des tendances du jour.',
+      sector: 'Secteur', platform: 'Plateforme', all: 'Tous', allP: 'Tout', why: 'Pourquoi ça marche :', base: 'S’appuie sur :',
+      next: 'Une autre idée ↻', copy: 'Copier', copied: 'Copié',
+      count: (i: number, n: number) => `Idée ${i} sur ${n} · nouvelles idées chaque matin`, none: 'Aucune idée pour ce filtre aujourd’hui : voici toutes les idées.',
+    },
+    kpi: {
+      posts: 'Publications analysées', postsOf: (n: string) => `sur ${n} lues`, kept: 'Publications retenues',
+      trends: 'Tendances détectées', newToday: (n: number) => `+${n} aujourd’hui`,
+      brands: 'Pages de marques écartées', brandsNote: 'hors Top et créateurs',
+      creators: 'Créateurs en montée', newCreators: (n: number) => `${n} nouveau${n > 1 ? 'x' : ''}`,
+    },
+    signals: { title: (n: number) => `${n} signa${n > 1 ? 'ux' : 'l'} à ne pas rater`, sub: 'vs hier', what: 'Que publier ?', share: 'Partager ce signal', why: 'Pourquoi :', format: 'Format :' },
+    feed: { title: 'En direct', live: 'Live', filter: 'Filtrer le flux', all: 'Tout', play: 'Lire la vidéo' },
+    quiz: {
+      kicker: 'Quiz du jour', streak: (n: number) => `Série : ${n} jour${n > 1 ? 's' : ''}`,
+      formatQ: 'Quel format fait le plus de vues aujourd’hui ?', platformQ: 'Quelle plateforme fait le plus de vues aujourd’hui ?',
+      right: 'Bonne réponse !', wrong: (a: string) => `Pas cette fois : c’était ${a}.`,
+      explainMedian: (lines: string) => `Vues médianes par publication du relevé : ${lines}. Revenez demain pour une nouvelle question.`,
+      explainTotal: (lines: string) => `Vues cumulées des publications du relevé : ${lines}. Revenez demain pour une nouvelle question.`,
+    },
+    formats: { video: 'Vidéo', reel: 'Reel', carousel: 'Carrousel', image: 'Image' },
+    curve: {
+      title: 'Courbe des tendances', lead: 'Vues par jour (sinon publications), 14 derniers jours', highlight: 'Mettre une tendance en avant', all: 'Tout',
+      today: 'Aujourd’hui', peak: (d: string) => `pic le ${d}`, read: 'Lecture :',
+      text: (label: string, value: string, pct: string | null) => `${label} : ${value} aujourd’hui${pct ? `, ${pct} en un jour` : ''}.`,
+      readAll: (up: string, down: string | null) => `${up} accélère le plus${down ? ` ; ${down} redescend depuis son pic` : ''}.`,
+    },
+    hour: {
+      title: 'Quand publier aujourd’hui', lead: (n: number) => `Interactions moyennes par heure de publication, ${n} publications du relevé`,
+      best: 'meilleur créneau', now: 'maintenant',
+      second: (slot: string) => `Deuxième créneau : ${slot}.`, avoid: (slot: string, x: number | null) => ` Évitez ${slot}${x ? `, l’engagement y est divisé par ${x}` : ''}.`,
+      label: (slot: string) => `Courbe d’engagement par heure, pic ${slot}`,
+    },
+    cross: {
+      title: 'Ce qui traverse les frontières', lead: 'Le parcours d’un hashtag d’un pays à l’autre, d’après nos relevés des 14 derniers jours', pick: 'Choisir un hashtag',
+      origin: 'Origine', here: 'Aujourd’hui', seen: 'Vu', views: 'vues (max)', reading: 'Lecture', tip: 'Le conseil :',
+      titleText: (origin: string, day: string, n: number) => `Vu d’abord ${origin} le ${day}, présent dans ${n} pays.`,
+      body: (list: string) => `Ensuite : ${list}.`,
+      tipFirst: 'vous êtes en avance : ce pays l’a vu en premier, publiez avant les autres.',
+      tipLater: (origin: string) => `il est déjà passé ${origin} : regardez ce qui y a marché avant de vous lancer.`,
+    },
+    wall: { title: 'Mur des mentions', hint: 'Survolez pour figer', source: 'Voir la source ↗' },
+    cloud: { title: 'Hashtags en trend', when: 'Aujourd’hui', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Touchez un autre hashtag' },
+    top: { title: 'Top 5 du jour', when: { day: 'Aujourd’hui', week: '7 jours', month: '30 jours' } as Record<TopPeriod, string>, see: 'Voir', foot: 'Classés par interactions (j’aime + commentaires + partages), créateurs et freelances seulement' },
+    up: { title: 'Ça monte', all: 'Tout voir', less: 'Moins', filter: 'Filtrer', any: 'Tout', tags: 'Hashtags', sounds: 'Sons', videos: 'Vidéos', cols: ['#', 'Sujet', 'Plateforme', 'vs hier', 'Stade'] },
+    creators: { title: 'Creator Radar', all: 'Tout voir', less: 'Moins', followers: 'abonnés' },
+    bench: {
+      title: 'Le chiffre à citer', copy: 'Copier avec la source', copied: 'Copié',
+      text: (n: number, where: string, ig: string | null) =>
+        `Engagement médian des ${n} vidéos TikTok marketing du radar ${where} aujourd’hui (j’aime + commentaires + partages, divisé par les vues)${ig ? `, contre ${ig} sur Instagram` : ''}.`,
+      source: 'Source : Radar social Stacbase',
+    },
+    told: { title: 'On vous l’avait dit', text: (label: string, day: string, rank: number) => `« ${label} » repéré ici le ${day}. Il est aujourd’hui n°${rank} de la courbe des tendances.`, share: 'Partager sur WhatsApp' },
+    embed: { title: (p: string) => `Vidéo ${p}`, close: 'Fermer', open: (p: string) => `Voir sur ${p}`, fallback: 'La lecture ne démarre pas ici ?' },
+    soundOnly: 'Écouter',
+  },
+  en: {
+    rail: { label: 'Quick actions', search: 'Find a hashtag', follow: 'Track my brand — $2/month', watch: 'Today’s Top 5', alerts: 'Signals not to miss', share: 'Share the brief' },
+    logo: ['social radar', 'by Stacbase'],
+    rubrics: { label: 'Sections', idea: 'Daily brief', up: 'Rising', formats: 'Formats', brands: 'Mentions', creators: 'Creators', map: 'Map', bench: 'Benchmarks', calendar: 'Calendar' },
+    market: 'Choose a market',
+    whatsapp: 'Brief on WhatsApp',
+    live: 'Live · updated',
+    newSince: (n: number) => `${n} new since your last visit`,
+    heroTitle: ['What people are', 'talking about today.'],
+    heroLead: 'The rising trends, the creators who are winning, and what to post. In 3 minutes, no sign-up.',
+    periodLabel: 'Period',
+    periods: { live: '● Live', d1: '24 h', d7: '7 d', d30: '30 d' },
+    periodSoon: 'Available once enough days are recorded',
+    radarLabel: 'Radar of rising topics',
+    tickerLabel: 'Rising now',
+    isNew: 'new',
+    idea: {
+      tag: 'Idea of the day', linked: 'Linked to', safe: 'Brand-safe', sensitive: 'Sensitive topic',
+      format: 'Format', platforms: 'Platforms', slot: 'Best slot', sector: 'Sector', todo: 'To do this week:',
+      copy: 'Copy the full brief', copied: 'Brief copied', share: 'Share the idea',
+    },
+    muse: {
+      title: 'Out of ideas?', lead: 'Pick a sector and a platform: we suggest an idea ready to adapt, from today’s trends.',
+      sector: 'Sector', platform: 'Platform', all: 'All', allP: 'All', why: 'Why it works:', base: 'Based on:',
+      next: 'Another idea ↻', copy: 'Copy', copied: 'Copied',
+      count: (i: number, n: number) => `Idea ${i} of ${n} · new ideas every morning`, none: 'No idea for this filter today: here are all the ideas.',
+    },
+    kpi: {
+      posts: 'Posts analysed', postsOf: (n: string) => `of ${n} read`, kept: 'Posts kept',
+      trends: 'Trends detected', newToday: (n: number) => `+${n} today`,
+      brands: 'Brand pages set aside', brandsNote: 'out of Top and creators',
+      creators: 'Rising creators', newCreators: (n: number) => `${n} new`,
+    },
+    signals: { title: (n: number) => `${n} signal${n > 1 ? 's' : ''} not to miss`, sub: 'vs yesterday', what: 'What to post?', share: 'Share this signal', why: 'Why:', format: 'Format:' },
+    feed: { title: 'Live feed', live: 'Live', filter: 'Filter the feed', all: 'All', play: 'Play the video' },
+    quiz: {
+      kicker: 'Quiz of the day', streak: (n: number) => `Streak: ${n} day${n > 1 ? 's' : ''}`,
+      formatQ: 'Which format gets the most views today?', platformQ: 'Which platform gets the most views today?',
+      right: 'Right answer!', wrong: (a: string) => `Not this time: it was ${a}.`,
+      explainMedian: (lines: string) => `Median views per post in today’s reading: ${lines}. Come back tomorrow for a new question.`,
+      explainTotal: (lines: string) => `Total views of today’s posts: ${lines}. Come back tomorrow for a new question.`,
+    },
+    formats: { video: 'Video', reel: 'Reel', carousel: 'Carousel', image: 'Image' },
+    curve: {
+      title: 'Trend curve', lead: 'Views per day (else posts), last 14 days', highlight: 'Highlight a trend', all: 'All',
+      today: 'Today', peak: (d: string) => `peak on ${d}`, read: 'Reading:',
+      text: (label: string, value: string, pct: string | null) => `${label}: ${value} today${pct ? `, ${pct} in a day` : ''}.`,
+      readAll: (up: string, down: string | null) => `${up} is accelerating the most${down ? `; ${down} is coming down from its peak` : ''}.`,
+    },
+    hour: {
+      title: 'When to post today', lead: (n: number) => `Average interactions by posting hour, ${n} posts from the reading`,
+      best: 'best slot', now: 'now',
+      second: (slot: string) => `Second slot: ${slot}.`, avoid: (slot: string, x: number | null) => ` Avoid ${slot}${x ? `, engagement is ${x}× lower` : ''}.`,
+      label: (slot: string) => `Engagement curve by hour, peak ${slot}`,
+    },
+    cross: {
+      title: 'What crosses borders', lead: 'A hashtag’s path from one country to another, from our readings over the last 14 days', pick: 'Choose a hashtag',
+      origin: 'Origin', here: 'Today', seen: 'Seen', views: 'views (max)', reading: 'Reading', tip: 'Tip:',
+      titleText: (origin: string, day: string, n: number) => `Seen first ${origin} on ${day}, now in ${n} countries.`,
+      body: (list: string) => `Then: ${list}.`,
+      tipFirst: 'you’re early: this country saw it first, post before the others.',
+      tipLater: (origin: string) => `it already went through ${origin}: look at what worked there before you jump in.`,
+    },
+    wall: { title: 'Mentions wall', hint: 'Hover to pause', source: 'See the source ↗' },
+    cloud: { title: 'Trending hashtags', when: 'Today', info: (posts: string | null, views: string | null) => [posts, views].filter(Boolean).join(' · ') || 'Tap another hashtag' },
+    top: { title: 'Today’s Top 5', when: { day: 'Today', week: '7 days', month: '30 days' } as Record<TopPeriod, string>, see: 'View', foot: 'Ranked by interactions (likes + comments + shares), creators and freelancers only' },
+    up: { title: 'Rising', all: 'See all', less: 'Less', filter: 'Filter', any: 'All', tags: 'Hashtags', sounds: 'Sounds', videos: 'Videos', cols: ['#', 'Topic', 'Platform', 'vs yesterday', 'Stage'] },
+    creators: { title: 'Creator Radar', all: 'See all', less: 'Less', followers: 'followers' },
+    bench: {
+      title: 'The number to quote', copy: 'Copy with the source', copied: 'Copied',
+      text: (n: number, where: string, ig: string | null) =>
+        `Median engagement of the ${n} marketing TikTok videos on the radar ${where} today (likes + comments + shares, divided by views)${ig ? `, vs ${ig} on Instagram` : ''}.`,
+      source: 'Source: Stacbase social radar',
+    },
+    told: { title: 'We told you so', text: (label: string, day: string, rank: number) => `“${label}” spotted here on ${day}. Today it’s #${rank} on the trend curve.`, share: 'Share on WhatsApp' },
+    embed: { title: (p: string) => `${p} video`, close: 'Close', open: (p: string) => `View on ${p}`, fallback: 'Not playing here?' },
+    soundOnly: 'Play',
+  },
+} as const
+
+/* ─── Petits outils ─── */
+
+const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : 'en-US')
+
+export const fmt = (n: number, lang: Lang) => new Intl.NumberFormat(locale(lang)).format(Math.round(n))
+export const compactNum = (n: number, lang: Lang) => new Intl.NumberFormat(locale(lang), { notation: 'compact', maximumFractionDigits: 1 }).format(n)
+export const pctLabel = (g: number, lang: Lang) => {
+  const n = `${g > 0 ? '+' : g < 0 ? '−' : ''}${new Intl.NumberFormat(locale(lang)).format(Math.abs(Math.round(g)))}`
+  return lang === 'fr' ? `${n} %` : `${n}%`
+}
+export const shortDay = (day: string, lang: Lang) => {
+  const d = new Date(`${day.slice(0, 10)}T12:00:00Z`)
+  return lang === 'fr' ? `${d.getUTCDate()}/${d.getUTCMonth() + 1}` : `${d.getUTCMonth() + 1}/${d.getUTCDate()}`
+}
+export const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b.slice(0, 10)}T12:00:00Z`) - Date.parse(`${a.slice(0, 10)}T12:00:00Z`)) / 86_400_000)
+export const hourSlot = (h: number, lang: Lang) => (lang === 'fr' ? `${h} h – ${(h + 1) % 24} h` : `${h}:00 – ${(h + 1) % 24}:00`)
+export const interactionsOf = (i: Pick<RadarItem, 'metrics'>) => (i.metrics.likes ?? 0) + (i.metrics.comments ?? 0) + (i.metrics.shares ?? 0)
+
+export function median(list: number[]): number | null {
+  if (list.length === 0) return null
+  const s = [...list].sort((a, b) => a - b)
+  const m = Math.floor(s.length / 2)
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
+}
+
+/** Initiales d'un pseudo (« @fatou.style » → « FS »). */
+export function initials(handle: string): string {
+  const parts = handle.replace(/^@/, '').split(/[._\-\s\d]+/).filter(Boolean)
+  const letters = parts.length >= 2 ? parts[0][0] + parts[1][0] : (parts[0] ?? '?').slice(0, 2)
+  return letters.toUpperCase()
+}
+
+/** Une paire de couleurs (fond, texte) de la palette, stable pour un même pseudo. */
+const AVATARS: Array<[string, string]> = [['#E9EDFF', '#2B4BE0'], ['#FFF2D6', '#8A4A00'], ['#EEF0F6', '#3B4A7A'], ['#E3F5EA', '#17703F'], ['#FFC93D', '#11131A'], ['#11131A', '#FFFFFF']]
+export function avatarColors(seed: string): [string, string] {
+  let h = 0
+  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return AVATARS[h % AVATARS.length]
+}
+
+/* ─── Lecture des vidéos sur la page ─── */
+
+export interface Embed {
+  platform: Platform
+  src: string
+  /** Verticale (TikTok, reel) ou 16:9 (YouTube). */
+  vertical: boolean
+}
+
+/**
+ * Le lecteur officiel d'une publication, d'après son adresse (et sa clé) :
+ * TikTok `player/v1/<id>`, Instagram `/<p|reel>/<code>/embed`, YouTube
+ * `youtube-nocookie.com/embed/<id>`. `null` : rien d'intégrable, le lien seul.
+ */
+export function embedFor(item: { platform: Platform; url: string | null; id?: string }): Embed | null {
+  const url = item.url ?? ''
+  const key = item.id ? item.id.split(':').slice(2).join(':') : ''
+  if (item.platform === 'tiktok') {
+    const id = url.match(/\/video\/(\d{6,25})/)?.[1] ?? url.match(/\/photo\/(\d{6,25})/)?.[1] ?? (/^\d{6,25}$/.test(key) ? key : null)
+    return id ? { platform: 'tiktok', src: `https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0`, vertical: true } : null
+  }
+  if (item.platform === 'instagram') {
+    const m = url.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]{5,40})/)
+    if (!m) return null
+    const kind = m[1] === 'p' || m[1] === 'tv' ? 'p' : 'reel'
+    return { platform: 'instagram', src: `https://www.instagram.com/${kind}/${m[2]}/embed`, vertical: true }
+  }
+  const id = url.match(/[?&]v=([\w-]{6,20})/)?.[1] ?? url.match(/youtu\.be\/([\w-]{6,20})/)?.[1] ?? url.match(/\/shorts\/([\w-]{6,20})/)?.[1] ?? (/^[\w-]{11}$/.test(key) ? key : null)
+  return id ? { platform: 'youtube', src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, vertical: url.includes('/shorts/') } : null
+}
+
+/* ─── Calculs des blocs ─── */
+
+/** Le format d'une idée, lu dans le texte « format » de l'IA (carrousel, reel…) ; `null` si rien de net. */
+export function formatWord(text: string, lang: Lang): string | null {
+  const t = text.toLowerCase()
+  const fr = lang === 'fr'
+  if (/carrousel|carousel/.test(t)) return fr ? 'Carrousel' : 'Carousel'
+  if (/\breels?\b/.test(t)) return 'Reel'
+  if (/\bstor(y|ies)\b/.test(t)) return 'Story'
+  if (/\blive\b/.test(t)) return 'Live'
+  if (/spark ad|\bads?\b|publicit/.test(t)) return fr ? 'Publicité' : 'Ad'
+  if (/sondage|poll/.test(t)) return fr ? 'Sondage' : 'Poll'
+  if (/vid[ée]o|tiktok|short/.test(t)) return fr ? 'Vidéo courte' : 'Short video'
+  return null
+}
+
+export interface QuizData {
+  kind: 'format' | 'platform'
+  options: Array<{ key: string; label: string; value: number; count: number }>
+  answer: string
+  /** Médiane par publication (format) ou cumul (plateforme). */
+  measure: 'median' | 'total'
+}
+
+/**
+ * UNE question du jour, tirée des publications du relevé : le format qui a
+ * les vues médianes les plus hautes (au moins 2 formats de 2 publications
+ * avec des vues), sinon la plateforme qui cumule le plus de vues (au moins 2
+ * plateformes). Sinon : pas de quiz.
+ */
+export function buildQuiz(media: RadarItem[], lang: Lang, day: string): QuizData | null {
+  const withViews = media.filter((m) => (m.metrics.views ?? 0) > 0)
+  const byFormat = new Map<string, number[]>()
+  for (const m of withViews) if (m.format) byFormat.set(m.format, [...(byFormat.get(m.format) ?? []), m.metrics.views as number])
+  const formats = Array.from(byFormat.entries()).filter(([, v]) => v.length >= 2)
+  const names = BOARD[lang].formats
+  let quiz: QuizData | null = null
+  if (formats.length >= 2) {
+    const options = formats.map(([k, v]) => ({ key: k, label: names[k as keyof typeof names] ?? k, value: median(v) ?? 0, count: v.length })).slice(0, 4)
+    quiz = { kind: 'format', options, answer: [...options].sort((a, b) => b.value - a.value)[0].key, measure: 'median' }
+  } else {
+    const byPlatform = new Map<Platform, { total: number; count: number }>()
+    for (const m of withViews) {
+      const e = byPlatform.get(m.platform) ?? { total: 0, count: 0 }
+      e.total += m.metrics.views as number
+      e.count += 1
+      byPlatform.set(m.platform, e)
+    }
+    if (byPlatform.size < 2) return null
+    const label: Record<Platform, string> = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' }
+    const options = Array.from(byPlatform.entries()).map(([k, v]) => ({ key: k, label: label[k], value: v.total, count: v.count }))
+    quiz = { kind: 'platform', options, answer: [...options].sort((a, b) => b.value - a.value)[0].key, measure: 'total' }
+  }
+  // Ordre des réponses : mélangé par le jour (même ordre pour tout le monde ce jour-là).
+  let seed = Array.from(day).reduce((s, ch) => s + ch.charCodeAt(0), 0)
+  const shuffled = [...quiz.options]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    seed = (seed * 9301 + 49297) % 233280
+    const j = seed % (i + 1)
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return { ...quiz, options: shuffled }
+}
+
+export interface HourData {
+  /** 24 valeurs lissées (interactions moyennes par publication). */
+  values: number[]
+  best: number
+  second: number | null
+  /** Début du creux de 3 heures. */
+  worst: number
+  /** Combien de fois moins d'engagement dans le creux qu'au pic (arrondi), si ça a un sens. */
+  ratio: number | null
+  count: number
+}
+
+/** Heure locale (0-23) d'une date ISO dans un fuseau. */
+export function localHour(iso: string, tz: string): number | null {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  try {
+    const h = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: tz }).format(d)
+    return Number(h) % 24
+  } catch {
+    return d.getUTCHours()
+  }
+}
+
+/**
+ * Engagement par heure de publication (heure du pays) : interactions moyennes
+ * des publications de chaque heure, lissées sur 3 heures. Au moins 12
+ * publications datées et 6 heures différentes, sinon `null`.
+ */
+export function hourly(posts: Array<{ publishedAt?: string | null; interactions: number }>, tz: string): HourData | null {
+  const sum = Array(24).fill(0)
+  const cnt = Array(24).fill(0)
+  let count = 0
+  for (const p of posts) {
+    if (!p.publishedAt) continue
+    const h = localHour(p.publishedAt, tz)
+    if (h === null) continue
+    sum[h] += p.interactions
+    cnt[h] += 1
+    count += 1
+  }
+  if (count < 12 || cnt.filter((c) => c > 0).length < 6) return null
+  const raw = sum.map((s, h) => (cnt[h] ? s / cnt[h] : 0))
+  const values = raw.map((_, h) => {
+    const near = [h - 1, h, h + 1].map((x) => (x + 24) % 24)
+    const w = near.reduce((a, x) => a + cnt[x], 0)
+    return w ? near.reduce((a, x) => a + sum[x], 0) / w : 0
+  })
+  const order = values.map((v, h) => [v, h] as const).sort((a, b) => b[0] - a[0])
+  const best = order[0][1]
+  const second = order.find(([, h]) => Math.min(Math.abs(h - best), 24 - Math.abs(h - best)) >= 3)?.[1] ?? null
+  let worst = 0
+  let low = Infinity
+  for (let h = 0; h < 24; h++) {
+    const v = values[h] + values[(h + 1) % 24] + values[(h + 2) % 24]
+    if (v < low) { low = v; worst = h }
+  }
+  const lowAvg = low / 3
+  const ratio = lowAvg > 0 ? Math.round(values[best] / lowAvg) : null
+  return { values, best, second, worst, ratio: ratio && ratio >= 2 ? ratio : null, count }
+}
+
+/** Engagement médian des vidéos TikTok (au moins 1 000 vues), et d'Instagram si possible ; `null` sous 5 vidéos. */
+export function engagementBench(videos: RadarItem[], posts: RadarItem[]): { tiktok: number; n: number; instagram: number | null } | null {
+  const rate = (i: RadarItem) => interactionsOf(i) / (i.metrics.views as number)
+  const tt = videos.filter((v) => v.platform === 'tiktok' && (v.metrics.views ?? 0) >= 1000).map(rate)
+  if (tt.length < 5) return null
+  const ig = [...videos, ...posts].filter((v) => v.platform === 'instagram' && (v.metrics.views ?? 0) >= 1000).map(rate)
+  return { tiktok: median(tt) as number, n: tt.length, instagram: ig.length >= 5 ? median(ig) : null }
+}
+
+/**
+ * « On vous l'avait dit » : une ligne de la courbe vue pour la première fois
+ * il y a au moins 3 jours, aujourd'hui en tête de la courbe, et au moins deux
+ * fois plus forte qu'à son arrivée. Sinon `null`.
+ */
+export function toldYou(series: RadarSeries | null | undefined): { label: string; day: string; rank: number } | null {
+  if (!series || series.lines.length === 0) return null
+  const last = series.days.length - 1
+  const ranked = [...series.lines].sort((a, b) => b.values[last] - a.values[last])
+  for (const [i, line] of ranked.slice(0, 3).entries()) {
+    const first = line.values.findIndex((v) => v > 0)
+    if (first < 0 || last - first < 3) continue
+    if (line.values[last] >= line.values[first] * 2) return { label: line.label, day: series.days[first], rank: i + 1 }
+  }
+  return null
+}
+
+/** Ids déjà vus d'un pays (dernière visite) : pour « N nouveaux depuis votre visite ». */
+export function newSinceVisit(country: string, ids: string[]): number | null {
+  try {
+    const key = `stacbase-radar-seen-${country}`
+    const raw = window.localStorage.getItem(key)
+    window.localStorage.setItem(key, JSON.stringify(ids.slice(0, 300)))
+    if (!raw) return null
+    const before = new Set(JSON.parse(raw) as string[])
+    return ids.filter((id) => !before.has(id)).length
+  } catch {
+    return null
+  }
+}
+
+/** Série de bonnes réponses au quiz : jours consécutifs où l'on a répondu. */
+export function quizStreak(day: string, answered: boolean): number {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem('stacbase-radar-quiz') ?? '{}') as { last?: string; streak?: number }
+    if (!answered) return raw.last === day ? raw.streak ?? 0 : 0
+    if (raw.last === day) return raw.streak ?? 1
+    const streak = raw.last && daysBetween(raw.last, day) === 1 ? (raw.streak ?? 0) + 1 : 1
+    window.localStorage.setItem('stacbase-radar-quiz', JSON.stringify({ last: day, streak }))
+    return streak
+  } catch {
+    return answered ? 1 : 0
+  }
+}
+
+export const STAGE_STYLE: Record<Stage, { bg: string; fg: string }> = {
+  emerging: { bg: '#EEF0F6', fg: '#3B4A7A' },
+  accelerating: { bg: '#E9EDFF', fg: '#2B4BE0' },
+  peak: { bg: '#C2510C', fg: '#FFFFFF' },
+  declining: { bg: '#F0F0F3', fg: '#5C6275' },
+}

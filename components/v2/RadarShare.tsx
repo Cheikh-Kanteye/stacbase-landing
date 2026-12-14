@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LINKS, type Lang } from '@/lib/copy'
 import { RADAR, radarShareUrl, type ShareSource } from '@/lib/radar'
 import { CARD_SIZES, renderCard, type CardFormat, type CardLayout, type CardSpec } from '@/lib/radar-card'
-import s from './Radar.module.css'
+import s from './RadarShare.module.css'
 
 /** Ce qu'on partage : la carte à dessiner, le texte d'accompagnement et la cible du lien profond. */
 export interface ShareRequest {
