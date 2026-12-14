@@ -2637,3 +2637,20 @@ a.creatorCard:hover {
   height: 100%;
   min-height: 0;
 }
+
+/* Colonne empilée : la dernière carte prend la place restante. */
+.grid3 > .colStack > :last-child {
+  flex: 1;
+}
+
+/* Le fil en direct ne dicte pas la hauteur de la rangée : il défile dans la place des autres colonnes. */
+.grid3 .feedList {
+  flex: 1;
+  min-height: 380px;
+  overflow: hidden;
+  contain: size;
+}
+
+.grid3 .stack > :last-child {
+  flex: 1;
+}

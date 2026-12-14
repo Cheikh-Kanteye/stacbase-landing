@@ -1004,7 +1004,27 @@ function Board(p: BoardProps) {
       <div className={s.grid3}>
         {data.trends.length > 0 ? <Signals {...p} /> : null}
         {p.media.length > 0 ? <LiveFeed {...p} /> : null}
-        {p.quiz ? <Quiz {...p} quiz={p.quiz} /> : null}
+        {p.quiz || p.bench || p.told ? (
+          <div className={s.colStack}>
+            {p.quiz ? <Quiz {...p} quiz={p.quiz} /> : null}
+            {p.bench ? <Bench {...p} bench={p.bench} /> : null}
+            {p.told ? (
+              <section aria-labelledby='told' className={s.told}>
+                <h2 id='told'>{b.told.title}</h2>
+                <p>{b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)}</p>
+                <a
+                  className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.start}`}
+                  href={`https://wa.me/?text=${encodeURIComponent(`${b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)} ${radarShareUrl(lang, p.country, 'whatsapp')}`)}`}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  onClick={p.onShared}
+                >
+                  {b.told.share}
+                </a>
+              </section>
+            ) : null}
+          </div>
+        ) : null}
       </div>
       {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : null}
 
@@ -1013,25 +1033,7 @@ function Board(p: BoardProps) {
         {p.media.length >= 3 ? <Wall {...p} /> : null}
         {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
       </div>
-      <div className={s.grid3c}>
-        {data.creators.length > 0 ? <Creators {...p} /> : null}
-        {p.bench ? <Bench {...p} bench={p.bench} /> : null}
-        {p.told ? (
-          <section aria-labelledby='told' className={s.told}>
-            <h2 id='told'>{b.told.title}</h2>
-            <p>{b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)}</p>
-            <a
-              className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.start}`}
-              href={`https://wa.me/?text=${encodeURIComponent(`${b.told.text(p.told.label, shortDay(p.told.day, lang), p.told.rank)} ${radarShareUrl(lang, p.country, 'whatsapp')}`)}`}
-              target='_blank'
-              rel='noopener noreferrer'
-              onClick={p.onShared}
-            >
-              {b.told.share}
-            </a>
-          </section>
-        ) : null}
-      </div>
+      {data.creators.length > 0 ? <Creators {...p} /> : null}
     </>
   )
 }
