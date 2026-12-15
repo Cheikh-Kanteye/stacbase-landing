@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
-import { LANGS, LINKS, type Lang } from '@/lib/copy'
+import { LANGS, type Lang } from '@/lib/copy'
 import {
   COUNTRY_NAMES, COUNTRY_TZ, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_PATH, isRadarCountry, radarShareUrl,
   trendAnchor, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type TopData,
