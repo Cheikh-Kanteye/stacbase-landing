@@ -21,6 +21,8 @@ import ui from './ui.module.css'
 import s from './Radar.module.css'
 
 const APP = 'https://work.stacbase.com'
+/** « Suivre ma marque » : inscription (ou connexion), puis le Radar de l'app, formulaire marque d'abord. */
+const FOLLOW_URL = `${APP}/auth/signup?next=${encodeURIComponent('/marketing/radar?suivre=marque')}`
 
 // La fenêtre de partage (dessin <canvas>) et le lecteur vidéo ne se chargent qu'à la première ouverture.
 const RadarShare = dynamic(() => import('./RadarShare'), { ssr: false })
@@ -357,7 +359,7 @@ function Toast({ lang, onClose }: { lang: Lang; onClose: () => void }) {
   return (
     <div className={shareCss.toast} role='status'>
       <span>{t.toast.thanks}</span>
-      <a href={LINKS.signup}>{t.cta.follow}</a>
+      <a href={FOLLOW_URL}>{t.cta.follow}</a>
       <button type='button' onClick={onClose} aria-label={t.toast.close}>
         <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
           <path d='M6 6l12 12M18 6 6 18' />
@@ -732,7 +734,7 @@ export function Radar({ lang }: { lang: Lang }) {
         links={t.nav}
         menu={t.menu}
         cta={
-          <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
+          <a href={FOLLOW_URL} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
             {t.cta.follow}
           </a>
         }
@@ -877,7 +879,7 @@ export function Radar({ lang }: { lang: Lang }) {
             </h2>
             <p data-reveal>{t.cta.lead}</p>
             <div className={s.ctaBtns} data-reveal>
-              <a href={LINKS.signup} className={`${ui.btn} ${ui.btnPop}`}>
+              <a href={FOLLOW_URL} className={`${ui.btn} ${ui.btnPop}`}>
                 {t.cta.follow}
                 <Arrow />
               </a>
