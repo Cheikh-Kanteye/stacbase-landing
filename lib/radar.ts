@@ -93,6 +93,8 @@ export interface TrendText {
   what: string
   why: string
   format: string
+  /** Le post prêt à publier (API #327) ; absent des anciens relevés. */
+  post?: string
 }
 
 export interface RadarTrend {
