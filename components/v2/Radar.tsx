@@ -450,6 +450,7 @@ export function Radar({ lang }: { lang: Lang }) {
   const t = RADAR[lang]
   const b = BOARD[lang]
   const [country, setCountry] = useState<RadarCountry>(RADAR_DEFAULT)
+  const loadedCountry = useRef<string | null>(null)
   // Secteur filtré (null : tous) et la liste des secteurs, gardée pendant le rechargement.
   const [industry, setIndustry] = useState<string | null>(null)
   const [industries, setIndustries] = useState<RadarIndustry[]>([])
@@ -506,8 +507,14 @@ export function Radar({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    setStatus('loading')
-    setData(null)
+    // Changement d'industrie dans le même pays : on garde la page affichée pendant le chargement
+    // (sinon elle se vide et la fenêtre tombe sur le pied de page).
+    const sameCountry = loadedCountry.current === country
+    loadedCountry.current = country
+    if (!sameCountry) {
+      setStatus('loading')
+      setData(null)
+    }
     setHeroPeriod('live')
     setPeriodTop(null)
     setNewCount(null)
@@ -1274,17 +1281,14 @@ function ActionTarget({ data, lang, country, hours, media }: BoardProps) {
 }
 
 /* Idée du jour (jaune) : la première tendance sûre pour une marque. */
-function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
+function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
   const b = BOARD[lang].idea
   const text = idea[lang]
   const [copied, setCopied] = useState(false)
-  const items = trendItems(idea)
-  const main = items[0]
-  const growth = trendGrowth(idea)
   const format = formatWord(text.format, lang)
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText([`« ${text.title} »`, text.what, `${RADAR[lang].trend.why} : ${text.why}`, `${RADAR[lang].trend.format} : ${text.format}`].join('\n'))
+      await navigator.clipboard.writeText(text.post || text.format || text.title)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -1301,20 +1305,10 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRe
           </svg>
           {b.tag}
         </span>
-        {main ? (
-          <span className={s.ideaChip}>
-            {b.linked} {main.label}
-            {growth !== null ? ` · ${pctLabel(growth, lang)}` : ''}
-          </span>
-        ) : null}
-        <span className={s.ideaChip}>{idea.safety === 'safe' ? b.safe : b.sensitive}</span>
       </div>
       <h2 id='idea' className={s.ideaTitle}>
-        « {text.format || text.title} »
+        {text.post || text.format || text.title}
       </h2>
-      <p className={s.ideaLead}>
-        <b>{b.theme}</b> {text.title}. {text.why}
-      </p>
       <div className={s.ideaTiles}>
         {format ? (
           <div>
@@ -1330,12 +1324,6 @@ function IdeaCard({ idea, lang, trendItems, trendGrowth, hours, onShare, trendRe
           <div>
             <span>{b.slot}</span>
             <b>{hourSlot(hours.best, lang)}</b>
-          </div>
-        ) : null}
-        {idea.category ? (
-          <div>
-            <span>{b.sector}</span>
-            <b>{idea.category}</b>
           </div>
         ) : null}
       </div>
@@ -1382,7 +1370,7 @@ function Inspiration({ data, lang, idea, trendItems, focus }: BoardProps) {
   }
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`« ${text.title} »\n${b.why} ${text.why}\n${text.format}`)
+      await navigator.clipboard.writeText(text.post || text.format || text.title)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -1425,12 +1413,8 @@ function Inspiration({ data, lang, idea, trendItems, focus }: BoardProps) {
         <div className={s.chipsRow}>
           {format ? <span className={s.tagDark}>{format}</span> : null}
           <span className={s.tagBlue}>{cur.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')}</span>
-          {cur.category ? <span className={s.tagWhite}>{cur.category}</span> : null}
         </div>
-        <span className={s.museHook}>« {text.format || text.title} »</span>
-        <span className={s.museWhy}>
-          <b>{b.theme}</b> {text.title}
-        </span>
+        <span className={s.museHook}>{text.post || text.format || text.title}</span>
       </div>
       <div className={s.museBtns}>
         <button type='button' className={`${ui.btn} ${ui.btnInk} ${ui.btnSm} ${s.grow}`} onClick={() => { setIx((i) => i + 1); setFlip((f) => f + 1) }}>
