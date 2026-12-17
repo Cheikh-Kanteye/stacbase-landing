@@ -450,6 +450,7 @@ export function Radar({ lang }: { lang: Lang }) {
   const t = RADAR[lang]
   const b = BOARD[lang]
   const [country, setCountry] = useState<RadarCountry>(RADAR_DEFAULT)
+  const loadedCountry = useRef<string | null>(null)
   // Secteur filtré (null : tous) et la liste des secteurs, gardée pendant le rechargement.
   const [industry, setIndustry] = useState<string | null>(null)
   const [industries, setIndustries] = useState<RadarIndustry[]>([])
@@ -506,8 +507,14 @@ export function Radar({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    setStatus('loading')
-    setData(null)
+    // Changement d'industrie dans le même pays : on garde la page affichée pendant le chargement
+    // (sinon elle se vide et la fenêtre tombe sur le pied de page).
+    const sameCountry = loadedCountry.current === country
+    loadedCountry.current = country
+    if (!sameCountry) {
+      setStatus('loading')
+      setData(null)
+    }
     setHeroPeriod('live')
     setPeriodTop(null)
     setNewCount(null)
