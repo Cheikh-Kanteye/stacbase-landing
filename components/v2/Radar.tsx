@@ -13,6 +13,7 @@ import {
 } from '@/lib/radar-board'
 import type { ShareRequest } from './RadarShare'
 import type { EmbedTarget } from './RadarEmbed'
+import { Dock } from './Chrome'
 import shareCss from './RadarShare.module.css'
 import ui from './ui.module.css'
 import s from './Radar.module.css'
@@ -94,7 +95,7 @@ function useCopy(): [boolean, (text: string, after?: () => void) => Promise<void
 /* ─── Palette de la maquette ─── */
 
 /** Avatars (fond, texte), stables pour un même pseudo. */
-const AVC: Array<[string, string]> = [['#E9EDFF', '#2B4BE0'], ['#11131A', '#FFFFFF'], ['#FFF2D6', '#8A4A00'], ['#EEF0F6', '#3B4A7A'], ['#E3F5EA', '#17703F'], ['#FFC93D', '#11131A']]
+const AVC: Array<[string, string]> = [['#EDE7FE', '#5B2BE0'], ['#17112A', '#FFFFFF'], ['#F2ECE6', '#3B3548'], ['#E4DCFB', '#3E1BA8'], ['#E3F5EA', '#17703F'], ['#C4B5FD', '#1A1523']]
 function avatarPair(seed: string): [string, string] {
   let h = 0
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
@@ -102,18 +103,16 @@ function avatarPair(seed: string): [string, string] {
 }
 /** Stade d'un sujet (« Ça monte »). */
 const STAGE: Record<Stage, { fg: string; bg: string }> = {
-  accelerating: { fg: '#2B4BE0', bg: '#E9EDFF' },
-  emerging: { fg: '#3B4A7A', bg: '#EEF0F6' },
-  peak: { fg: '#FFFFFF', bg: '#C2510C' },
-  declining: { fg: '#5C6275', bg: '#F0F0F3' },
+  accelerating: { fg: '#5B2BE0', bg: '#EDE7FE' },
+  emerging: { fg: '#3B3548', bg: '#F2ECE6' },
+  peak: { fg: '#FFFFFF', bg: '#3E1BA8' },
+  declining: { fg: '#5E5870', bg: '#F2EFF5' },
 }
-/** Fonds des cartes vidéo. */
-const VBG = ['#11131A', '#2B4BE0', '#C2510C', '#3B4A7A', '#17703F', '#8A4A00']
 /** Lignes de la courbe : couleur du trait, couleur de l'étiquette. */
-const CURVE_COLORS = [['#2B4BE0', '#2B4BE0'], ['#C2510C', '#C2510C'], ['#7B8AC2', '#4E5E99']] as const
+const CURVE_COLORS = [['#5B2BE0', '#5B2BE0'], ['#A78BFA', '#7C3AED'], ['#1A1523', '#3B3548']] as const
 /** Nuage de hashtags : taille et couleur selon le rang. */
 const CSZ = [40, 34, 30, 28, 26, 24, 22, 20, 19, 18, 17, 16]
-const CCL = ['#2B4BE0', '#11131A', '#C2510C', '#2B4BE0', '#4E5E99', '#17703F', '#3A3F4E', '#C2510C', '#4E5E99', '#17703F', '#3A3F4E', '#2B4BE0']
+const CCL = ['#5B2BE0', '#1A1523', '#7C3AED', '#3E1BA8', '#5E5870', '#5B2BE0', '#3B3548', '#7C3AED', '#3E1BA8', '#1A1523', '#5E5870', '#5B2BE0']
 
 /* ─── Icônes ─── */
 
@@ -136,6 +135,20 @@ function Avatar({ handle, src, size = 30 }: { handle: string; src?: string | nul
       ) : (
         initials(handle)
       )}
+    </span>
+  )
+}
+
+/** Vignette réelle d'une publication (image de l'API) ; sans image ou si elle ne se charge pas, un fond « nuit » neutre. */
+function Thumb({ src, className }: { src?: string | null; className?: string }) {
+  const [broken, setBroken] = useState(false)
+  const url = safeUrl(src)
+  return (
+    <span className={`${s.thumb} ${className ?? ''}`} data-empty={!url || broken || undefined} aria-hidden>
+      {url && !broken ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={url} alt='' loading='lazy' referrerPolicy='no-referrer' onError={() => setBroken(true)} />
+      ) : null}
     </span>
   )
 }
@@ -323,10 +336,10 @@ function MovementMark({ movement, lang }: { movement: Movement | null; lang: Lan
 
 // Positions, couleurs et étiquettes des points de la maquette.
 const BLIPS = [
-  { cx: 212, cy: 78, r: 5, color: '#FFC93D', tx: 222, ty: 74, fill: '#fff', delay: '0s', ping: true },
-  { cx: 96, cy: 112, r: 4, color: '#5C7CFF', tx: 40, ty: 100, fill: '#C9CDD9', delay: '.7s', ping: true },
-  { cx: 196, cy: 204, r: 5, color: '#FF6A2B', tx: 150, ty: 246, fill: '#fff', delay: '1.3s', ping: true },
-  { cx: 84, cy: 206, r: 4, color: '#5C7CFF', tx: 20, ty: 196, fill: '#C9CDD9', delay: '0s', ping: false },
+  { cx: 212, cy: 78, r: 5, color: '#C4B5FD', tx: 222, ty: 74, fill: '#fff', delay: '0s', ping: true },
+  { cx: 96, cy: 112, r: 4, color: '#8B5CF6', tx: 40, ty: 100, fill: '#CFC6E6', delay: '.7s', ping: true },
+  { cx: 196, cy: 204, r: 5, color: '#A78BFA', tx: 150, ty: 246, fill: '#fff', delay: '1.3s', ping: true },
+  { cx: 84, cy: 206, r: 4, color: '#8B5CF6', tx: 20, ty: 196, fill: '#CFC6E6', delay: '0s', ping: false },
 ] as const
 
 function RadarScope({ labels, label }: { labels: string[]; label: string }) {
@@ -334,14 +347,14 @@ function RadarScope({ labels, label }: { labels: string[]; label: string }) {
   const clip = (x: string, n: number) => (x.length > n ? `${x.slice(0, n - 1)}…` : x)
   return (
     <svg viewBox='0 0 300 300' className={s.scope} role='img' aria-label={labels.length ? `${label} : ${labels.join(', ')}` : label}>
-      <circle cx='150' cy='150' r='140' fill='#161A24' stroke='#2A2F3D' />
-      <circle cx='150' cy='150' r='100' fill='none' stroke='#2A2F3D' />
-      <circle cx='150' cy='150' r='60' fill='none' stroke='#2A2F3D' />
-      <circle cx='150' cy='150' r='20' fill='none' stroke='#2A2F3D' />
-      <path d='M150 10V290M10 150H290' stroke='#232836' />
+      <circle cx='150' cy='150' r='140' fill='#211838' stroke='#3A2D5C' />
+      <circle cx='150' cy='150' r='100' fill='none' stroke='#3A2D5C' />
+      <circle cx='150' cy='150' r='60' fill='none' stroke='#3A2D5C' />
+      <circle cx='150' cy='150' r='20' fill='none' stroke='#3A2D5C' />
+      <path d='M150 10V290M10 150H290' stroke='#2E2348' />
       <g className={s.sweep}>
-        <path d='M150 150 L150 10 A140 140 0 0 1 249 51 Z' fill='#FF6A2B' opacity='.16' />
-        <path d='M150 150 L150 10' stroke='#FF6A2B' strokeWidth='2' />
+        <path d='M150 150 L150 10 A140 140 0 0 1 249 51 Z' fill='#A78BFA' opacity='.18' />
+        <path d='M150 150 L150 10' stroke='#A78BFA' strokeWidth='2' />
       </g>
       {labels.slice(0, 4).map((text, i) => {
         const b = BLIPS[i]
@@ -362,7 +375,7 @@ function RadarScope({ labels, label }: { labels: string[]; label: string }) {
 
 function Marquee({ items, lang }: { items: Array<{ id: string; label: string; growth: number | null; stage: Stage }>; lang: Lang }) {
   if (items.length < 3) return null
-  const color = (i: { growth: number | null; stage: Stage }) => (i.growth !== null && i.growth < 0 ? '#9AA1B5' : i.stage === 'peak' ? '#FF9A6B' : '#6EE7A0')
+  const color = (i: { growth: number | null; stage: Stage }) => (i.growth !== null && i.growth < 0 ? '#A79FBF' : i.stage === 'peak' ? '#C4B5FD' : '#6EE7A0')
   return (
     <div className={s.marquee}>
       <div className={s.mq} aria-hidden>
@@ -637,8 +650,27 @@ export function Radar({ lang }: { lang: Lang }) {
   }, [data, ready, idea, hours, lang, b])
 
   const brand = 'stacbase'
+  // Même seuil que le menu flottant (Dock) : quand il descend, la carte pays et le rail se rangent dessous.
+  const [docked, setDocked] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setDocked(window.scrollY > window.innerHeight * 0.85)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <div id='top' className={`${ui.theme} ${s.radar}`}>
+    <div id='top' className={`${ui.theme} ${s.radar}`} data-docked={docked || undefined}>
+      <Dock
+        brand={brand}
+        navLabel={t.navLabel}
+        links={t.nav}
+        menu={t.menu}
+        cta={
+          <a href={FOLLOW_URL} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
+            {t.cta.follow}
+          </a>
+        }
+      />
       <div className={s.page}>
         <Rail
           lang={lang}
@@ -766,7 +798,7 @@ export function Radar({ lang }: { lang: Lang }) {
               <p>{t.cta.lead}</p>
             </div>
             <div className={s.ctaBtns}>
-              <a href={FOLLOW_URL} className={s.btnPop}>
+              <a href={FOLLOW_URL} className={`${ui.btn} ${ui.btnPop}`}>
                 {t.cta.follow}
               </a>
               <a href={APP} className={s.btnGhostDark}>
@@ -850,23 +882,23 @@ function Rail({ lang, data, country, alerts, onSearch, onShared }: { lang: Lang;
   return (
     <nav aria-label={r.label} className={s.rail}>
       <button type='button' className={s.railBtn} aria-label={r.search} title={r.search} onClick={onSearch}>
-        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' aria-hidden>
           <circle cx='11' cy='11' r='7' />
           <path d='M20 20l-3.5-3.5' />
         </svg>
       </button>
       <a href={FOLLOW_URL} className={s.railBtn} data-pop aria-label={r.pin} title={r.pin}>
-        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#11131A' strokeWidth='2.4' aria-hidden>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.4' aria-hidden>
           <path d='M12 5v14M5 12h14' />
         </svg>
       </a>
       <a href={WATCH_URL} className={s.railBtn} aria-label={r.saved} title={r.saved}>
-        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' aria-hidden>
           <path d='M6 3h12v18l-6-4-6 4z' />
         </svg>
       </a>
       <button type='button' className={s.railBtn} aria-label={r.alerts} title={r.alerts} onClick={() => go('ca-monte')}>
-        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' aria-hidden>
           <path d='M6 16V11a6 6 0 0112 0v5l2 2H4z' />
           <path d='M10 21h4' />
         </svg>
@@ -875,7 +907,7 @@ function Rail({ lang, data, country, alerts, onSearch, onShared }: { lang: Lang;
       <span className={s.railSep} aria-hidden />
       <div ref={box} className={s.railShare}>
         <button type='button' className={s.railBtn} aria-label={r.share} title={r.share} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          <ShareGlyph color='#C9CDD9' />
+          <ShareGlyph />
         </button>
         {open ? (
           <div className={s.railMenu}>
@@ -940,6 +972,12 @@ const uniqueByLabel = (items: RadarItem[]) => {
 
 const embedOf = (i: RadarItem): EmbedTarget => ({ id: i.id, platform: i.platform, url: i.url, label: i.label, thumbnail: i.thumbnail })
 
+/** Les publications réelles sur lesquelles s'appuie l'idée du jour (vidéos et posts du relevé), à lire sur la page. */
+const ideaProofs = (idea: RadarTrend, trendItems: (t: RadarTrend) => RadarItem[]) =>
+  trendItems(idea)
+    .filter((i) => (i.type === 'video' || i.type === 'post') && (safeUrl(i.url) || safeUrl(i.thumbnail)))
+    .slice(0, 4)
+
 /** Titre de section numéroté de la maquette (carré sombre, chiffre jaune, filet). */
 function SectionHead({ n, title, lead }: { n: number; title: string; lead: string }) {
   return (
@@ -959,6 +997,8 @@ function Board(p: BoardProps) {
   const mk = BOARD[lang].mock
   const sectors = p.industries.filter((x) => x.count > 0)
   const who = p.industryName ?? mk.allIndustries
+  // Sans publication à montrer sous l'idée, « Quand publier » passe sous l'idée : les deux colonnes gardent la même hauteur.
+  const hoursUnderIdea = !!p.idea && !!p.hours && data.trends.length > 1 && ideaProofs(p.idea, p.trendItems).length === 0
   return (
     <>
       <div className={s.row}>
@@ -978,12 +1018,13 @@ function Board(p: BoardProps) {
         {p.idea ? (
           <div className={s.colIdea}>
             <IdeaCard {...p} idea={p.idea} />
+            {hoursUnderIdea && p.hours ? <Hours {...p} hours={p.hours} /> : null}
           </div>
         ) : null}
-        {data.trends.length > 1 || p.hours ? (
+        {data.trends.length > 1 || (p.hours && !hoursUnderIdea) ? (
           <div className={s.colSide}>
             {data.trends.length > 1 ? <Inspiration {...p} /> : null}
-            {p.hours ? <Hours {...p} hours={p.hours} /> : null}
+            {p.hours && !hoursUnderIdea ? <Hours {...p} hours={p.hours} /> : null}
           </div>
         ) : null}
       </div>
@@ -1068,6 +1109,7 @@ function Top5({ top, topLoading, period, data, lang, country, onShare, onPlay, f
             return (
               <li key={e.id} id={`top-${e.rank}`} className={s.tpRow} data-first={i === 0 || undefined} data-focus={focus.top === e.rank || undefined}>
                 <span className={s.tpRank}>#{e.rank}</span>
+                <Thumb src={e.thumbnail} className={s.tpThumb} />
                 <div className={s.tpText}>
                   <b>{handle}</b>
                   <span>
@@ -1128,7 +1170,8 @@ function Rising({ rising, data, lang, player, trendItems, trendGrowth }: BoardPr
     }
   })
   const rows = [...topics, ...rising.filter((i) => i.type === 'hashtag' || i.type === 'sound')].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
-  const shown = rows.slice(0, all ? 15 : 6)
+  // Jusqu'à 15 lignes : sur ordinateur la liste prend la hauteur du Top 5 et défile ; « Voir tout » la déplie en entier.
+  const shown = rows.slice(0, 15)
   return (
     <section id='ca-monte' aria-labelledby='up' className={s.card}>
       <div className={s.betweenBase}>
@@ -1141,7 +1184,7 @@ function Rising({ rising, data, lang, player, trendItems, trendGrowth }: BoardPr
           </button>
         ) : null}
       </div>
-      <div className={s.tableWrap}>
+      <div className={s.tableWrap} data-all={all || undefined}>
         <table className={s.table}>
           <thead>
             <tr>
@@ -1235,15 +1278,18 @@ function Videos({ media, lang, onPlay }: BoardProps) {
                   key={`${copy}-${v.id}`}
                   type='button'
                   className={s.vidCard}
-                  style={{ background: VBG[i % VBG.length] }}
                   aria-label={`${b.play} — ${who}`}
                   aria-hidden={copy === 1 || undefined}
                   tabIndex={copy === 1 ? -1 : undefined}
                   onClick={() => onPlay(embedOf(v))}
                 >
+                  <Thumb src={v.thumbnail} className={s.vidImg} />
                   <span className={s.vidTop}>
                     <span className={s.vidRank}>#{i + 1}</span>
-                    <svg width='22' height='22' viewBox='0 0 24 24' fill='#fff' aria-hidden>
+                    <span className={s.vidPlatform}>{PLATFORM_NAMES[v.platform]}</span>
+                  </span>
+                  <span className={s.vidPlay} aria-hidden>
+                    <svg width='20' height='20' viewBox='0 0 24 24' fill='currentColor'>
                       <path d='M8 5v14l11-7z' />
                     </svg>
                   </span>
@@ -1263,8 +1309,10 @@ function Videos({ media, lang, onPlay }: BoardProps) {
 }
 
 /* Idée du jour (jaune) : le post prêt à publier de la première tendance sûre pour une marque. */
-function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus, trendGrowth, country, industryName }: BoardProps & { idea: RadarTrend }) {
+function IdeaCard({ idea, lang, hours, onShare, onPlay, trendRequest, trendItems, focus, trendGrowth, country, industryName }: BoardProps & { idea: RadarTrend }) {
   const b = BOARD[lang].idea
+  const m = RADAR[lang].metrics
+  const proofs = ideaProofs(idea, trendItems)
   const mk = BOARD[lang].mock
   const text = idea[lang]
   const [copied, copy] = useCopy()
@@ -1282,7 +1330,7 @@ function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus, trendGrowth
       <span id={trendAnchor(idea.key)} className={s.anchor} />
       <div className={s.chipsRow}>
         <span className={s.ideaTag}>
-          <svg width='14' height='14' viewBox='0 0 24 24' fill='#FFC93D' aria-hidden>
+          <svg width='14' height='14' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
             <path d='M12 2l3 7 7 .6-5.3 4.6 1.6 7.1L12 17.6 5.7 21.3l1.6-7.1L2 9.6 9 9z' />
           </svg>
           {b.tag}
@@ -1317,6 +1365,31 @@ function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus, trendGrowth
           <b>{zone}</b>
         </div>
       </div>
+      {proofs.length ? (
+        <div className={s.ideaProofs}>
+          <span className={s.ideaProofsLabel}>{BOARD[lang].muse.base}</span>
+          <div className={s.ideaProofRow}>
+            {proofs.map((i) => {
+              const who = handleOf(i.handle) ?? i.author ?? PLATFORM_NAMES[i.platform]
+              const metric = i.metrics.views ? `${compactNum(i.metrics.views, lang)} ${m.views}` : i.metrics.likes ? `${compactNum(i.metrics.likes, lang)} ${m.likes}` : null
+              return (
+                <button key={i.id} type='button' className={s.ideaProof} aria-label={`${BOARD[lang].videos.play} — ${who}`} onClick={() => onPlay(embedOf(i))}>
+                  <Thumb src={i.thumbnail} className={s.vidImg} />
+                  <span className={s.vidPlay} aria-hidden>
+                    <svg width='16' height='16' viewBox='0 0 24 24' fill='currentColor'>
+                      <path d='M8 5v14l11-7z' />
+                    </svg>
+                  </span>
+                  <span className={s.ideaProofMeta}>
+                    {metric ? <b>{metric}</b> : null}
+                    <span>{who}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ) : null}
       <div className={s.ideaBtns}>
         <button type='button' className={s.btnInkLg} onClick={() => copy(brief)}>
           {copied ? b.copied : b.copy}
@@ -1436,16 +1509,16 @@ function Hours({ hours, lang, tz, now }: BoardProps & { hours: NonNullable<Board
         <small>{b.best}</small>
       </div>
       <svg viewBox='0 0 360 170' className={s.hourSvg} role='img' aria-label={b.label(hourSlot(hours.best, lang))}>
-        <path d='M10 130H350' stroke='#2A2F3D' />
-        <path d={area} fill='#FFC93D' fillOpacity='.14' />
-        <polyline className={s.ln} pathLength={1400} points={line} fill='none' stroke='#FFC93D' strokeWidth='2.5' strokeLinejoin='round' />
+        <path d='M10 130H350' stroke='#3A2D5C' />
+        <path d={area} fill='#A78BFA' fillOpacity='.18' />
+        <polyline className={s.ln} pathLength={1400} points={line} fill='none' stroke='#C4B5FD' strokeWidth='2.5' strokeLinejoin='round' />
         <path d={`M${nowX.toFixed(1)} 10V130`} stroke='#fff' strokeDasharray='3 4' />
         <circle cx={nowX} cy={hy(hours.values[hr])} r='5' fill='#fff' />
         <text x={Math.min(330, Math.max(30, nowX))} y='150' fontSize='11' fill='#fff' className={s.svgText} textAnchor='middle'>
           {b.now}
         </text>
         {[0, 6, 12, 18].map((h, i) => (
-          <text key={h} x={[10, 96, 180, 268][i]} y='166' fontSize='11' fill='#9AA1B5' className={s.svgText}>
+          <text key={h} x={[10, 96, 180, 268][i]} y='166' fontSize='11' fill='#A79FBF' className={s.svgText}>
             {lang === 'fr' ? `${h} h` : `${h}:00`}
           </text>
         ))}
@@ -1685,7 +1758,7 @@ function Curve({ data, lang, curveLines }: BoardProps) {
         </div>
       </div>
       <svg viewBox='0 0 1000 300' className={s.curveSvg} role='img' aria-label={`${b.title} : ${curveLines.map((l) => l.label).join(', ')}`}>
-        <path d='M50 20H900M50 80H900M50 140H900M50 200H900M50 260H900' stroke='#EEEEF1' />
+        <path d='M50 20H900M50 80H900M50 140H900M50 200H900M50 260H900' stroke='#EFE9E3' />
         <text x='42' y='24' textAnchor='end' className={s.axis}>
           {compactNum(max, lang)}
         </text>
@@ -1700,7 +1773,7 @@ function Curve({ data, lang, curveLines }: BoardProps) {
             {shortDay(series.days[i], lang)}
           </text>
         ))}
-        <path d='M900 14V260' stroke='#11131A' strokeDasharray='4 4' />
+        <path d='M900 14V260' stroke='#1A1523' strokeDasharray='4 4' />
         <text x='900' y='288' textAnchor='middle' className={s.axisStrong}>
           {b.today}
         </text>
@@ -1803,6 +1876,7 @@ function TopPosts({ media, lang, onPlay }: BoardProps) {
             <span className={s.rankBadge} data-top={i < 3 || undefined}>
               {i + 1}
             </span>
+            <Thumb src={m.thumbnail} className={s.topThumb} />
             <div className={s.topText}>
               <span className={s.topCaption}>{m.label}</span>
               <span className={s.small}>
