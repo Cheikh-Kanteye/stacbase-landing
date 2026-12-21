@@ -1,28 +1,36 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { LANGS, type Lang } from '@/lib/copy'
 import {
   COUNTRY_NAMES, COUNTRY_TZ, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_PATH, isRadarCountry, radarShareUrl,
-  trendAnchor, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type TopData,
+  trendAnchor, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type Stage, type TopData,
   type TopEntry, type TopPeriod, type RadarIndustry,
 } from '@/lib/radar'
 import {
-  BOARD, STAGE_STYLE, avatarColors, buildQuiz, compactNum, daysBetween, engagementBench, fmt, formatWord, hourSlot, hourly, initials,
-  interactionsOf, localHour, newSinceVisit, pctLabel, quizStreak, shortDay, toldYou,
+  BOARD, compactNum, daysBetween, fmt, formatWord, hourSlot, hourly, initials, interactionsOf, localHour, newSinceVisit, pctLabel, shortDay,
 } from '@/lib/radar-board'
 import type { ShareRequest } from './RadarShare'
 import type { EmbedTarget } from './RadarEmbed'
 import shareCss from './RadarShare.module.css'
-import { useReveal, Words } from '../site/motion'
-import { Arrow, Dock } from './Chrome'
 import ui from './ui.module.css'
 import s from './Radar.module.css'
+
+/*
+ * LA PAGE PUBLIQUE DU RADAR, mise en page de la maquette d'Abdou reprise
+ * telle quelle (rail d'actions, carte pays, sections 1 à 5, palette et polices
+ * de la maquette). Toutes les valeurs viennent de l'API : un élément de la
+ * maquette sans donnée réelle est caché, jamais inventé.
+ */
 
 const APP = 'https://work.stacbase.com'
 /** « Suivre ma marque » : inscription (ou connexion), puis le Radar de l'app, formulaire marque d'abord. */
 const FOLLOW_URL = `${APP}/auth/signup?next=${encodeURIComponent('/marketing/radar?suivre=marque')}`
+/** La veille dans l'app (connexion demandée si besoin). */
+const WATCH_URL = `${APP}/marketing/radar`
+/** Dernier secteur ouvert, pour l'étiquette « Votre dernier secteur consulté ». */
+const LAST_SECTOR_KEY = 'stacbase.radar.lastSector'
 
 // La fenêtre de partage (dessin <canvas>) et le lecteur vidéo ne se chargent qu'à la première ouverture.
 const RadarShare = dynamic(() => import('./RadarShare'), { ssr: false })
@@ -45,17 +53,7 @@ function countryName(code: string, lang: Lang): string {
 }
 const countryIn = (code: string, lang: Lang) => (isRadarCountry(code) ? COUNTRY_NAMES[lang][code].in : code)
 
-function ago(iso: string, now: number, lang: Lang): string {
-  const diff = Math.round((new Date(iso).getTime() - now) / 1000)
-  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' })
-  const abs = Math.abs(diff)
-  if (abs < 60) return rtf.format(0, 'minute')
-  if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute')
-  if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour')
-  return rtf.format(Math.round(diff / 86400), 'day')
-}
-
-/** « il y a 3 h » sans le « il y a » (pour « mis à jour il y a … »). */
+/** « il y a 3 h » (pour « Live · mis à jour il y a … »). */
 function since(iso: string, now: number, lang: Lang): string {
   const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000))
   if (lang === 'fr') return mins < 60 ? `il y a ${mins} min` : mins < 1440 ? `il y a ${Math.round(mins / 60)} h` : `il y a ${Math.round(mins / 1440)} j`
@@ -65,7 +63,6 @@ function since(iso: string, now: number, lang: Lang): string {
 /** Une adresse sûre (http/https seulement) pour un lien ou une vignette venus de l'API. */
 const safeUrl = (u: string | null | undefined): string | null => (u && /^https?:\/\//i.test(u) ? u : null)
 const handleOf = (h: string | null | undefined) => (h ? `@${h.replace(/^@/, '')}` : null)
-const tagLabel = (label: string) => (label.startsWith('#') ? label : label)
 
 const dayLabel = (day: string | undefined, lang: Lang) =>
   new Date(`${day ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -78,58 +75,57 @@ async function readJson(res: Response): Promise<unknown> {
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Un nombre qui monte de 0 à sa valeur (1,4 s), sauf si l'animation est réduite. */
-function useCountUp(target: number, key: string): number {
-  const [value, setValue] = useState(target)
-  useEffect(() => {
-    if (reducedMotion()) return setValue(target)
-    const t0 = performance.now()
-    let raf = 0
-    const step = () => {
-      const k = Math.min(1, (performance.now() - t0) / 1400)
-      setValue(Math.round(target * (1 - Math.pow(1 - k, 3))))
-      if (k < 1) raf = requestAnimationFrame(step)
+/** Copie dans le presse-papiers avec un état « copié » de 2 s. */
+function useCopy(): [boolean, (text: string, after?: () => void) => Promise<void>] {
+  const [copied, setCopied] = useState(false)
+  const copy = useCallback(async (text: string, after?: () => void) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+      after?.()
+    } catch {
+      setCopied(false)
     }
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
-  }, [target, key])
-  return value
+  }, [])
+  return [copied, copy]
 }
+
+/* ─── Palette de la maquette ─── */
+
+/** Avatars (fond, texte), stables pour un même pseudo. */
+const AVC: Array<[string, string]> = [['#E9EDFF', '#2B4BE0'], ['#11131A', '#FFFFFF'], ['#FFF2D6', '#8A4A00'], ['#EEF0F6', '#3B4A7A'], ['#E3F5EA', '#17703F'], ['#FFC93D', '#11131A']]
+function avatarPair(seed: string): [string, string] {
+  let h = 0
+  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return AVC[h % AVC.length]
+}
+/** Stade d'un sujet (« Ça monte »). */
+const STAGE: Record<Stage, { fg: string; bg: string }> = {
+  accelerating: { fg: '#2B4BE0', bg: '#E9EDFF' },
+  emerging: { fg: '#3B4A7A', bg: '#EEF0F6' },
+  peak: { fg: '#FFFFFF', bg: '#C2510C' },
+  declining: { fg: '#5C6275', bg: '#F0F0F3' },
+}
+/** Fonds des cartes vidéo. */
+const VBG = ['#11131A', '#2B4BE0', '#C2510C', '#3B4A7A', '#17703F', '#8A4A00']
+/** Lignes de la courbe : couleur du trait, couleur de l'étiquette. */
+const CURVE_COLORS = [['#2B4BE0', '#2B4BE0'], ['#C2510C', '#C2510C'], ['#7B8AC2', '#4E5E99']] as const
+/** Nuage de hashtags : taille et couleur selon le rang. */
+const CSZ = [40, 34, 30, 28, 26, 24, 22, 20, 19, 18, 17, 16]
+const CCL = ['#2B4BE0', '#11131A', '#C2510C', '#2B4BE0', '#4E5E99', '#17703F', '#3A3F4E', '#C2510C', '#4E5E99', '#17703F', '#3A3F4E', '#2B4BE0']
 
 /* ─── Icônes ─── */
 
-function PlatformIcon({ platform, size = 16 }: { platform: Platform; size?: number }) {
-  const common = { width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': true as const }
-  if (platform === 'tiktok')
-    return (
-      <svg {...common} fill='currentColor'>
-        <path d='M16.6 3c.3 2.2 1.6 3.7 3.9 3.9v3a7 7 0 0 1-3.9-1.2v6.1a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3h3Z' />
-      </svg>
-    )
-  if (platform === 'youtube')
-    return (
-      <svg {...common} fill='currentColor'>
-        <path d='M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z' />
-      </svg>
-    )
-  return (
-    <svg {...common} fill='none' stroke='currentColor' strokeWidth='2'>
-      <rect x='3.5' y='3.5' width='17' height='17' rx='5' />
-      <circle cx='12' cy='12' r='4' />
-      <path d='M17.3 6.7h.01' strokeWidth='2.6' />
-    </svg>
-  )
-}
-
-const ShareGlyph = ({ color = 'currentColor' }: { color?: string }) => (
-  <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke={color} strokeWidth='2' aria-hidden>
+const ShareGlyph = ({ color = 'currentColor', size = 20 }: { color?: string; size?: number }) => (
+  <svg width={size} height={size} viewBox='0 0 24 24' fill='none' stroke={color} strokeWidth='2' aria-hidden>
     <path d='M4 12v7h16v-7M12 3v12M7 8l5-5 5 5' />
   </svg>
 )
 
 /** Avatar : la photo publique si elle se charge, sinon les initiales sur une couleur de la palette. */
-function Avatar({ handle, src, size = 34 }: { handle: string; src?: string | null; size?: number }) {
-  const [bg, fg] = avatarColors(handle)
+function Avatar({ handle, src, size = 30 }: { handle: string; src?: string | null; size?: number }) {
+  const [bg, fg] = avatarPair(handle)
   const [broken, setBroken] = useState(false)
   const url = safeUrl(src)
   return (
@@ -141,25 +137,6 @@ function Avatar({ handle, src, size = 34 }: { handle: string; src?: string | nul
         initials(handle)
       )}
     </span>
-  )
-}
-
-/** Vignette cliquable qui ouvre la vidéo sur la page. */
-function Thumb({ item, onPlay, label }: { item: EmbedTarget; onPlay: (t: EmbedTarget) => void; label: string }) {
-  const [broken, setBroken] = useState(false)
-  const url = safeUrl(item.thumbnail)
-  return (
-    <button type='button' className={s.thumb} data-p={item.platform} aria-label={label} onClick={() => onPlay(item)}>
-      {url && !broken ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt='' loading='lazy' decoding='async' referrerPolicy='no-referrer' onError={() => setBroken(true)} />
-      ) : (
-        <PlatformIcon platform={item.platform} size={18} />
-      )}
-      <span className={s.playMark} aria-hidden>
-        ▶
-      </span>
-    </button>
   )
 }
 
@@ -308,47 +285,6 @@ function briefText(data: RadarData, lang: Lang, source: 'whatsapp' | 'linkedin' 
   return lines.join('\n')
 }
 
-/** « Partager le brief du jour » : WhatsApp, LinkedIn, copie. */
-function BriefShare({ data, lang, onShared }: { data: RadarData; lang: Lang; onShared: () => void }) {
-  const t = RADAR[lang]
-  const [open, setOpen] = useState(false)
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(briefText(data, lang, 'copy'))
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-      onShared()
-    } catch {
-      setCopied(false)
-    }
-  }
-  return (
-    <div className={s.briefShare}>
-      <button type='button' className={`${ui.btn} ${ui.btnLine} ${s.btnXs}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <ShareGlyph />
-        {t.brief.button}
-      </button>
-      {open ? (
-        <div className={s.briefMenu}>
-          <a href={`https://wa.me/?text=${encodeURIComponent(briefText(data, lang, 'whatsapp'))}`} target='_blank' rel='noopener noreferrer' onClick={onShared}>
-            WhatsApp
-          </a>
-          <a href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(briefText(data, lang, 'linkedin'))}`} target='_blank' rel='noopener noreferrer' onClick={onShared}>
-            LinkedIn
-          </a>
-          <button type='button' onClick={copy}>
-            {copied ? t.top.copied : t.top.copy}
-          </button>
-          <span className={s.sr} aria-live='polite'>
-            {copied ? t.top.copied : ''}
-          </span>
-        </div>
-      ) : null}
-    </div>
-  )
-}
-
 /** Le merci après un partage, avec l'appel à suivre sa marque. */
 function Toast({ lang, onClose }: { lang: Lang; onClose: () => void }) {
   const t = RADAR[lang]
@@ -369,42 +305,43 @@ function Toast({ lang, onClose }: { lang: Lang; onClose: () => void }) {
   )
 }
 
-function MovementChip({ movement, lang }: { movement: Movement | null; lang: Lang }) {
+/** Mouvement d'une ligne du Top 5 depuis la veille (↑ 2, ↓ 1, =, nouveau). */
+function MovementMark({ movement, lang }: { movement: Movement | null; lang: Lang }) {
   const t = RADAR[lang].top
   if (!movement) return null
-  if (movement.kind === 'new') return <span className={s.move} data-dir='new'>{t.isNew}</span>
-  if (movement.kind === 'same') return <span className={s.move} data-dir='same' title={t.same}>=</span>
+  if (movement.kind === 'new') return <span className={s.tpMove} data-dir='new'>{t.isNew}</span>
+  if (movement.kind === 'same') return <span className={s.tpMove} data-dir='same' title={t.same}>=</span>
   const up = movement.kind === 'up'
   return (
-    <span className={s.move} data-dir={movement.kind} title={`${up ? t.up : t.down} ${movement.by}`}>
-      <span aria-hidden>{up ? '▲' : '▼'}</span>
-      {movement.by}
-      <span className={s.sr}> {up ? t.up : t.down} {movement.by}</span>
+    <span className={s.tpMove} data-dir={movement.kind} title={`${up ? t.up : t.down} ${movement.by}`}>
+      {up ? '↑' : '↓'} {movement.by}
     </span>
   )
 }
 
 /* ─── Hero : radar animé et bandeau ─── */
 
+// Positions, couleurs et étiquettes des points de la maquette.
 const BLIPS = [
-  { cx: 212, cy: 78, r: 5, color: '#FFFFFF', tx: 222, ty: 74, anchor: 'start', delay: '0s', ping: true, bright: true },
-  { cx: 96, cy: 112, r: 4, color: '#C4B5FD', tx: 88, ty: 100, anchor: 'end', delay: '.7s', ping: true, bright: false },
-  { cx: 196, cy: 204, r: 5, color: '#A78BFA', tx: 196, ty: 226, anchor: 'middle', delay: '1.3s', ping: true, bright: true },
-  { cx: 84, cy: 206, r: 4, color: '#C4B5FD', tx: 84, ty: 226, anchor: 'middle', delay: '0s', ping: false, bright: false },
+  { cx: 212, cy: 78, r: 5, color: '#FFC93D', tx: 222, ty: 74, fill: '#fff', delay: '0s', ping: true },
+  { cx: 96, cy: 112, r: 4, color: '#5C7CFF', tx: 40, ty: 100, fill: '#C9CDD9', delay: '.7s', ping: true },
+  { cx: 196, cy: 204, r: 5, color: '#FF6A2B', tx: 150, ty: 246, fill: '#fff', delay: '1.3s', ping: true },
+  { cx: 84, cy: 206, r: 4, color: '#5C7CFF', tx: 20, ty: 196, fill: '#C9CDD9', delay: '0s', ping: false },
 ] as const
 
 function RadarScope({ labels, label }: { labels: string[]; label: string }) {
-  const clip = (x: string) => (x.length > 18 ? `${x.slice(0, 17)}…` : x)
+  // Le premier point est près du bord droit : étiquette plus courte.
+  const clip = (x: string, n: number) => (x.length > n ? `${x.slice(0, n - 1)}…` : x)
   return (
     <svg viewBox='0 0 300 300' className={s.scope} role='img' aria-label={labels.length ? `${label} : ${labels.join(', ')}` : label}>
-      <circle cx='150' cy='150' r='140' fill='rgb(23 17 42 / 0.55)' stroke='rgb(255 255 255 / 0.22)' />
-      <circle cx='150' cy='150' r='100' fill='none' stroke='rgb(255 255 255 / 0.16)' />
-      <circle cx='150' cy='150' r='60' fill='none' stroke='rgb(255 255 255 / 0.16)' />
-      <circle cx='150' cy='150' r='20' fill='none' stroke='rgb(255 255 255 / 0.16)' />
-      <path d='M150 10V290M10 150H290' stroke='rgb(255 255 255 / 0.1)' />
+      <circle cx='150' cy='150' r='140' fill='#161A24' stroke='#2A2F3D' />
+      <circle cx='150' cy='150' r='100' fill='none' stroke='#2A2F3D' />
+      <circle cx='150' cy='150' r='60' fill='none' stroke='#2A2F3D' />
+      <circle cx='150' cy='150' r='20' fill='none' stroke='#2A2F3D' />
+      <path d='M150 10V290M10 150H290' stroke='#232836' />
       <g className={s.sweep}>
-        <path d='M150 150 L150 10 A140 140 0 0 1 249 51 Z' fill='#A78BFA' opacity='.22' />
-        <path d='M150 150 L150 10' stroke='#C4B5FD' strokeWidth='2' />
+        <path d='M150 150 L150 10 A140 140 0 0 1 249 51 Z' fill='#FF6A2B' opacity='.16' />
+        <path d='M150 150 L150 10' stroke='#FF6A2B' strokeWidth='2' />
       </g>
       {labels.slice(0, 4).map((text, i) => {
         const b = BLIPS[i]
@@ -412,8 +349,8 @@ function RadarScope({ labels, label }: { labels: string[]; label: string }) {
           <g key={`${i}-${text}`}>
             {b.ping ? <circle className={s.ping} cx={b.cx} cy={b.cy} r={b.r + 1} fill={b.color} style={{ animationDelay: b.delay }} /> : null}
             <circle cx={b.cx} cy={b.cy} r={b.r} fill={b.color} />
-            <text x={b.tx} y={b.ty} fill={b.bright ? '#fff' : 'rgb(255 255 255 / 0.75)'} fontSize='11' className={s.svgText} textAnchor={b.anchor}>
-              {clip(text)}
+            <text x={b.tx} y={b.ty} fill={b.fill} fontSize='11' className={s.svgText}>
+              {clip(text, i === 0 ? 12 : 18)}
             </text>
           </g>
         )
@@ -423,16 +360,16 @@ function RadarScope({ labels, label }: { labels: string[]; label: string }) {
   )
 }
 
-function Marquee({ items, lang }: { items: Array<{ id: string; label: string; growth: number | null }>; lang: Lang }) {
+function Marquee({ items, lang }: { items: Array<{ id: string; label: string; growth: number | null; stage: Stage }>; lang: Lang }) {
   if (items.length < 3) return null
-  const color = (g: number | null) => (g === null ? '#C4B5FD' : g < 0 ? 'rgb(255 255 255 / 0.55)' : g >= 300 ? '#F0ABFC' : '#86EFAC')
+  const color = (i: { growth: number | null; stage: Stage }) => (i.growth !== null && i.growth < 0 ? '#9AA1B5' : i.stage === 'peak' ? '#FF9A6B' : '#6EE7A0')
   return (
     <div className={s.marquee}>
       <div className={s.mq} aria-hidden>
         {[0, 1].map((copy) =>
           items.map((i) => (
             <span key={`${copy}-${i.id}`} className={s.mqItem}>
-              {i.label} <b style={{ color: color(i.growth) }}>{i.growth === null ? BOARD[lang].isNew : pctLabel(i.growth, lang)}</b>
+              {i.label} <b style={{ color: color(i) }}>{i.growth === null ? BOARD[lang].isNew : pctLabel(i.growth, lang)}</b>
             </span>
           )),
         )}
@@ -449,11 +386,13 @@ const HERO_TO_TOP: Record<HeroPeriod, TopPeriod> = { live: 'day', d1: 'day', d7:
 export function Radar({ lang }: { lang: Lang }) {
   const t = RADAR[lang]
   const b = BOARD[lang]
+  const mk = b.mock
   const [country, setCountry] = useState<RadarCountry>(RADAR_DEFAULT)
   const loadedCountry = useRef<string | null>(null)
   // Secteur filtré (null : tous) et la liste des secteurs, gardée pendant le rechargement.
   const [industry, setIndustry] = useState<string | null>(null)
   const [industries, setIndustries] = useState<RadarIndustry[]>([])
+  const [lastSector, setLastSector] = useState<string | null>(null)
   const [heroPeriod, setHeroPeriod] = useState<HeroPeriod>('live')
   const period = HERO_TO_TOP[heroPeriod]
   const [periodTop, setPeriodTop] = useState<{ key: string; top: TopData | null } | null>(null)
@@ -466,7 +405,8 @@ export function Radar({ lang }: { lang: Lang }) {
   const [toast, setToast] = useState(false)
   const [newCount, setNewCount] = useState<number | null>(null)
   const [focus, setFocus] = useState<{ top: number | null; trend: string | null }>({ top: null, trend: null })
-  const [active, setActive] = useState<string>('idee')
+  // Le bouton « Rechercher » du rail ouvre le menu des pays.
+  const [menuSignal, setMenuSignal] = useState(0)
   // Ordre des pays tiré au hasard à chaque visite (après le rendu, pour garder la page statique identique).
   const [order, setOrder] = useState<readonly RadarCountry[]>(RADAR_COUNTRIES)
   // Les pays proposés sont ceux que l'API lit (RADAR_PUBLIC_COUNTRIES) ; sinon la liste par défaut.
@@ -481,7 +421,6 @@ export function Radar({ lang }: { lang: Lang }) {
   }, [apiCountries])
   const deepLink = useRef<{ country: string | null; top: number | null; trend: string | null } | null>(null)
   const player = useSoundPlayer()
-  useReveal(`${lang}-${status}-${country}`)
 
   // Le pays et la cible de l'adresse (?country=SN&top=2, #trend-…), pour les liens partagés.
   useEffect(() => {
@@ -495,6 +434,11 @@ export function Radar({ lang }: { lang: Lang }) {
       country: wanted && isRadarCountry(wanted) ? wanted : RADAR_DEFAULT,
       top: Number.isInteger(top) && top >= 1 && top <= 5 ? top : null,
       trend: hash.startsWith('trend-') ? hash : null,
+    }
+    try {
+      setLastSector(window.localStorage.getItem(LAST_SECTOR_KEY))
+    } catch {
+      /* stockage refusé */
     }
   }, [lang])
 
@@ -525,16 +469,7 @@ export function Radar({ lang }: { lang: Lang }) {
         const body = await readJson(res)
         const value = (body && typeof body === 'object' && 'data' in body ? body.data : body) as RadarData | null
         if (!value || !Array.isArray(value.trends)) return setStatus('empty')
-        const list = (key: keyof RadarData) => (Array.isArray(value[key]) ? (value[key] as RadarItem[]) : [])
-        const clean: RadarData = {
-          ...value,
-          countries: Array.isArray(value.countries) ? value.countries : [],
-          hashtags: list('hashtags'), sounds: list('sounds'), videos: list('videos'), posts: list('posts'), creators: list('creators'),
-          top: value.top && Array.isArray(value.top.entries) ? { ...value.top, availablePeriods: Array.isArray(value.top.availablePeriods) ? value.top.availablePeriods : [] } : null,
-          stats: value.stats && typeof value.stats.postsRead === 'number' ? value.stats : null,
-          series: value.series && Array.isArray(value.series.days) && Array.isArray(value.series.lines) && value.series.days.length >= 2 ? value.series : null,
-          crossBorder: Array.isArray(value.crossBorder) ? value.crossBorder.filter((c) => Array.isArray(c.stops) && c.stops.length >= 2) : [],
-        }
+        const clean = cleanData(value)
         const nothing = !clean.top?.entries.length && !clean.trends.length && !clean.hashtags.length && !clean.sounds.length && !clean.videos.length && !clean.posts.length && !clean.creators.length
         setData(clean)
         const known = clean.countries.filter(isRadarCountry)
@@ -582,6 +517,19 @@ export function Radar({ lang }: { lang: Lang }) {
   const closeToast = useCallback(() => setToast(false), [])
   const play = useCallback((target: EmbedTarget) => setEmbed(target), [])
 
+  const pickSector = useCallback((key: string | null) => {
+    setIndustry(key)
+    if (key) {
+      setLastSector(key)
+      try {
+        window.localStorage.setItem(LAST_SECTOR_KEY, key)
+      } catch {
+        /* stockage refusé */
+      }
+    }
+    window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
+  }, [])
+
   /* ─── Données dérivées ─── */
 
   const byId = useMemo(() => {
@@ -603,7 +551,7 @@ export function Radar({ lang }: { lang: Lang }) {
 
   const rising = useMemo(() => {
     if (!data) return []
-    return [...data.hashtags, ...data.sounds].sort((a, b) => (b.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - b.rank)
+    return [...data.hashtags, ...data.sounds].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
   }, [data])
 
   const blipLabels = useMemo(() => {
@@ -612,7 +560,7 @@ export function Radar({ lang }: { lang: Lang }) {
     return Array.from(new Set([...fromItems, ...fromTrends, ...rising.map((i) => i.label)])).slice(0, 4)
   }, [rising, trends, lang])
 
-  const ticker = useMemo(() => rising.slice(0, 12).map((i) => ({ id: i.id, label: i.type === 'sound' ? `♪ ${i.label}` : i.label, growth: i.growth })), [rising])
+  const ticker = useMemo(() => rising.slice(0, 12).map((i) => ({ id: i.id, label: i.type === 'sound' ? `♪ ${i.label}` : i.label, growth: i.growth, stage: i.stage })), [rising])
 
   const hours = useMemo(() => {
     const posts = [
@@ -623,14 +571,11 @@ export function Radar({ lang }: { lang: Lang }) {
     return hourly(posts.filter((p) => !seen.has(p.id) && !!seen.add(p.id)), tz)
   }, [media, data, tz])
 
-  const quiz = useMemo(() => (data ? buildQuiz(media, lang, data.day) : null), [media, lang, data])
-  const bench = useMemo(() => (data ? engagementBench(data.videos, data.posts) : null), [data])
-  const told = useMemo(() => toldYou(data?.series), [data])
   const curveLines = useMemo(() => {
     const series = data?.series
     if (!series) return []
     const last = series.days.length - 1
-    return [...series.lines].sort((a, b) => b.values[last] - a.values[last]).slice(0, 3)
+    return [...series.lines].sort((a, c) => c.values[last] - a.values[last]).slice(0, 3)
   }, [data])
 
   // Le lien profond : défiler jusqu'à la ligne du Top 5 ou à la tendance, et la mettre en valeur.
@@ -676,236 +621,176 @@ export function Radar({ lang }: { lang: Lang }) {
     }
   }
 
-  const whatsappBrief = data ? `https://wa.me/?text=${encodeURIComponent(briefText(data, lang, 'whatsapp'))}` : `https://wa.me/?text=${encodeURIComponent(`${t.cta.shareText} ${radarShareUrl(lang, country, 'whatsapp')}`)}`
-
-  /* ─── Rubriques présentes ─── */
-
   const ready = status === 'ready' && !!data
-  const blocks = {
-    idee: ready && !!idea,
-    'ca-monte': ready && rising.length + media.length > 0,
-    inspiration: ready && trends.length > 1,
-    mentions: ready && media.length >= 3,
-    createurs: ready && (data?.creators.length ?? 0) > 0,
-    frontieres: ready && (data?.crossBorder?.length ?? 0) > 0,
-    chiffre: ready && !!bench,
-    'quand-publier': ready && !!hours,
-  }
-  const rubrics: Array<[keyof typeof blocks, string]> = [
-    ['idee', b.rubrics.idea], ['ca-monte', b.rubrics.up], ['inspiration', b.rubrics.formats], ['mentions', b.rubrics.brands],
-    ['createurs', b.rubrics.creators], ['frontieres', b.rubrics.map], ['chiffre', b.rubrics.bench], ['quand-publier', b.rubrics.calendar],
-  ]
-  const shown = rubrics.filter(([id]) => blocks[id])
-  // Résumé de la carte de filtres : hashtag qui monte, format qui marche, meilleure heure.
+  const industryName = industry ? industries.find((x) => x.key === industry)?.label[lang] ?? null : null
+
+  // Résumé de la carte pays : hashtag qui monte, format qui marche, meilleure heure.
   const summary = useMemo(() => {
     const out: Array<[string, string]> = []
     if (!data || !ready) return out
     const tag = [...data.hashtags].sort((a, c) => (c.growth ?? -1) - (a.growth ?? -1))[0]
     if (tag) out.push([b.summary.tag, tag.label])
-    const fmt = idea ? formatWord(idea[lang].format, lang) ?? b.summary.shortVideo : null
-    if (fmt) out.push([b.summary.format, fmt])
+    const word = idea ? formatWord(idea[lang].format, lang) ?? b.summary.shortVideo : null
+    if (word) out.push([b.summary.format, word])
     if (hours) out.push([b.summary.hour, hourSlot(hours.best, lang)])
     return out
   }, [data, ready, idea, hours, lang, b])
 
-  // La rubrique en cours de lecture (pilule active).
-  useEffect(() => {
-    if (!ready || typeof IntersectionObserver === 'undefined') return
-    const els = shown.map(([id]) => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b2) => a.boundingClientRect.top - b2.boundingClientRect.top)[0]
-        if (hit) setActive(hit.target.id)
-      },
-      { rootMargin: '-20% 0px -60% 0px' },
-    )
-    els.forEach((el) => obs.observe(el))
-    return () => obs.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, data])
-
   const brand = 'stacbase'
-  // Même seuil que le menu flottant (Dock) : quand il descend, la barre des filtres se range dessous.
-  const [docked, setDocked] = useState(false)
-  useEffect(() => {
-    const onScroll = () => setDocked(window.scrollY > window.innerHeight * 0.85)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
   return (
     <div id='top' className={`${ui.theme} ${s.radar}`}>
-      <Dock
-        brand={brand}
-        navLabel={t.navLabel}
-        links={t.nav}
-        menu={t.menu}
-        cta={
-          <a href={FOLLOW_URL} className={`${ui.btn} ${ui.btnPop} ${ui.btnSm}`}>
-            {t.cta.follow}
-          </a>
-        }
-      />
-      <main>
-        {/* La barre des pays ne reste collée que sur le contenu : elle s'arrête avant l'appel à l'action. */}
-        <div className={s.stickyScope}>
-          <div className={`${ui.wrap} ${s.bar}`} data-docked={docked || undefined}>
-            {industries.some((x) => x.count > 0) ? (
-              <div className={s.industryRow} role='group' aria-label={b.industry.label}>
-                <span className={s.filterLabel}>{b.industry.label}</span>
-                <button type='button' className={s.industryPill} aria-pressed={industry === null} onClick={() => setIndustry(null)}>
-                  {b.industry.all}
-                </button>
-                {industries
-                  .filter((x) => x.count > 0 || x.key === industry)
-                  .map((x) => (
-                    <button key={x.key} type='button' className={s.industryPill} aria-pressed={industry === x.key} onClick={() => setIndustry(x.key)}>
-                      {x.label[lang]}
-                      <small>{x.count}</small>
-                    </button>
-                  ))}
-              </div>
-            ) : null}
-            <div className={s.filters}>
-              <div className={s.filterField}>
-                <span className={s.filterLabel} id='country-label'>
-                  {t.countries.label}
-                </span>
-                <CountryMenu order={order} country={country} lang={lang} onPick={setCountry} />
-              </div>
-              <div className={s.summary}>
-                {summary.map(([label, value]) => (
-                  <span key={label} className={s.summaryChip}>
-                    {label} <b>{value}</b>
-                  </span>
-                ))}
-              </div>
-              <a href={whatsappBrief} target='_blank' rel='noopener noreferrer' className={`${ui.btn} ${ui.btnInk} ${s.btnXs}`} onClick={shared}>
-                {b.whatsapp}
-              </a>
-            </div>
-          </div>
+      <div className={s.page}>
+        <Rail
+          lang={lang}
+          data={data}
+          country={country}
+          alerts={!!newCount}
+          onSearch={() => setMenuSignal((n) => n + 1)}
+          onShared={shared}
+        />
 
-          <div className={`${ui.wrap} ${s.board}`}>
-            <SectionHead n={1} title={b.sections.works[0]} lead={b.sections.works[1]} />
-            <section className={s.heroBlock} aria-labelledby='radar-title'>
-              <div className={s.heroBody}>
-                <div className={s.heroText}>
-                  <div className={s.heroChips}>
-                    <span className={s.liveChip}>
-                      <span className={s.liveDot} />
-                      {status === 'loading' ? t.loading : data?.updatedAt ? `${b.live} ${since(data.updatedAt, now, lang)}` : data?.day ? `${t.updatedNever} ${dayLabel(data.day, lang)}` : countryName(country, lang)}
+        <main className={s.main}>
+          <section aria-label={t.countries.label} className={s.filterCard}>
+            <div className={s.filterRow}>
+              <span className={s.filterLabel} id='country-label'>
+                {mk.country}
+              </span>
+              <CountryMenu order={order} country={country} lang={lang} onPick={setCountry} openSignal={menuSignal} />
+              {industry ? (
+                <span className={s.sectorChip}>
+                  {mk.sector} {industryName ?? industry}
+                  <button type='button' onClick={() => pickSector(null)} aria-label={mk.clearSectorLabel}>
+                    {mk.clearSector}
+                  </button>
+                </span>
+              ) : null}
+              {summary.length ? (
+                <div className={s.summary}>
+                  {summary.map(([label, value]) => (
+                    <span key={label} className={s.summaryChip}>
+                      <span>{label}</span>
+                      <b>{value}</b>
                     </span>
-                    {newCount ? <span className={s.newChip}>{b.newSince(newCount)}</span> : null}
-                  </div>
-                  <h1 id='radar-title' className={`${ui.h1} ${s.h1}`}>
-                    <Words text={t.hero.title} delay={120} />
-                  </h1>
-                  <p className={ui.heroLead} data-reveal style={{ '--d': '420ms' } as CSSProperties}>
-                    {t.hero.lead}
-                  </p>
-                  <div role='group' aria-label={b.periodLabel} className={s.periods}>
-                    {(['live', 'd1', 'd7', 'd30'] as HeroPeriod[]).map((p) => {
-                      const ok = HERO_TO_TOP[p] === 'day' || available.includes(HERO_TO_TOP[p])
-                      return (
-                        <button
-                          key={p}
-                          type='button'
-                          className={s.dp}
-                          aria-pressed={heroPeriod === p}
-                          disabled={!ok}
-                          title={ok ? undefined : b.periodSoon}
-                          onClick={() => setHeroPeriod(p)}
-                        >
-                          {b.periods[p]}
-                        </button>
-                      )
-                    })}
-                  </div>
+                  ))}
                 </div>
+              ) : null}
+            </div>
+          </section>
+
+          <SectionHead n={1} title={mk.sections.works[0]} lead={mk.sections.works[1]} />
+          <section className={s.hero} aria-labelledby='radar-title'>
+            <div className={s.heroBody}>
+              <div className={s.heroText}>
+                <div className={s.heroChips}>
+                  <span className={s.liveChip}>
+                    <span className={s.liveDot} />
+                    {status === 'loading' ? t.loading : data?.updatedAt ? `${b.live} ${since(data.updatedAt, now, lang)}` : data?.day ? `${t.updatedNever} ${dayLabel(data.day, lang)}` : countryName(country, lang)}
+                  </span>
+                  {newCount ? <span className={s.newChip}>{b.newSince(newCount)}</span> : null}
+                </div>
+                <h1 id='radar-title' className={s.h1}>
+                  {mk.heroTitle[0]}
+                  <br />
+                  {mk.heroTitle[1]}
+                </h1>
+                <p className={s.heroSub}>{mk.heroSub(countryIn(country, lang), industryName)}</p>
+                <div role='group' aria-label={b.periodLabel} className={s.periods}>
+                  {(['live', 'd1', 'd7', 'd30'] as HeroPeriod[]).map((p) => {
+                    const ok = HERO_TO_TOP[p] === 'day' || available.includes(HERO_TO_TOP[p])
+                    return (
+                      <button key={p} type='button' className={s.dp} aria-pressed={heroPeriod === p} disabled={!ok} title={ok ? undefined : b.periodSoon} onClick={() => setHeroPeriod(p)}>
+                        {b.periods[p]}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+              <div className={s.scopeWrap}>
                 <RadarScope labels={ready ? blipLabels : []} label={b.radarLabel} />
               </div>
-              {ready ? <Marquee items={ticker} lang={lang} /> : null}
+            </div>
+            {ready ? <Marquee items={ticker} lang={lang} /> : null}
+          </section>
+
+          {status === 'loading' ? <RadarSkeleton /> : null}
+
+          {status === 'empty' || status === 'error' ? (
+            <section className={s.waitBox} aria-labelledby='empty-title'>
+              <h2 id='empty-title' className={s.waitTitle}>
+                {t.empty.title}
+              </h2>
+              <p>{status === 'error' ? t.empty.error : t.empty.body}</p>
+              {status === 'error' ? (
+                <button type='button' className={s.btnInk} onClick={() => setAttempt((n) => n + 1)}>
+                  {t.empty.retry}
+                </button>
+              ) : null}
             </section>
+          ) : null}
 
-            {status === 'loading' ? (
-              <RadarSkeleton />
-            ) : null}
+          {ready && data ? (
+            <Board
+              data={data}
+              lang={lang}
+              country={country}
+              now={now}
+              idea={idea}
+              trendItems={trendItems}
+              trendGrowth={trendGrowth}
+              media={media}
+              rising={rising}
+              hours={hours}
+              tz={tz}
+              curveLines={curveLines}
+              top={top}
+              topLoading={topLoading}
+              period={period}
+              focus={focus}
+              player={player}
+              onPlay={play}
+              onShare={openShare}
+              onShared={shared}
+              trendRequest={trendRequest}
+              industry={industry}
+              industryName={industryName}
+              industries={industries}
+              lastSector={lastSector}
+              onSector={pickSector}
+            />
+          ) : null}
 
-            {status === 'empty' || status === 'error' ? (
-              <section className={s.emptyCard} aria-labelledby='empty-title'>
-                <h2 id='empty-title' className={s.h2}>
-                  {t.empty.title}
-                </h2>
-                <p>{status === 'error' ? t.empty.error : t.empty.body}</p>
-                {status === 'error' ? (
-                  <button type='button' className={`${ui.btn} ${ui.btnInk} ${ui.btnSm}`} onClick={() => setAttempt((n) => n + 1)}>
-                    {t.empty.retry}
-                  </button>
-                ) : null}
-              </section>
-            ) : null}
-
-            {ready && data ? (
-              <Board
-                data={data}
-                lang={lang}
-                country={country}
-                now={now}
-                idea={idea}
-                trendItems={trendItems}
-                trendGrowth={trendGrowth}
-                media={media}
-                rising={rising}
-                hours={hours}
-                tz={tz}
-                quiz={quiz}
-                bench={bench}
-                told={told}
-                curveLines={curveLines}
-                top={top}
-                topLoading={topLoading}
-                period={period}
-                onPeriod={(p) => setHeroPeriod(p === 'day' ? 'live' : p === 'week' ? 'd7' : 'd30')}
-                focus={focus}
-                player={player}
-                onPlay={play}
-                onShare={openShare}
-                onShared={shared}
-                trendRequest={trendRequest}
-              />
-            ) : null}
-          </div>
-        </div>
-
-        {/* ── Appel à l'action ─────────────────────────────────────────── */}
-        <div className={s.ctaWrap}>
+          {/* ── Appel à l'action ─────────────────────────────────────────── */}
           <section className={s.cta} aria-labelledby='radar-cta'>
-            <h2 id='radar-cta'>
-              <Words text={t.cta.title} />
-            </h2>
-            <p data-reveal>{t.cta.lead}</p>
-            <div className={s.ctaBtns} data-reveal>
-              <a href={FOLLOW_URL} className={`${ui.btn} ${ui.btnPop}`}>
+            <div className={s.ctaText}>
+              <h2 id='radar-cta'>{t.cta.title}</h2>
+              <p>{t.cta.lead}</p>
+            </div>
+            <div className={s.ctaBtns}>
+              <a href={FOLLOW_URL} className={s.btnPop}>
                 {t.cta.follow}
-                <Arrow />
               </a>
-              <a href={APP} className={`${ui.btn} ${ui.btnLine}`}>
+              <a href={APP} className={s.btnGhostDark}>
                 {t.cta.discover}
               </a>
             </div>
-            <div className={s.share} data-reveal>
-              <span>{t.cta.share}</span>
-              <a href={whatsappBrief} target='_blank' rel='noopener noreferrer' className={s.shareBtn} onClick={data ? shared : undefined}>
-                WhatsApp
-              </a>
-              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(radarShareUrl(lang, country, 'linkedin'))}`} target='_blank' rel='noopener noreferrer' className={s.shareBtn}>
-                LinkedIn
-              </a>
-            </div>
           </section>
-        </div>
-      </main>
+
+          <footer className={s.footer}>
+            <a href='/' className={s.footBrand}>
+              {brand}
+            </a>
+            <span className={s.footNote}>{t.footer}</span>
+            <span className={s.langs} role='group' aria-label={t.langLabel}>
+              {LANGS.map((code) => (
+                <a key={code} href={RADAR_PATH[code]} hrefLang={code} lang={code} aria-current={lang === code ? 'true' : undefined}>
+                  {code.toUpperCase()}
+                </a>
+              ))}
+            </span>
+            <span className={s.footNote}>© {new Date().getFullYear()} Stacbase</span>
+          </footer>
+        </main>
+      </div>
 
       {shareReq ? (
         <RadarShare
@@ -919,22 +804,97 @@ export function Radar({ lang }: { lang: Lang }) {
       ) : null}
       {embed ? <RadarEmbed target={embed} lang={lang} onClose={() => setEmbed(null)} /> : null}
       {toast ? <Toast lang={lang} onClose={closeToast} /> : null}
-
-      <footer className={`${ui.wrap} ${ui.footer}`}>
-        <a href='/' className={ui.brand}>
-          {brand}
-        </a>
-        <span className={s.footNote}>{t.footer}</span>
-        <span className={s.langs} role='group' aria-label={t.langLabel}>
-          {LANGS.map((code) => (
-            <a key={code} href={RADAR_PATH[code]} hrefLang={code} lang={code} aria-current={lang === code ? 'true' : undefined}>
-              {code.toUpperCase()}
-            </a>
-          ))}
-        </span>
-        <span className={ui.footMeta}>© {new Date().getFullYear()} Stacbase</span>
-      </footer>
     </div>
+  )
+}
+
+/** La réponse de l'API, avec des listes toujours présentes. */
+function cleanData(value: RadarData): RadarData {
+  const list = (key: keyof RadarData) => (Array.isArray(value[key]) ? (value[key] as RadarItem[]) : [])
+  return {
+    ...value,
+    countries: Array.isArray(value.countries) ? value.countries : [],
+    hashtags: list('hashtags'), sounds: list('sounds'), videos: list('videos'), posts: list('posts'), creators: list('creators'),
+    top: value.top && Array.isArray(value.top.entries) ? { ...value.top, availablePeriods: Array.isArray(value.top.availablePeriods) ? value.top.availablePeriods : [] } : null,
+    stats: value.stats && typeof value.stats.postsRead === 'number' ? value.stats : null,
+    series: value.series && Array.isArray(value.series.days) && Array.isArray(value.series.lines) && value.series.days.length >= 2 ? value.series : null,
+    crossBorder: Array.isArray(value.crossBorder) ? value.crossBorder.filter((c) => Array.isArray(c.stops) && c.stops.length >= 2) : [],
+  }
+}
+
+/* ─── Rail « Actions rapides » ─── */
+
+function Rail({ lang, data, country, alerts, onSearch, onShared }: { lang: Lang; data: RadarData | null; country: RadarCountry; alerts: boolean; onSearch: () => void; onShared: () => void }) {
+  const t = RADAR[lang]
+  const r = BOARD[lang].mock.rail
+  const [open, setOpen] = useState(false)
+  const [copied, copy] = useCopy()
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const text = (source: 'whatsapp' | 'linkedin' | 'copy') => (data ? briefText(data, lang, source) : `${t.cta.shareText} ${radarShareUrl(lang, country, source)}`)
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })
+  return (
+    <nav aria-label={r.label} className={s.rail}>
+      <button type='button' className={s.railBtn} aria-label={r.search} title={r.search} onClick={onSearch}>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
+          <circle cx='11' cy='11' r='7' />
+          <path d='M20 20l-3.5-3.5' />
+        </svg>
+      </button>
+      <a href={FOLLOW_URL} className={s.railBtn} data-pop aria-label={r.pin} title={r.pin}>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#11131A' strokeWidth='2.4' aria-hidden>
+          <path d='M12 5v14M5 12h14' />
+        </svg>
+      </a>
+      <a href={WATCH_URL} className={s.railBtn} aria-label={r.saved} title={r.saved}>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
+          <path d='M6 3h12v18l-6-4-6 4z' />
+        </svg>
+      </a>
+      <button type='button' className={s.railBtn} aria-label={r.alerts} title={r.alerts} onClick={() => go('ca-monte')}>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#C9CDD9' strokeWidth='2' aria-hidden>
+          <path d='M6 16V11a6 6 0 0112 0v5l2 2H4z' />
+          <path d='M10 21h4' />
+        </svg>
+        {alerts ? <span className={s.railDot} /> : null}
+      </button>
+      <span className={s.railSep} aria-hidden />
+      <div ref={box} className={s.railShare}>
+        <button type='button' className={s.railBtn} aria-label={r.share} title={r.share} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          <ShareGlyph color='#C9CDD9' />
+        </button>
+        {open ? (
+          <div className={s.railMenu}>
+            <a href={`https://wa.me/?text=${encodeURIComponent(text('whatsapp'))}`} target='_blank' rel='noopener noreferrer' onClick={onShared}>
+              WhatsApp
+            </a>
+            <a href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text('linkedin'))}`} target='_blank' rel='noopener noreferrer' onClick={onShared}>
+              LinkedIn
+            </a>
+            <button type='button' onClick={() => copy(text('copy'), onShared)}>
+              {copied ? t.top.copied : t.top.copy}
+            </button>
+            <span className={s.sr} aria-live='polite'>
+              {copied ? t.top.copied : ''}
+            </span>
+          </div>
+        ) : null}
+      </div>
+    </nav>
   )
 }
 
@@ -952,53 +912,76 @@ interface BoardProps {
   rising: RadarItem[]
   hours: ReturnType<typeof hourly>
   tz: string
-  quiz: ReturnType<typeof buildQuiz>
-  bench: ReturnType<typeof engagementBench>
-  told: ReturnType<typeof toldYou>
   curveLines: NonNullable<RadarData['series']>['lines']
   top: TopData | null
   topLoading: boolean
   period: TopPeriod
-  onPeriod: (p: TopPeriod) => void
   focus: { top: number | null; trend: string | null }
   player: ReturnType<typeof useSoundPlayer>
   onPlay: (t: EmbedTarget) => void
   onShare: (r: ShareRequest) => void
   onShared: () => void
   trendRequest: (t: RadarTrend) => ShareRequest
+  industry: string | null
+  industryName: string | null
+  industries: RadarIndustry[]
+  lastSector: string | null
+  onSector: (key: string | null) => void
+}
+
+/** Un même hashtag peut venir de deux plateformes : on le montre une fois. */
+const uniqueByLabel = (items: RadarItem[]) => {
+  const seen = new Set<string>()
+  return items.filter((i) => {
+    const k = i.label.toLowerCase()
+    return !seen.has(k) && !!seen.add(k)
+  })
 }
 
 const embedOf = (i: RadarItem): EmbedTarget => ({ id: i.id, platform: i.platform, url: i.url, label: i.label, thumbnail: i.thumbnail })
 
-/** Titre de section numéroté (« 1 · Ce qui marche aujourd'hui »). */
+/** Titre de section numéroté de la maquette (carré sombre, chiffre jaune, filet). */
 function SectionHead({ n, title, lead }: { n: number; title: string; lead: string }) {
   return (
     <div className={s.sectionHead}>
       <span className={s.sectionNum}>{n}</span>
-      <div>
-        <h2 className={s.h2s}>{title}</h2>
-        <p className={s.sub}>{lead}</p>
+      <div className={s.sectionText}>
+        <h2 className={s.sectionTitle}>{title}</h2>
+        <span className={s.sectionLead}>{lead}</span>
       </div>
+      <span className={s.sectionRule} aria-hidden />
     </div>
   )
 }
 
 function Board(p: BoardProps) {
-  const { data, lang } = p
-  const sec = BOARD[lang].sections
+  const { data, lang, country } = p
+  const mk = BOARD[lang].mock
+  const sectors = p.industries.filter((x) => x.count > 0)
+  const who = p.industryName ?? mk.allIndustries
   return (
     <>
-      <div className={s.firstRow}>
-        <Top5 {...p} />
-        {p.rising.length + p.media.length > 0 ? <Rising {...p} /> : null}
+      <div className={s.row}>
+        <div className={s.col1}>
+          <Top5 {...p} />
+        </div>
+        {p.rising.length + data.trends.length > 0 ? (
+          <div className={s.col2}>
+            <Rising {...p} />
+          </div>
+        ) : null}
       </div>
       {p.media.length > 0 ? <Videos {...p} /> : null}
 
-      <SectionHead n={2} title={sec.post[0]} lead={sec.post[1]} />
-      <div className={s.rowWrap}>
-        {p.idea ? <IdeaCard {...p} idea={p.idea} /> : null}
+      <SectionHead n={2} title={mk.sections.post[0]} lead={mk.sections.post[1]} />
+      <div className={s.row}>
+        {p.idea ? (
+          <div className={s.colIdea}>
+            <IdeaCard {...p} idea={p.idea} />
+          </div>
+        ) : null}
         {data.trends.length > 1 || p.hours ? (
-          <div className={s.sideStack}>
+          <div className={s.colSide}>
             {data.trends.length > 1 ? <Inspiration {...p} /> : null}
             {p.hours ? <Hours {...p} hours={p.hours} /> : null}
           </div>
@@ -1006,21 +989,44 @@ function Board(p: BoardProps) {
       </div>
       <ShareBand {...p} />
 
-      <SectionHead n={3} title={sec.deeper[0]} lead={sec.deeper[1]} />
-      <div className={s.rowWrap}>
-        {data.series && p.curveLines.length > 0 ? <Curve {...p} /> : <Waiting id='courbe' title={BOARD[lang].curve.title} text={BOARD[lang].waiting.curve} />}
-        {data.hashtags.length > 0 ? <Cloud {...p} /> : null}
-      </div>
-      {p.media.length > 0 ? (
-        <div className={s.grid3b}>
-          <TopPosts {...p} />
-          {p.media.length >= 3 ? <Wall {...p} /> : null}
+      {sectors.length > 1 ? (
+        <>
+          <SectionHead n={3} title={mk.sections.sectors[0]} lead={mk.sections.sectors[1](Math.min(6, sectors.length), countryIn(country, lang))} />
+          <SectorCards {...p} sectors={sectors} />
+        </>
+      ) : null}
+
+      <SectionHead n={sectors.length > 1 ? 4 : 3} title={mk.sections.deeper[0]} lead={mk.sections.deeper[1]} />
+      {(data.series && p.curveLines.length > 0) || data.hashtags.length > 0 ? (
+        <div className={s.row}>
+          {data.series && p.curveLines.length > 0 ? (
+            <div className={s.colCurve}>
+              <Curve {...p} />
+            </div>
+          ) : null}
+          {data.hashtags.length > 0 ? (
+            <div className={s.colCloud}>
+              <Cloud {...p} />
+            </div>
+          ) : null}
         </div>
       ) : null}
-      {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : <Waiting id='frontieres' title={BOARD[lang].cross.title} text={BOARD[lang].waiting.cross} />}
+      {p.media.length > 0 ? (
+        <div className={s.row}>
+          <div className={s.colHalf}>
+            <TopPosts {...p} />
+          </div>
+          {p.media.length >= 3 ? (
+            <div className={s.colHalf}>
+              <Wall {...p} />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {(data.crossBorder?.length ?? 0) > 0 ? <CrossBorder {...p} /> : null}
 
-      <SectionHead n={4} title={sec.actions[0]} lead={sec.actions[1]} />
-      <div className={s.grid3c}>
+      <SectionHead n={sectors.length > 1 ? 5 : 4} title={mk.sections.actions[0]} lead={mk.sections.actions[1](who, countryIn(country, lang))} />
+      <div className={s.row}>
         {data.creators.length > 0 ? <ActionCreators {...p} /> : null}
         {p.media.length > 0 ? <ActionFormats {...p} /> : null}
         <ActionTarget {...p} />
@@ -1029,286 +1035,264 @@ function Board(p: BoardProps) {
   )
 }
 
-/** Bloc de la maquette dont les données ne sont pas encore là : on garde sa place et on dit pourquoi. */
-function Waiting({ id, title, text }: { id: string; title: string; text: string }) {
+/* Top 5 du jour (jaune) : créateurs et freelances, par interactions. */
+function Top5({ top, topLoading, period, data, lang, country, onShare, onPlay, focus, industryName }: BoardProps) {
+  const mk = BOARD[lang].mock
+  const t = RADAR[lang].top
+  const entries = top?.entries.slice(0, 5) ?? []
+  const [picking, setPicking] = useState(false)
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className={s.cardLg}>
-      <h2 id={`${id}-t`} className={s.h2s}>
-        {title}
-      </h2>
-      <p className={s.sub}>{text}</p>
-    </section>
-  )
-}
-
-/* Top 10 des posts : classés par commentaires, likes ou partages. */
-function TopPosts({ media, lang, onPlay }: BoardProps) {
-  const b = BOARD[lang].topPosts
-  const [by, setBy] = useState<'comments' | 'likes' | 'shares'>('comments')
-  const list = [...media].filter((m) => (m.metrics[by] ?? 0) > 0).sort((a, c) => (c.metrics[by] ?? 0) - (a.metrics[by] ?? 0)).slice(0, 10)
-  return (
-    <section aria-labelledby='top-posts' className={s.cardLg}>
+    <section id='top5' aria-labelledby='tp' className={s.topCard} aria-busy={topLoading || undefined}>
       <div className={s.between}>
-        <h2 id='top-posts' className={s.h2s}>
-          {b.title}
+        <span className={s.tpKicker}>
+          {industryName ?? mk.allIndustries} · {countryName(country, lang)} · {mk.onAir}
+        </span>
+        <span className={s.tpLive}>
+          <span className={s.liveDot} />
+          {mk.live}
+        </span>
+      </div>
+      <div className={s.stack2}>
+        <h2 id='tp' className={s.tpTitle}>
+          {mk.topTitle[period]}
         </h2>
-        <div role='group' aria-label={b.by} className={s.pillGroup}>
-          {(['comments', 'likes', 'shares'] as const).map((k) => (
-            <button key={k} type='button' className={s.pillBtn} aria-pressed={by === k} onClick={() => setBy(k)}>
-              {b.tabs[k]}
+        <span className={s.tpLead}>{mk.topLead}</span>
+      </div>
+      {entries.length === 0 ? (
+        <p className={s.tpLead}>{t.empty}</p>
+      ) : (
+        <ol className={s.tpList} data-busy={topLoading || undefined}>
+          {entries.map((e, i) => {
+            const handle = `@${e.handle.replace(/^@/, '')}`
+            const target: EmbedTarget = { id: e.id, platform: e.platform, url: e.url, label: e.caption || handle, thumbnail: e.thumbnail }
+            return (
+              <li key={e.id} id={`top-${e.rank}`} className={s.tpRow} data-first={i === 0 || undefined} data-focus={focus.top === e.rank || undefined}>
+                <span className={s.tpRank}>#{e.rank}</span>
+                <div className={s.tpText}>
+                  <b>{handle}</b>
+                  <span>
+                    {PLATFORM_NAMES[e.platform]} · {e.category || e.caption}
+                  </span>
+                </div>
+                <div className={s.tpNums}>
+                  <span title={`${fmt(e.likes, lang)} ${t.metrics.likes} · ${fmt(e.comments, lang)} ${t.metrics.comments} · ${fmt(e.shares, lang)} ${t.metrics.shares}`}>{fmt(e.interactions, lang)}</span>
+                  <MovementMark movement={e.movement} lang={lang} />
+                </div>
+                <button type='button' className={s.tpGo} aria-label={mk.viewPost(handle)} onClick={() => onPlay(target)}>
+                  ↗
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      )}
+      {entries.length > 0 ? (
+        <div className={s.tpFoot}>
+          <span>{mk.topBadge}</span>
+          <button type='button' className={s.btnInkSm} aria-expanded={picking} onClick={() => setPicking((x) => !x)}>
+            {mk.topShare}
+          </button>
+        </div>
+      ) : null}
+      {picking ? (
+        <div className={s.tpPick} role='group' aria-label={mk.topPick}>
+          <span>{mk.topPick}</span>
+          {entries.map((e) => (
+            <button
+              key={e.id}
+              type='button'
+              onClick={() => {
+                setPicking(false)
+                onShare(topRequest(e, period, country, data.day, lang, period === 'day'))
+              }}
+            >
+              #{e.rank} @{e.handle.replace(/^@/, '')}
             </button>
           ))}
         </div>
-      </div>
-      <ol className={s.topList}>
-        {list.map((m, i) => (
-          <li key={m.id} className={s.topRow}>
-            <span className={s.rankBadge} data-top={i < 3 || undefined}>
-              {i + 1}
-            </span>
-            <div className={s.topText}>
-              <span className={s.topCaption}>{m.label}</span>
-              <span className={s.sub}>
-                {handleOf(m.handle) ?? m.author ?? ''} · {PLATFORM_NAMES[m.platform]}
-              </span>
-            </div>
-            <span className={s.topVal}>{compactNum(m.metrics[by] ?? 0, lang)}</span>
-            <button type='button' className={s.linkBtn} onClick={() => onPlay(embedOf(m))}>
-              {b.see}
-            </button>
-          </li>
-        ))}
-      </ol>
-      {list.length === 0 ? <p className={s.sub}>{b.none}</p> : <p className={s.sub}>{b.note(b.tabs[by].toLowerCase())}</p>}
+      ) : null}
     </section>
   )
 }
 
-/* « Ce radar vous a été utile ? » : le lien du pays à copier ou à envoyer. */
-function ShareBand({ data, lang, country, onShared }: BoardProps) {
-  const b = BOARD[lang].shareBand
-  const link = radarShareUrl(lang, country, 'copy')
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link)
-      setCopied(true)
-      onShared()
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      /* presse-papiers refusé */
+/* Ça monte : sujets, hashtags et sons (à écouter), par évolution depuis la veille. */
+function Rising({ rising, data, lang, player, trendItems, trendGrowth }: BoardProps) {
+  const b = BOARD[lang].up
+  const [all, setAll] = useState(false)
+  // Les sujets de l'IA (tendances) avec la croissance et le stade de leur élément principal.
+  const topics: RadarItem[] = data.trends.map((tr, n) => {
+    const main = trendItems(tr)[0]
+    return {
+      id: `topic:${tr.key}`, platform: tr.platforms[0] ?? main?.platform ?? 'tiktok', type: 'topic' as unknown as RadarItem['type'], label: tr[lang].title, url: null,
+      rank: n + 1, metrics: {}, growth: trendGrowth(tr), stage: main?.stage ?? 'emerging', handle: null, author: null, thumbnail: null,
     }
-  }
+  })
+  const rows = [...topics, ...rising.filter((i) => i.type === 'hashtag' || i.type === 'sound')].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
+  const shown = rows.slice(0, all ? 15 : 6)
   return (
-    <section aria-labelledby='share-band' className={s.shareBand}>
-      <div>
-        <h2 id='share-band' className={s.h2xs}>
+    <section id='ca-monte' aria-labelledby='up' className={s.card}>
+      <div className={s.betweenBase}>
+        <h2 id='up' className={s.h2}>
           {b.title}
         </h2>
-        <p>{b.text(countryName(country, lang))}</p>
-      </div>
-      <div className={s.shareBandActions}>
-        <input className={s.shareLink} readOnly value={link.replace(/^https:\/\//, '')} aria-label={b.linkLabel} onFocus={(e) => e.currentTarget.select()} />
-        <button type='button' className={`${ui.btn} ${ui.btnPop} ${s.btnXs}`} onClick={copy}>
-          {copied ? b.copied : b.copy}
-        </button>
-        <a href={`https://wa.me/?text=${encodeURIComponent(briefText(data, lang, 'whatsapp'))}`} target='_blank' rel='noopener noreferrer' className={s.waBtn} onClick={onShared}>
-          WhatsApp
-        </a>
-      </div>
-    </section>
-  )
-}
-
-/* Action A : les créateurs avec qui travailler (en croissance, pages de marques écartées par l'API). */
-function ActionCreators({ data, lang, country }: BoardProps) {
-  const b = BOARD[lang].actions
-  const list = [...data.creators].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank).slice(0, 3)
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(b.creators.message(countryName(country, lang)))
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      /* presse-papiers refusé */
-    }
-  }
-  return (
-    <section id='createurs' aria-labelledby='act-a' className={s.cardLg}>
-      <span className={s.actionKicker}>A · {b.creators.kicker}</span>
-      <h2 id='act-a' className={s.h2xs}>
-        {b.creators.title}
-      </h2>
-      <p className={s.sub}>{b.creators.lead}</p>
-      <ul className={s.actionList}>
-        {list.map((c) => {
-          const handle = handleOf(c.handle ?? c.label) ?? c.label
-          const link = safeUrl(c.url)
-          return (
-            <li key={c.id} className={s.actionItem}>
-              <Avatar handle={handle} src={c.avatar ?? c.thumbnail} size={36} />
-              <div className={s.topText}>
-                {link ? (
-                  <a href={link} target='_blank' rel='noopener noreferrer nofollow' className={s.topCaption}>
-                    {handle}
-                  </a>
-                ) : (
-                  <span className={s.topCaption}>{handle}</span>
-                )}
-                <span className={s.sub}>
-                  {PLATFORM_NAMES[c.platform]}
-                  {c.metrics.followers ? ` · ${compactNum(c.metrics.followers, lang)} ${b.creators.followers}` : ''}
-                </span>
-              </div>
-              <span className={s.growthCell}>{c.growth === null ? RADAR[lang].isNew : pctLabel(c.growth, lang)}</span>
-            </li>
-          )
-        })}
-      </ul>
-      <button type='button' className={`${ui.btn} ${ui.btnInk} ${s.btnXs} ${s.actionBtn}`} onClick={copy}>
-        {copied ? b.copied : b.creators.cta}
-      </button>
-    </section>
-  )
-}
-
-/* Action B : les formats qui engagent le plus (interactions ÷ vues, médiane du relevé). */
-function ActionFormats({ media, lang }: BoardProps) {
-  const b = BOARD[lang].actions
-  const groups = new Map<string, number[]>()
-  for (const m of media) {
-    if (!m.metrics.views || m.metrics.views < 500) continue
-    const key = `${PLATFORM_NAMES[m.platform]} · ${b.formats.names[m.format ?? (m.type === 'post' ? 'image' : 'video')] ?? b.formats.names.video}`
-    groups.set(key, [...(groups.get(key) ?? []), interactionsOf(m) / m.metrics.views])
-  }
-  const med = (xs: number[]) => {
-    const a = [...xs].sort((x, y) => x - y)
-    return a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2
-  }
-  const rows = [...groups.entries()].map(([k, xs]) => ({ k, rate: med(xs), n: xs.length })).sort((a, c) => c.rate - a.rate).slice(0, 3)
-  return (
-    <section aria-labelledby='act-b' className={s.cardLg}>
-      <span className={s.actionKicker}>B · {b.formats.kicker}</span>
-      <h2 id='act-b' className={s.h2xs}>
-        {b.formats.title}
-      </h2>
-      <p className={s.sub}>{b.formats.lead}</p>
-      <ol className={s.actionList}>
-        {rows.map((r, i) => (
-          <li key={r.k} className={s.actionRow}>
-            <b>
-              {i + 1}. {r.k}
-            </b>
-            <span className={s.actionRate}>{(r.rate * 100).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 1 })} %</span>
-            <span className={s.sub}>{b.formats.count(r.n)}</span>
-          </li>
-        ))}
-      </ol>
-      <p className={s.sub}>{b.formats.note}</p>
-    </section>
-  )
-}
-
-/* Action C : la cible à viser, d'après le relevé (moment, centres d'intérêt, plateforme, zone). */
-function ActionTarget({ data, lang, country, hours, media }: BoardProps) {
-  const b = BOARD[lang].actions
-  const views = new Map<string, number>()
-  for (const m of media) views.set(m.platform, (views.get(m.platform) ?? 0) + (m.metrics.views ?? 0))
-  const platform = [...views.entries()].sort((a, c) => c[1] - a[1])[0]?.[0] as Platform | undefined
-  const interests = data.hashtags.slice(0, 5).map((h) => tagLabel(h.label))
-  const moment = hours ? hourSlot(hours.best, lang) : null
-  const lines = [
-    moment ? `${b.target.moment} : ${moment}` : null,
-    platform ? `${b.target.platform} : ${PLATFORM_NAMES[platform]}` : null,
-    interests.length ? `${b.target.interests} : ${interests.join(', ')}` : null,
-    `${b.target.zone} : ${countryName(country, lang)}`,
-  ].filter(Boolean) as string[]
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(lines.join('\n'))
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      /* presse-papiers refusé */
-    }
-  }
-  return (
-    <section aria-labelledby='act-c' className={s.cardLg}>
-      <span className={s.actionKicker}>C · {b.target.kicker}</span>
-      <h2 id='act-c' className={s.h2xs}>
-        {b.target.title}
-      </h2>
-      <p className={s.sub}>{b.target.lead}</p>
-      <div className={s.targetGrid}>
-        {moment ? (
-          <div className={s.targetCell}>
-            <span className={s.sub}>{b.target.moment}</span>
-            <b>{moment}</b>
-          </div>
-        ) : null}
-        {platform ? (
-          <div className={s.targetCell}>
-            <span className={s.sub}>{b.target.platform}</span>
-            <b>{PLATFORM_NAMES[platform]}</b>
-          </div>
+        {rows.length > 6 ? (
+          <button type='button' className={s.linkBtn} aria-expanded={all} onClick={() => setAll((x) => !x)}>
+            {all ? b.less : b.all}
+          </button>
         ) : null}
       </div>
-      {interests.length ? (
-        <div className={s.col}>
-          <span className={s.sub}>{b.target.interests}</span>
-          <div className={s.chipRow}>
-            {interests.map((x) => (
-              <span key={x} className={s.targetChip}>
-                {x}
-              </span>
+      <div className={s.tableWrap}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              {b.cols.map((c, i) => (
+                <th key={c} scope='col' style={{ width: ['6%', '40%', '18%', '14%', '22%'][i] }}>
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((i, n) => (
+              <tr key={i.id}>
+                <td className={s.muted}>{n + 1}</td>
+                <th scope='row'>
+                  <span className={s.subject}>
+                    {i.type === 'sound' ? <SoundButton item={i} player={player} lang={lang} /> : null}
+                    {i.url && safeUrl(i.url) ? (
+                      <a href={safeUrl(i.url) as string} target='_blank' rel='noopener noreferrer nofollow'>
+                        {i.type === 'sound' ? `♪ ${i.label}` : i.label}
+                      </a>
+                    ) : (
+                      <span>{i.type === 'sound' ? `♪ ${i.label}` : i.label}</span>
+                    )}
+                  </span>
+                </th>
+                <td>{PLATFORM_NAMES[i.platform]}</td>
+                <td className={s.growthCell} data-down={(i.growth ?? 0) < 0 || undefined}>
+                  {i.growth === null ? RADAR[lang].isNew : pctLabel(i.growth, lang)}
+                </td>
+                <td>
+                  <span className={s.stageChip} style={{ background: STAGE[i.stage].bg, color: STAGE[i.stage].fg }}>
+                    {RADAR[lang].stage[i.stage]}
+                  </span>
+                </td>
+              </tr>
             ))}
-          </div>
-        </div>
-      ) : null}
-      <div className={s.col}>
-        <span className={s.sub}>{b.target.zone}</span>
-        <div className={s.chipRow}>
-          <span className={s.targetChip}>{countryName(country, lang)}</span>
-        </div>
+          </tbody>
+        </table>
       </div>
-      <button type='button' className={`${ui.btn} ${ui.btnLine} ${s.btnXs} ${s.actionBtn}`} onClick={copy}>
-        {copied ? b.copied : b.target.cta}
-      </button>
     </section>
   )
 }
 
-/* Idée du jour (jaune) : la première tendance sûre pour une marque. */
-function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus }: BoardProps & { idea: RadarTrend }) {
+/* Vidéos et posts qui cartonnent : carrousel de cartes verticales, lecture sur la page. */
+function Videos({ media, lang, onPlay }: BoardProps) {
+  const b = BOARD[lang].videos
+  const mk = BOARD[lang].mock
+  const m = RADAR[lang].metrics
+  const list = [...media].sort((a, c) => (c.metrics.views ?? c.metrics.likes ?? 0) - (a.metrics.views ?? a.metrics.likes ?? 0)).slice(0, 12)
+  const [vi, setVi] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const n = list.length
+  useEffect(() => {
+    if (paused || n < 2 || reducedMotion()) return
+    const id = window.setInterval(() => setVi((x) => (x + 1) % n), 5000)
+    return () => window.clearInterval(id)
+  }, [paused, n])
+  const pos = n ? vi % n : 0
+  return (
+    <section id='videos' aria-labelledby='vid' className={s.card} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <div className={s.vidHead}>
+        <div className={s.stack2}>
+          <h2 id='vid' className={s.h2}>
+            {b.title}
+          </h2>
+          <span className={s.lead}>{mk.videosLead}</span>
+        </div>
+        {n > 1 ? (
+          <div className={s.vidNav}>
+            <span className={s.small}>
+              {pos + 1} / {n}
+            </span>
+            <button type='button' className={s.vidPrev} aria-label={mk.vidPrev} onClick={() => setVi((pos - 1 + n) % n)}>
+              ‹
+            </button>
+            <button type='button' className={s.vidNext} aria-label={mk.vidNext} onClick={() => setVi((pos + 1) % n)}>
+              ›
+            </button>
+          </div>
+        ) : null}
+      </div>
+      <div className={s.vidWindow}>
+        <div className={s.vidTrack} style={{ transform: `translateX(-${pos * 212}px)` }}>
+          {[0, 1].map((copy) =>
+            list.map((v, i) => {
+              const who = handleOf(v.handle) ?? v.author ?? PLATFORM_NAMES[v.platform]
+              const metric = v.metrics.views ? `${compactNum(v.metrics.views, lang)} ${m.views}` : v.metrics.likes ? `${compactNum(v.metrics.likes, lang)} ${m.likes}` : null
+              return (
+                <button
+                  key={`${copy}-${v.id}`}
+                  type='button'
+                  className={s.vidCard}
+                  style={{ background: VBG[i % VBG.length] }}
+                  aria-label={`${b.play} — ${who}`}
+                  aria-hidden={copy === 1 || undefined}
+                  tabIndex={copy === 1 ? -1 : undefined}
+                  onClick={() => onPlay(embedOf(v))}
+                >
+                  <span className={s.vidTop}>
+                    <span className={s.vidRank}>#{i + 1}</span>
+                    <svg width='22' height='22' viewBox='0 0 24 24' fill='#fff' aria-hidden>
+                      <path d='M8 5v14l11-7z' />
+                    </svg>
+                  </span>
+                  <span className={s.vidBottom}>
+                    {metric ? <span className={s.vidViews}>{metric}</span> : null}
+                    <span className={s.vidText}>{v.label}</span>
+                    <b className={s.vidWho}>{who}</b>
+                  </span>
+                </button>
+              )
+            }),
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* Idée du jour (jaune) : le post prêt à publier de la première tendance sûre pour une marque. */
+function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus, trendGrowth, country, industryName }: BoardProps & { idea: RadarTrend }) {
   const b = BOARD[lang].idea
+  const mk = BOARD[lang].mock
   const text = idea[lang]
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   const format = formatWord(text.format, lang)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text.post || text.format || text.title)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setCopied(false)
-    }
-  }
+  const post = text.post || text.format || text.title
+  const growth = trendGrowth(idea)
+  const platforms = idea.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')
+  const slot = hours ? hourSlot(hours.best, lang) : null
+  const zone = `${industryName ?? mk.allShort} · ${countryName(country, lang)}`
+  const brief = [post, '', format ? `${b.format} : ${format}` : null, platforms ? `${b.platforms} : ${platforms}` : null, slot ? `${b.slot} : ${slot}` : null, `${mk.ideaFor} : ${zone}`]
+    .filter((x) => x !== null)
+    .join('\n')
   return (
     <section id='idee' aria-labelledby='idea' className={s.idea} data-focus={focus.trend === trendAnchor(idea.key) || undefined}>
       <span id={trendAnchor(idea.key)} className={s.anchor} />
       <div className={s.chipsRow}>
         <span className={s.ideaTag}>
-          <svg width='14' height='14' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
+          <svg width='14' height='14' viewBox='0 0 24 24' fill='#FFC93D' aria-hidden>
             <path d='M12 2l3 7 7 .6-5.3 4.6 1.6 7.1L12 17.6 5.7 21.3l1.6-7.1L2 9.6 9 9z' />
           </svg>
           {b.tag}
         </span>
+        <span className={s.ideaChip}>{mk.ideaLinked(text.title, growth !== null ? pctLabel(growth, lang) : null)}</span>
       </div>
-      <h2 id='idea' className={s.ideaTitle}>
-        {text.post || text.format || text.title}
+      <h2 id='idea' className={s.ideaTitle} data-size={post.length > 160 ? 's' : post.length > 80 ? 'm' : undefined}>
+        {post}
       </h2>
+      {text.why ? <p className={s.ideaHook}>{text.why}</p> : null}
       <div className={s.ideaTiles}>
         {format ? (
           <div>
@@ -1316,22 +1300,28 @@ function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus }: BoardProp
             <b>{format}</b>
           </div>
         ) : null}
-        <div>
-          <span>{b.platforms}</span>
-          <b>{idea.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')}</b>
-        </div>
-        {hours ? (
+        {platforms ? (
           <div>
-            <span>{b.slot}</span>
-            <b>{hourSlot(hours.best, lang)}</b>
+            <span>{b.platforms}</span>
+            <b>{platforms}</b>
           </div>
         ) : null}
+        {slot ? (
+          <div>
+            <span>{b.slot}</span>
+            <b>{slot}</b>
+          </div>
+        ) : null}
+        <div>
+          <span>{mk.ideaFor}</span>
+          <b>{zone}</b>
+        </div>
       </div>
       <div className={s.ideaBtns}>
-        <button type='button' className={`${ui.btn} ${ui.btnWhite} ${ui.btnSm}`} onClick={copy}>
+        <button type='button' className={s.btnInkLg} onClick={() => copy(brief)}>
           {copied ? b.copied : b.copy}
         </button>
-        <button type='button' className={`${ui.btn} ${ui.btnLine} ${ui.btnSm}`} onClick={() => onShare(trendRequest(idea))}>
+        <button type='button' className={s.btnLineLg} onClick={() => onShare(trendRequest(idea))}>
           {b.share}
         </button>
         <span className={s.sr} aria-live='polite'>
@@ -1342,124 +1332,305 @@ function IdeaCard({ idea, lang, hours, onShare, trendRequest, focus }: BoardProp
   )
 }
 
-/* Panne d'inspiration : les autres tendances, filtrées par secteur et plateforme. */
-function Inspiration({ data, lang, idea, trendItems, focus }: BoardProps) {
+/* Panne d'inspiration : les autres tendances, filtrées par format. */
+function Inspiration({ data, lang, idea, focus, industryName }: BoardProps) {
   const b = BOARD[lang].muse
+  const mk = BOARD[lang].mock
   const pool = data.trends.filter((tr) => tr !== idea)
-  const sectors = Array.from(new Set(pool.map((tr) => tr.category).filter((c): c is string => !!c))).slice(0, 5)
-  const platforms = Array.from(new Set(pool.flatMap((tr) => tr.platforms)))
-  const [sector, setSector] = useState<string | null>(null)
-  const [platform, setPlatform] = useState<Platform | null>(null)
+  const fmtOf = (tr: RadarTrend) => formatWord(tr[lang].format, lang)
+  const formats = Array.from(new Set(pool.map(fmtOf).filter((x): x is string => !!x))).slice(0, 5)
+  const [format, setFormat] = useState<string | null>(null)
   const linked = focus.trend ? pool.findIndex((tr) => trendAnchor(tr.key) === focus.trend) : -1
   const [ix, setIx] = useState(linked >= 0 ? linked : 0)
   const [flip, setFlip] = useState(0)
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   if (pool.length === 0) return null
-  let list = pool.filter((tr) => (!sector || tr.category === sector) && (!platform || tr.platforms.includes(platform)))
+  let list = pool.filter((tr) => !format || fmtOf(tr) === format)
   const empty = list.length === 0
   if (empty) list = pool
   const pos = ix % list.length
   const cur = list[pos]
   const text = cur[lang]
-  const items = trendItems(cur)
-  const format = formatWord(text.format, lang)
-  const pick = (fn: () => void) => {
-    fn()
+  const word = fmtOf(cur)
+  const post = text.post || text.format || text.title
+  const pick = (f: string | null) => {
+    setFormat(f)
     setIx(0)
-    setFlip((f) => f + 1)
-  }
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text.post || text.format || text.title)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setCopied(false)
-    }
+    setFlip((x) => x + 1)
   }
   return (
     <section id='inspiration' aria-labelledby='muse' className={s.muse}>
-      <div className={s.cardHead}>
-        <h2 id='muse' className={s.h2}>
+      <div className={s.stack4}>
+        <h2 id='muse' className={s.h2lg}>
           {b.title}
         </h2>
-        <span className={s.sub}>{b.lead}</span>
+        <span className={s.leadLg}>{mk.museLead}</span>
       </div>
-      {sectors.length > 1 ? (
-        <div role='group' aria-label={b.sector} className={s.chipGroup}>
-          <button type='button' className={s.ch} aria-pressed={!sector} onClick={() => pick(() => setSector(null))}>
-            {b.all}
-          </button>
-          {sectors.map((c) => (
-            <button key={c} type='button' className={s.ch} aria-pressed={sector === c} onClick={() => pick(() => setSector(c))}>
-              {c}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      {platforms.length > 1 ? (
-        <div role='group' aria-label={b.platform} className={s.chipGroup}>
-          <button type='button' className={s.ch} aria-pressed={!platform} onClick={() => pick(() => setPlatform(null))}>
+      {formats.length > 1 ? (
+        <div role='group' aria-label={mk.museFormat} className={s.chipGroup}>
+          <button type='button' className={s.ch} aria-pressed={!format} onClick={() => pick(null)}>
             {b.allP}
           </button>
-          {platforms.map((x) => (
-            <button key={x} type='button' className={s.ch} aria-pressed={platform === x} onClick={() => pick(() => setPlatform(x))}>
-              {PLATFORM_NAMES[x]}
+          {formats.map((f) => (
+            <button key={f} type='button' className={s.ch} aria-pressed={format === f} onClick={() => pick(f)}>
+              {f}
             </button>
           ))}
         </div>
       ) : null}
       <div key={`${flip}-${cur.key}`} id={trendAnchor(cur.key)} className={`${s.museCard} ${s.n0}`} data-focus={focus.trend === trendAnchor(cur.key) || undefined}>
         <div className={s.chipsRow}>
-          {format ? <span className={s.tagDark}>{format}</span> : null}
-          <span className={s.tagBlue}>{cur.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')}</span>
+          {word ? <span className={s.tagDark}>{word}</span> : null}
+          {cur.platforms.length ? <span className={s.tagBlue}>{cur.platforms.map((x) => PLATFORM_NAMES[x]).join(' · ')}</span> : null}
+          <span className={s.tagWhite}>{industryName ?? mk.allIndustries}</span>
         </div>
-        <span className={s.museHook}>{text.post || text.format || text.title}</span>
+        <span className={s.museHook}>« {post} »</span>
+        {text.why ? (
+          <span className={s.museWhy}>
+            <b>{b.why}</b> {text.why}
+          </span>
+        ) : null}
+        {post !== text.title ? (
+          <span className={s.small}>
+            {b.base} {text.title}
+          </span>
+        ) : null}
       </div>
       <div className={s.museBtns}>
-        <button type='button' className={`${ui.btn} ${ui.btnInk} ${ui.btnSm} ${s.grow}`} onClick={() => { setIx((i) => i + 1); setFlip((f) => f + 1) }}>
+        <button type='button' className={`${s.btnInkLg} ${s.grow}`} onClick={() => { setIx((i) => i + 1); setFlip((f) => f + 1) }}>
           {b.next}
         </button>
-        <button type='button' className={`${ui.btn} ${ui.btnLine} ${ui.btnSm}`} onClick={copy}>
+        <button type='button' className={s.btnSoftLg} onClick={() => copy(post)}>
           {copied ? b.copied : b.copy}
         </button>
       </div>
-      <span className={s.sub} aria-live='polite'>
+      <span className={s.small} aria-live='polite'>
         {empty ? b.none : b.count(pos + 1, list.length)}
       </span>
     </section>
   )
 }
 
-function Kpi({ label, value, badge, tone, k, lang }: { label: string; value: number; badge?: string | null; tone?: 'green' | 'grey' | 'amber'; k: string; lang: Lang }) {
-  const n = useCountUp(value, k)
+/* Quand publier : interactions moyennes par heure de publication (heure du pays). */
+function Hours({ hours, lang, tz, now }: BoardProps & { hours: NonNullable<BoardProps['hours']> }) {
+  const b = BOARD[lang].hour
+  const mk = BOARD[lang].mock
+  const max = Math.max(...hours.values, 1)
+  const hx = (i: number) => 10 + (i * 340) / 23
+  const hy = (v: number) => 130 - (v / max) * 100 * 1.15
+  const line = hours.values.map((v, i) => `${hx(i).toFixed(1)},${hy(v).toFixed(1)}`).join(' ')
+  const area = `M10 130 L${hours.values.map((v, i) => `${hx(i).toFixed(1)} ${hy(v).toFixed(1)}`).join(' L')} L350 130 Z`
+  const hr = localHour(new Date(now).toISOString(), tz) ?? new Date(now).getHours()
+  const worst = lang === 'fr' ? `${hours.worst} h – ${(hours.worst + 3) % 24} h` : `${hours.worst}:00 – ${(hours.worst + 3) % 24}:00`
+  const nowX = hx(hr)
   return (
-    <div className={s.kpi}>
-      <span className={s.kpiLabel}>{label}</span>
-      <div className={s.kpiRow}>
-        <span className={s.kpiValue}>{fmt(n, lang)}</span>
-        {badge ? (
-          <span className={s.kpiBadge} data-tone={tone ?? 'green'}>
-            {badge}
-          </span>
-        ) : null}
+    <section id='quand-publier' aria-labelledby='hour' className={s.hours}>
+      <div className={s.stack2}>
+        <h2 id='hour' className={s.h2}>
+          {b.title}
+        </h2>
+        <span className={s.leadDark}>{mk.hourLead(hours.count)}</span>
       </div>
+      <div className={s.hourBest}>
+        <span>{hourSlot(hours.best, lang)}</span>
+        <small>{b.best}</small>
+      </div>
+      <svg viewBox='0 0 360 170' className={s.hourSvg} role='img' aria-label={b.label(hourSlot(hours.best, lang))}>
+        <path d='M10 130H350' stroke='#2A2F3D' />
+        <path d={area} fill='#FFC93D' fillOpacity='.14' />
+        <polyline className={s.ln} pathLength={1400} points={line} fill='none' stroke='#FFC93D' strokeWidth='2.5' strokeLinejoin='round' />
+        <path d={`M${nowX.toFixed(1)} 10V130`} stroke='#fff' strokeDasharray='3 4' />
+        <circle cx={nowX} cy={hy(hours.values[hr])} r='5' fill='#fff' />
+        <text x={Math.min(330, Math.max(30, nowX))} y='150' fontSize='11' fill='#fff' className={s.svgText} textAnchor='middle'>
+          {b.now}
+        </text>
+        {[0, 6, 12, 18].map((h, i) => (
+          <text key={h} x={[10, 96, 180, 268][i]} y='166' fontSize='11' fill='#9AA1B5' className={s.svgText}>
+            {lang === 'fr' ? `${h} h` : `${h}:00`}
+          </text>
+        ))}
+      </svg>
+      <p className={s.hourTip}>
+        {hours.second !== null ? b.second(hourSlot(hours.second, lang)) : ''}
+        {b.avoid(worst, hours.ratio)}
+      </p>
+    </section>
+  )
+}
+
+/* « Ce radar vous a été utile ? » : le lien du pays à copier ou à envoyer. */
+function ShareBand({ data, lang, country, onShared, industryName }: BoardProps) {
+  const b = BOARD[lang].shareBand
+  const mk = BOARD[lang].mock
+  const link = radarShareUrl(lang, country, 'copy')
+  const [copied, copy] = useCopy()
+  return (
+    <section aria-labelledby='share-band' className={s.shareBand}>
+      <div className={s.shareText}>
+        <h2 id='share-band' className={s.h2}>
+          {b.title}
+        </h2>
+        <span>
+          {mk.shareBefore} <b>{`${industryName ?? mk.allIndustries} · ${countryName(country, lang)}`}</b>
+          {mk.shareAfter}
+        </span>
+      </div>
+      <div className={s.shareActions}>
+        <input className={s.shareLink} readOnly value={link.replace(/^https:\/\//, '')} aria-label={b.linkLabel} onFocus={(e) => e.currentTarget.select()} />
+        <button type='button' className={s.shareCopy} data-done={copied || undefined} onClick={() => copy(link, onShared)}>
+          {copied ? mk.copiedTick : b.copy}
+        </button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(briefText(data, lang, 'whatsapp'))}`} target='_blank' rel='noopener noreferrer' className={s.waBtn} onClick={onShared}>
+          WhatsApp
+        </a>
+      </div>
+    </section>
+  )
+}
+
+/* ─── Secteur par secteur ─── */
+
+interface SectorDigest {
+  trend: string | null
+  growth: number | null
+  post: string | null
+  by: string | null
+  idea: string | null
+}
+
+/** Ce qu'une carte de secteur montre, tiré de la réponse de l'API pour ce secteur. */
+function digestOf(raw: RadarData, lang: Lang): SectorDigest {
+  const v = cleanData(raw)
+  const items = new Map<string, RadarItem>()
+  for (const i of [...v.hashtags, ...v.sounds, ...v.videos, ...v.posts, ...v.creators]) items.set(i.id, i)
+  const tr = v.trends[0] ?? null
+  const growths = tr ? tr.items.map((id) => items.get(id)?.growth).filter((x): x is number => typeof x === 'number') : []
+  const safe = v.trends.find((x) => x.safety === 'safe') ?? tr
+  const entry = v.top?.entries[0]
+  const best = [...v.videos, ...v.posts].sort((a, c) => interactionsOf(c) - interactionsOf(a))[0]
+  return {
+    trend: tr ? tr[lang].title : null,
+    growth: growths.length ? Math.max(...growths) : null,
+    post: entry ? entry.caption || `@${entry.handle.replace(/^@/, '')}` : best ? best.label : null,
+    by: entry ? `@${entry.handle.replace(/^@/, '')} · ${PLATFORM_NAMES[entry.platform]}` : best ? `${handleOf(best.handle) ?? best.author ?? ''} · ${PLATFORM_NAMES[best.platform]}` : null,
+    idea: safe ? safe[lang].post || safe[lang].format || null : null,
+  }
+}
+
+/**
+ * Les secteurs les plus actifs du pays. Le détail de chaque carte (tendance
+ * n°1, post, idée) est lu à l'API seulement quand la section approche de
+ * l'écran, un secteur à la fois.
+ */
+function SectorCards({ lang, country, industry, lastSector, onSector, sectors }: BoardProps & { sectors: RadarIndustry[] }) {
+  const mk = BOARD[lang].mock.sectors
+  const box = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  const [digests, setDigests] = useState<Record<string, SectorDigest | null>>({})
+  const byCount = [...sectors].sort((a, c) => c.count - a.count).slice(0, 6)
+  const rankOf = new Map(byCount.map((x, i) => [x.key, i]))
+  const cards = [...byCount].sort((a, c) => Number(c.key === lastSector) - Number(a.key === lastSector))
+  const keys = byCount.map((x) => x.key).join(',')
+
+  useEffect(() => {
+    const el = box.current
+    if (!el || near) return
+    if (typeof IntersectionObserver === 'undefined') return setNear(true)
+    const obs = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), { rootMargin: '400px 0px' })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [near])
+
+  useEffect(() => {
+    setDigests({})
+  }, [country])
+
+  useEffect(() => {
+    if (!near) return
+    const controller = new AbortController()
+    ;(async () => {
+      for (const key of keys.split(',').filter(Boolean)) {
+        if (controller.signal.aborted) return
+        try {
+          const res = await fetch(`${RADAR_API}?country=${encodeURIComponent(country)}&industry=${encodeURIComponent(key)}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
+          const body = res.ok ? await readJson(res) : null
+          const value = (body && typeof body === 'object' && 'data' in body ? body.data : body) as RadarData | null
+          const digest = value && Array.isArray(value.trends) ? digestOf(value, lang) : null
+          setDigests((d) => ({ ...d, [key]: digest }))
+        } catch (err) {
+          if ((err as Error)?.name === 'AbortError') return
+          setDigests((d) => ({ ...d, [key]: null }))
+        }
+      }
+    })()
+    return () => controller.abort()
+  }, [near, keys, country, lang])
+
+  return (
+    <div ref={box} className={s.sectorGrid} aria-label={BOARD[lang].mock.sections.sectors[0]}>
+      {cards.map((x) => {
+        const r = rankOf.get(x.key) ?? 0
+        const cur = industry === x.key
+        const mine = x.key === lastSector
+        const d = digests[x.key]
+        const act = r < 2 ? 0 : r < 4 ? 1 : 2
+        return (
+          <section key={x.key} className={s.sectorCard} data-cur={cur || undefined} data-mine={(mine && !cur) || undefined} data-calm={act === 2 || undefined}>
+            <div className={s.sectorHead}>
+              <div className={s.sectorName}>
+                {mine ? <span className={s.sectorMine}>{mk.mine}</span> : null}
+                <h3>{x.label[lang]}</h3>
+                <span className={s.small}>{mk.count(x.count)}</span>
+              </div>
+              <span className={s.sectorAct} data-act={act}>
+                {mk.act[act]}
+              </span>
+            </div>
+            {d === undefined ? (
+              <div className={s.sectorWait} aria-hidden>
+                <i />
+                <i />
+                <i />
+              </div>
+            ) : d ? (
+              <>
+                {d.trend ? (
+                  <div className={s.sectorTrend}>
+                    <span className={s.small}>{mk.trend}</span>
+                    <div className={s.betweenBase}>
+                      <b>{d.trend}</b>
+                      {d.growth !== null ? (
+                        <span className={s.growthCell} data-down={d.growth < 0 || undefined}>
+                          {pctLabel(d.growth, lang)}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+                {d.post ? (
+                  <div className={s.sectorPost}>
+                    <span className={s.small}>{mk.post}</span>
+                    <b>{d.post}</b>
+                    {d.by ? <span className={s.small}>{d.by}</span> : null}
+                  </div>
+                ) : null}
+                {d.idea ? (
+                  <div className={s.sectorIdea}>
+                    <span>{mk.idea}</span>
+                    <b>{d.idea}</b>
+                  </div>
+                ) : null}
+              </>
+            ) : null}
+            <button type='button' className={s.sectorBtn} data-cur={cur || undefined} onClick={() => onSector(x.key)}>
+              {cur ? mk.current : mk.open}
+            </button>
+          </section>
+        )
+      })}
     </div>
   )
 }
-
-/** Petite courbe d'un élément (14 jours) si l'historique existe. */
-function Spark({ values, color }: { values: number[]; color: string }) {
-  const max = Math.max(...values, 1)
-  const pts = values.map((v, i) => `${((i * 120) / (values.length - 1)).toFixed(1)},${(42 - (v / max) * 38).toFixed(1)}`).join(' ')
-  return (
-    <svg width='110' height='40' viewBox='0 0 120 44' aria-hidden>
-      <polyline className={s.spark} points={pts} fill='none' stroke={color} strokeWidth='2.5' strokeLinecap='round' />
-    </svg>
-  )
-}
-
-const CURVE_COLORS = [['#5B2BE0', '#5B2BE0'], ['#1A1523', '#1A1523'], ['#C084FC', '#9333EA']] as const
 
 /* Courbe des tendances : 14 jours, 3 lignes, celle qu'on met en avant. */
 function Curve({ data, lang, curveLines }: BoardProps) {
@@ -1494,27 +1665,27 @@ function Curve({ data, lang, curveLines }: BoardProps) {
     body = b.text(l.label, compactNum(l.values[last], lang), pct !== null ? pctLabel(pct, lang) : null)
   }
   return (
-    <section aria-labelledby='curve' className={s.curve}>
+    <section aria-labelledby='curve' className={s.card}>
       <div className={s.betweenWrap}>
-        <div className={s.cardHead}>
-          <h2 id='curve' className={s.h2s}>
+        <div className={s.stack2}>
+          <h2 id='curve' className={s.h2}>
             {b.title}
           </h2>
-          <span className={s.sub}>{b.lead}</span>
+          <span className={s.lead}>{b.lead}</span>
         </div>
         <div role='group' aria-label={b.highlight} className={s.pillGroup}>
-          <button type='button' className={s.pillBtn} aria-pressed={hl === 0} onClick={() => setHl(0)}>
+          <button type='button' className={s.pill} aria-pressed={hl === 0} onClick={() => setHl(0)}>
             {b.all}
           </button>
           {curveLines.map((l, i) => (
-            <button key={l.id} type='button' className={s.pillBtn} aria-pressed={hl === i + 1} onClick={() => setHl(i + 1)}>
+            <button key={l.id} type='button' className={s.pill} aria-pressed={hl === i + 1} onClick={() => setHl(i + 1)}>
               {l.label.length > 22 ? `${l.label.slice(0, 21)}…` : l.label}
             </button>
           ))}
         </div>
       </div>
       <svg viewBox='0 0 1000 300' className={s.curveSvg} role='img' aria-label={`${b.title} : ${curveLines.map((l) => l.label).join(', ')}`}>
-        <path d='M50 20H900M50 80H900M50 140H900M50 200H900M50 260H900' stroke='#EDE7E0' />
+        <path d='M50 20H900M50 80H900M50 140H900M50 200H900M50 260H900' stroke='#EEEEF1' />
         <text x='42' y='24' textAnchor='end' className={s.axis}>
           {compactNum(max, lang)}
         </text>
@@ -1529,7 +1700,7 @@ function Curve({ data, lang, curveLines }: BoardProps) {
             {shortDay(series.days[i], lang)}
           </text>
         ))}
-        <path d='M900 14V260' stroke='#1A1523' strokeDasharray='4 4' />
+        <path d='M900 14V260' stroke='#11131A' strokeDasharray='4 4' />
         <text x='900' y='288' textAnchor='middle' className={s.axisStrong}>
           {b.today}
         </text>
@@ -1538,7 +1709,7 @@ function Curve({ data, lang, curveLines }: BoardProps) {
           const peak = peakOf(l)
           return (
             <g key={l.id} opacity={on ? 1 : 0.15}>
-              <polyline className={s.ln} points={pts(l.values)} fill='none' stroke={CURVE_COLORS[i][0]} strokeWidth={hl === i + 1 ? 4 : 3} strokeLinejoin='round' strokeLinecap='round' />
+              <polyline className={s.ln} pathLength={1400} points={pts(l.values)} fill='none' stroke={CURVE_COLORS[i][0]} strokeWidth={hl === i + 1 ? 4 : 3} strokeLinejoin='round' strokeLinecap='round' />
               {peak !== null ? (
                 <>
                   <circle cx={X(peak)} cy={Y(l.values[peak])} r='5' fill={CURVE_COLORS[i][0]} />
@@ -1562,76 +1733,137 @@ function Curve({ data, lang, curveLines }: BoardProps) {
   )
 }
 
-/* Quand publier : interactions moyennes par heure de publication (heure du pays). */
-function Hours({ hours, lang, tz, now }: BoardProps & { hours: NonNullable<BoardProps['hours']> }) {
-  const b = BOARD[lang].hour
-  const max = Math.max(...hours.values, 1)
-  // Le tracé s'étire en largeur (viewBox 0-230 × 0-100, sans garder les proportions) ; textes et points sont en HTML.
-  const x = (i: number) => (i * 230) / 23
-  const y = (v: number) => 100 - (v / max) * 92
-  const pct = (i: number) => (i * 100) / 23
-  const line = hours.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
-  const area = `M0 100 L${hours.values.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' L')} L230 100 Z`
-  const hr = localHour(new Date(now).toISOString(), tz) ?? new Date(now).getHours()
-  const [sel, setSel] = useState<number | null>(null)
-  const cur = sel ?? hr
-  const slot = (h: number) => hourSlot(h, lang)
-  const worst = lang === 'fr' ? `${hours.worst} h – ${(hours.worst + 3) % 24} h` : `${hours.worst}:00 – ${(hours.worst + 3) % 24}:00`
-  const wait = (hours.best - hr + 24) % 24
-  const nowPct = Math.round((hours.values[hr] / max) * 100)
+/* Hashtags en trend : la taille suit le rang. */
+function Cloud({ data, lang }: BoardProps) {
+  const b = BOARD[lang].cloud
+  const mk = BOARD[lang].mock
+  const m = RADAR[lang].metrics
+  const list = uniqueByLabel(data.hashtags).slice(0, 12)
+  const [sel, setSel] = useState(0)
+  const cur = list[Math.min(sel, list.length - 1)]
   return (
-    <section id='quand-publier' aria-labelledby='hour' className={s.hours}>
-      <div className={s.cardHead}>
-        <h2 id='hour' className={s.h2s}>
+    <section id='hashtags' aria-labelledby='cloud' className={s.card}>
+      <div className={s.between}>
+        <h2 id='cloud' className={s.h2}>
           {b.title}
         </h2>
-        <span className={s.subDark}>{b.lead(hours.count)}</span>
+        <span className={s.small}>{mk.week}</span>
       </div>
-      <div className={s.hourBest}>
-        <span>{slot(hours.best)}</span>
-        <small>{b.best}</small>
-      </div>
-      <p className={s.hourNow}>
-        {wait === 0 ? b.nowBest : `${b.wait(wait, slot(hours.best))} ${b.vsBest(nowPct)}`}
-      </p>
-      <div className={s.hourChart} onMouseLeave={() => setSel(null)}>
-        <svg viewBox='0 0 230 100' preserveAspectRatio='none' className={s.hourSvg} role='img' aria-label={b.label(slot(hours.best))}>
-          <path d='M0 100H230' stroke='rgb(255 255 255 / 0.16)' vectorEffect='non-scaling-stroke' />
-          <path d={area} fill='#A78BFA' fillOpacity='.2' />
-          <polyline className={s.ln} points={line} fill='none' stroke='#C4B5FD' strokeWidth='2' strokeLinejoin='round' vectorEffect='non-scaling-stroke' />
-        </svg>
-        <span className={s.hourNowLine} style={{ left: `${pct(hr)}%` }} aria-hidden>
-          <small>{b.now}</small>
-        </span>
-        <span className={s.hourDot} style={{ left: `${pct(cur)}%`, top: `${y(hours.values[cur])}%` }} aria-hidden />
-        <div className={s.hourHits}>
-          {hours.values.map((v, i) => (
-            <button
-              key={i}
-              type='button'
-              aria-label={b.tip(slot(i), compactNum(Math.round(v), lang), hours.perHour[i])}
-              aria-pressed={cur === i}
-              onMouseEnter={() => setSel(i)}
-              onFocus={() => setSel(i)}
-              onClick={() => setSel(i)}
-            />
-          ))}
-        </div>
-      </div>
-      <div className={s.hourAxis} aria-hidden>
-        {[0, 6, 12, 18, 23].map((h) => (
-          <span key={h} style={{ left: `${pct(h)}%` }}>
-            {lang === 'fr' ? `${h} h` : `${h}:00`}
-          </span>
+      <div className={s.cloud}>
+        {list.map((h, i) => (
+          <button
+            key={h.id}
+            type='button'
+            className={s.tg}
+            aria-pressed={sel === i}
+            onClick={() => setSel(i)}
+            style={{ fontSize: `${Math.min(CSZ[i] ?? 16, Math.max(16, Math.round(560 / h.label.length)))}px`, color: CCL[i % CCL.length] }}
+          >
+            {h.label}
+          </button>
         ))}
       </div>
-      <p className={s.hourTip} aria-live='polite'>
-        {b.tip(slot(cur), compactNum(Math.round(hours.values[cur]), lang), hours.perHour[cur])}
-      </p>
-      <p className={s.hourText}>
-        {hours.second !== null ? b.second(slot(hours.second)) : ''}
-        {b.avoid(worst, hours.ratio)}
-      </p>
+      <div className={s.tagInfo}>
+        <div className={s.stack2}>
+          <b>{cur.label}</b>
+          <span className={s.lead}>{b.info(cur.metrics.posts ? `${fmt(cur.metrics.posts, lang)} ${m.posts}` : null, cur.metrics.views ? `${compactNum(cur.metrics.views, lang)} ${m.views}` : null)}</span>
+        </div>
+        <span className={s.tagDelta} data-down={(cur.growth ?? 0) < 0 || undefined}>
+          {cur.growth === null ? RADAR[lang].isNew : pctLabel(cur.growth, lang)}
+        </span>
+      </div>
+    </section>
+  )
+}
+
+/* Top 10 des posts : classés par commentaires, likes ou partages. */
+function TopPosts({ media, lang, onPlay }: BoardProps) {
+  const b = BOARD[lang].topPosts
+  const mk = BOARD[lang].mock
+  const [by, setBy] = useState<'comments' | 'likes' | 'shares'>('comments')
+  const list = [...media].filter((m) => (m.metrics[by] ?? 0) > 0).sort((a, c) => (c.metrics[by] ?? 0) - (a.metrics[by] ?? 0)).slice(0, 10)
+  return (
+    <section aria-labelledby='top-posts' className={s.card}>
+      <div className={s.between}>
+        <h2 id='top-posts' className={s.h2}>
+          {b.title}
+        </h2>
+        <span className={s.small}>{mk.week}</span>
+      </div>
+      <div role='group' aria-label={b.by} className={`${s.pillGroup} ${s.selfStart}`}>
+        {(['comments', 'likes', 'shares'] as const).map((k) => (
+          <button key={k} type='button' className={s.pill} aria-pressed={by === k} onClick={() => setBy(k)}>
+            {b.tabs[k]}
+          </button>
+        ))}
+      </div>
+      <ol className={s.topList}>
+        {list.map((m, i) => (
+          <li key={m.id} className={s.topRow}>
+            <span className={s.rankBadge} data-top={i < 3 || undefined}>
+              {i + 1}
+            </span>
+            <div className={s.topText}>
+              <span className={s.topCaption}>{m.label}</span>
+              <span className={s.small}>
+                {handleOf(m.handle) ?? m.author ?? ''} · {PLATFORM_NAMES[m.platform]}
+              </span>
+            </div>
+            <span className={s.topVal}>{compactNum(m.metrics[by] ?? 0, lang)}</span>
+            <button type='button' className={s.linkBtnSm} onClick={() => onPlay(embedOf(m))}>
+              {b.see}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <span className={s.small}>{list.length === 0 ? b.none : b.note(b.tabs[by].toLowerCase())}</span>
+    </section>
+  )
+}
+
+/* Mur des mentions : les légendes des publications, en défilement vertical. */
+function Wall({ media, lang, onPlay }: BoardProps) {
+  const b = BOARD[lang].wall
+  const m = RADAR[lang].metrics
+  const list = media.slice(0, 10)
+  return (
+    <section id='mentions' aria-labelledby='wall' className={s.card}>
+      <div className={s.between}>
+        <h2 id='wall' className={s.h2}>
+          {b.title}
+        </h2>
+        <span className={s.small}>{b.hint}</span>
+      </div>
+      <div className={s.wallWindow}>
+        <div className={s.vq}>
+          {[0, 1].map((copy) =>
+            list.map((w) => {
+              const who = handleOf(w.handle) ?? w.author ?? PLATFORM_NAMES[w.platform]
+              const stats = [
+                w.metrics.comments ? `${compactNum(w.metrics.comments, lang)} ${m.comments}` : null,
+                w.metrics.likes ? `${compactNum(w.metrics.likes, lang)} ${m.likes}` : null,
+                !w.metrics.likes && w.metrics.views ? `${compactNum(w.metrics.views, lang)} ${m.views}` : null,
+              ].filter(Boolean)
+              return (
+                <div key={`${copy}-${w.id}`} className={s.wallItem} aria-hidden={copy === 1 || undefined}>
+                  <div className={s.wallHead}>
+                    <Avatar handle={who} src={w.avatar} size={30} />
+                    <b>{who}</b>
+                    <span className={s.small}>{PLATFORM_NAMES[w.platform]}</span>
+                  </div>
+                  <p>{w.label}</p>
+                  <div className={s.between}>
+                    <span className={s.small}>{stats.join(' · ')}</span>
+                    <button type='button' className={s.linkBtn} tabIndex={copy === 1 ? -1 : undefined} onClick={() => onPlay(embedOf(w))}>
+                      {b.source}
+                    </button>
+                  </div>
+                </div>
+              )
+            }),
+          )}
+        </div>
+      </div>
     </section>
   )
 }
@@ -1639,50 +1871,95 @@ function Hours({ hours, lang, tz, now }: BoardProps & { hours: NonNullable<Board
 /* Ce qui traverse les frontières : un hashtag vu dans plusieurs pays, du premier au dernier. */
 function CrossBorder({ data, lang, country }: BoardProps) {
   const b = BOARD[lang].cross
+  const mk = BOARD[lang].mock.cross
   const list = (data.crossBorder ?? []).slice(0, 3)
   const [xh, setXh] = useState(0)
   const cur = list[Math.min(xh, list.length - 1)]
   const first = cur.stops[0]
+  const lastDay = cur.stops.reduce((d, st) => (st.lastDay > d ? st.lastDay : d), first.lastDay)
+  const span = Math.max(1, daysBetween(first.firstDay, lastDay))
+  const total = cur.stops.reduce((n, st) => n + (st.weight > 0 ? st.weight : 0), 0)
   const later = cur.stops.slice(1).map((st) => `${countryIn(st.country, lang)} J+${daysBetween(first.firstDay, st.firstDay)}`).join(', ')
   const here = cur.stops.find((st) => st.country === country)
+  const facts = [mk.first(countryIn(first.country, lang), shortDay(first.firstDay, lang)), mk.countries(cur.stops.length), mk.days(span), total > 0 ? mk.views(compactNum(total, lang)) : null].filter(
+    (x): x is string => !!x,
+  )
   return (
     <section id='frontieres' aria-labelledby='cross' className={s.cross}>
-      <div className={s.betweenWrap}>
-        <div className={s.cardHead}>
-          <h2 id='cross' className={s.h2s}>
-            {b.title}
-          </h2>
-          <span className={s.sub}>{b.lead}</span>
-        </div>
-        {list.length > 1 ? (
+      <div className={s.stack4}>
+        <h2 id='cross' className={s.h2}>
+          {b.title}
+        </h2>
+        <span className={s.leadLg}>{b.lead}</span>
+      </div>
+      {list.length > 1 ? (
+        <div className={s.crossPick}>
+          <span>{mk.follow}</span>
           <div role='group' aria-label={b.pick} className={s.pillGroup}>
             {list.map((c, i) => (
-              <button key={c.key} type='button' className={s.pillBtn} aria-pressed={xh === i} onClick={() => setXh(i)}>
+              <button key={c.key} type='button' className={s.pill} aria-pressed={xh === i} onClick={() => setXh(i)}>
                 {c.label}
               </button>
             ))}
           </div>
-        ) : null}
-      </div>
-      <div key={cur.key} className={`${s.crossBody} ${s.n0}`}>
-        <div className={s.crossMain}>
-          <div className={s.track}>
-            <span className={s.dot} />
+        </div>
+      ) : null}
+      <div className={s.crossBody}>
+        <div key={cur.key} className={`${s.crossMain} ${s.n0}`}>
+          <div className={s.crossHero}>
+            <span className={s.crossKind}>{mk.kind}</span>
+            <span className={s.crossBig}>{cur.label}</span>
+            <div className={s.chipsRow}>
+              {facts.map((f) => (
+                <span key={f} className={s.crossFact}>
+                  {f}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className={s.stack8}>
+            <span className={s.crossKicker}>{mk.route}</span>
+            <div className={s.route}>
+              {cur.stops.map((st, i) => {
+                const active = st.lastDay === data.day
+                return (
+                  <Fragment key={st.country}>
+                    <div className={s.routeStop} data-kind={i === 0 ? 'origin' : active ? 'active' : 'seen'}>
+                      <span className={s.routeCode}>{st.country}</span>
+                      <span className={s.routeText}>
+                        <b>{countryName(st.country, lang)}</b>
+                        <span>
+                          J{i === 0 ? '0' : `+${daysBetween(first.firstDay, st.firstDay)}`} · {shortDay(st.firstDay, lang)}
+                        </span>
+                      </span>
+                    </div>
+                    {i < cur.stops.length - 1 ? (
+                      <span className={s.routeArrow} aria-hidden>
+                        →
+                      </span>
+                    ) : null}
+                  </Fragment>
+                )
+              })}
+            </div>
+            <div className={s.track}>
+              <span className={s.dot} />
+            </div>
           </div>
           <div className={s.stops}>
             {cur.stops.map((st, i) => {
-              const today = st.lastDay === data.day
-              const status = i === 0 ? ['origin', b.origin] : today ? ['here', b.here] : ['seen', `${b.seen} ${shortDay(st.lastDay, lang)}`]
+              const active = st.lastDay === data.day
+              const kind = i === 0 ? 'origin' : active ? 'active' : 'seen'
               return (
                 <div key={st.country} className={s.stop} data-origin={i === 0 || undefined}>
                   <div className={s.between}>
-                    <span className={s.code}>{st.country}</span>
-                    <span className={s.stopStatus} data-s={status[0]}>
-                      {status[1]}
+                    <span className={s.stopCode}>{st.country}</span>
+                    <span className={s.stopStatus} data-s={kind}>
+                      {i === 0 ? b.origin : active ? mk.active : mk.seen(shortDay(st.lastDay, lang))}
                     </span>
                   </div>
                   <b>{countryName(st.country, lang)}</b>
-                  <span className={s.sub}>
+                  <span className={s.small}>
                     J{i === 0 ? '0' : `+${daysBetween(first.firstDay, st.firstDay)}`} · {shortDay(st.firstDay, lang)}
                   </span>
                   {st.weight > 0 ? (
@@ -1708,338 +1985,185 @@ function CrossBorder({ data, lang, country }: BoardProps) {
   )
 }
 
-/* Mur des mentions : les légendes des publications, en défilement vertical. */
-function Wall({ media, lang, onPlay }: BoardProps) {
-  const b = BOARD[lang].wall
-  const m = RADAR[lang].metrics
-  const list = media.slice(0, 10)
+/* Action A : les créateurs avec qui travailler (en croissance, pages de marques écartées par l'API). */
+function ActionCreators({ data, lang, country }: BoardProps) {
+  const b = BOARD[lang].actions
+  const mk = BOARD[lang].mock.actions
+  const list = [...data.creators].sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank).slice(0, 3)
+  const [copied, copy] = useCopy()
+  const nf = (x: number) => x.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 1 })
   return (
-    <section id='mentions' aria-labelledby='wall' className={s.cardLg}>
-      <div className={s.between}>
-        <h2 id='wall' className={s.h2s}>
-          {b.title}
-        </h2>
-        <span className={s.sub}>{b.hint}</span>
-      </div>
-      <div className={s.wallWindow}>
-        <div className={s.vq}>
-          {[0, 1].map((copy) =>
-            list.map((w) => {
-              const who = handleOf(w.handle) ?? PLATFORM_NAMES[w.platform]
-              const stats = [
-                w.metrics.comments ? `${compactNum(w.metrics.comments, lang)} ${m.comments}` : null,
-                w.metrics.likes ? `${compactNum(w.metrics.likes, lang)} ${m.likes}` : null,
-                !w.metrics.likes && w.metrics.views ? `${compactNum(w.metrics.views, lang)} ${m.views}` : null,
-              ].filter(Boolean)
-              return (
-                <div key={`${copy}-${w.id}`} className={s.wallItem} aria-hidden={copy === 1 || undefined}>
-                  <div className={s.wallHead}>
-                    <Avatar handle={who} src={w.avatar} size={30} />
-                    <b>{who}</b>
-                    <span className={s.sub}>{PLATFORM_NAMES[w.platform]}</span>
-                  </div>
-                  <p>{w.label}</p>
-                  <div className={s.between}>
-                    <span className={s.sub}>{stats.join(' · ')}</span>
-                    <button type='button' className={s.linkBtn} tabIndex={copy === 1 ? -1 : undefined} onClick={() => onPlay(embedOf(w))}>
-                      {b.source}
-                    </button>
-                  </div>
-                </div>
-              )
-            }),
-          )}
-        </div>
-      </div>
+    <section id='createurs' aria-labelledby='act-a' className={s.action}>
+      <span className={s.actionKicker} data-k='a'>
+        A · {b.creators.kicker}
+      </span>
+      <h2 id='act-a' className={s.actionTitle}>
+        {mk.creators}
+      </h2>
+      <span className={s.lead}>{b.creators.lead}</span>
+      {list.map((c) => {
+        const handle = handleOf(c.handle ?? c.label) ?? c.label
+        const link = safeUrl(c.url)
+        const views = c.metrics.views ?? 0
+        const rate = views > 0 && interactionsOf(c) > 0 ? (interactionsOf(c) / views) * 100 : null
+        return (
+          <div key={c.id} className={s.creator}>
+            <div className={s.creatorHead}>
+              <Avatar handle={handle} src={c.avatar ?? c.thumbnail} size={38} />
+              <div className={s.topText}>
+                {link ? (
+                  <a href={link} target='_blank' rel='noopener noreferrer nofollow' className={s.creatorName}>
+                    {handle}
+                  </a>
+                ) : (
+                  <b className={s.creatorName}>{handle}</b>
+                )}
+                <span className={s.small}>
+                  {PLATFORM_NAMES[c.platform]}
+                  {c.metrics.followers ? ` · ${compactNum(c.metrics.followers, lang)} ${b.creators.followers}` : ''}
+                </span>
+              </div>
+              <span className={s.creatorGrowth}>{c.growth === null ? RADAR[lang].isNew : pctLabel(c.growth, lang)}</span>
+            </div>
+            {rate !== null ? (
+              <div className={s.creatorChips}>
+                <span>
+                  {mk.engagement} <b>{nf(rate)} %</b>
+                </span>
+              </div>
+            ) : null}
+          </div>
+        )
+      })}
+      <button type='button' className={`${s.btnInkMd} ${s.pushDown}`} onClick={() => copy(b.creators.message(countryName(country, lang)))}>
+        {copied ? b.copied : b.creators.cta}
+      </button>
     </section>
   )
 }
 
-const CLOUD_COLORS = ['#5B2BE0', '#1A1523', '#7C3AED', '#3E1BA8', '#5E5870', '#5B2BE0', '#3B3548', '#7C3AED']
-
-/* Hashtags en trend : la taille suit le poids du jour. */
-function Cloud({ data, lang }: BoardProps) {
-  const b = BOARD[lang].cloud
-  const m = RADAR[lang].metrics
-  const list = data.hashtags.slice(0, 16)
-  const [sel, setSel] = useState(0)
-  const weights = list.map((h) => h.metrics.views ?? h.metrics.posts ?? 0)
-  const max = Math.max(...weights, 1)
-  const cur = list[Math.min(sel, list.length - 1)]
+/* Action B : les formats qui engagent le plus (interactions ÷ vues, médiane du relevé). */
+function ActionFormats({ media, lang }: BoardProps) {
+  const b = BOARD[lang].actions
+  const mk = BOARD[lang].mock.actions
+  const groups = new Map<string, number[]>()
+  for (const m of media) {
+    if (!m.metrics.views || m.metrics.views < 500) continue
+    const key = `${PLATFORM_NAMES[m.platform]} · ${b.formats.names[m.format ?? (m.type === 'post' ? 'image' : 'video')] ?? b.formats.names.video}`
+    groups.set(key, [...(groups.get(key) ?? []), interactionsOf(m) / m.metrics.views])
+  }
+  const med = (xs: number[]) => {
+    const a = [...xs].sort((x, y) => x - y)
+    return a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2
+  }
+  const rows = [...groups.entries()].map(([k, xs]) => ({ k, rate: med(xs), n: xs.length })).sort((a, c) => c.rate - a.rate).slice(0, 3)
+  if (rows.length === 0) return null
+  const top = rows[0].rate || 1
   return (
-    <section id='hashtags' aria-labelledby='cloud' className={s.cardLg}>
-      <div className={s.between}>
-        <h2 id='cloud' className={s.h2s}>
-          {b.title}
-        </h2>
-        <span className={s.sub}>{b.when}</span>
-      </div>
-      <div className={s.cloud}>
-        {list.map((h, i) => (
-          <button
-            key={h.id}
-            type='button'
-            className={s.tg}
-            aria-pressed={sel === i}
-            onClick={() => setSel(i)}
-            style={{ fontSize: `${Math.min(Math.round(15 + Math.sqrt(weights[i] / max) * 25), Math.max(15, Math.round(560 / tagLabel(h.label).length)))}px`, color: CLOUD_COLORS[i % CLOUD_COLORS.length] }}
-          >
-            {tagLabel(h.label)}
-          </button>
-        ))}
-      </div>
-      <div className={s.tagInfo}>
-        <div className={s.col}>
-          <b>{cur.label}</b>
-          <span className={s.sub}>
-            {b.info(cur.metrics.posts ? `${fmt(cur.metrics.posts, lang)} ${m.posts}` : null, cur.metrics.views ? `${compactNum(cur.metrics.views, lang)} ${m.views}` : null)}
-          </span>
+    <section aria-labelledby='act-b' className={s.action}>
+      <span className={s.actionKicker} data-k='b'>
+        B · {mk.formatsKicker}
+      </span>
+      <h2 id='act-b' className={s.actionTitle}>
+        {b.formats.title}
+      </h2>
+      <span className={s.lead}>{b.formats.lead}</span>
+      {rows.map((r, i) => (
+        <div key={r.k} className={s.channel} data-first={i === 0 || undefined}>
+          <div className={s.betweenBase}>
+            <b>
+              {i + 1}. {r.k}
+            </b>
+            <span className={s.channelRate}>{(r.rate * 100).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 1 })} %</span>
+          </div>
+          <div className={s.channelBar}>
+            <div style={{ width: `${Math.round((r.rate / top) * 100)}%` }} />
+          </div>
+          <span className={s.channelNote}>{b.formats.count(r.n)}</span>
         </div>
-        <span className={s.tagDelta} data-down={(cur.growth ?? 0) < 0 || undefined}>
-          {cur.growth === null ? RADAR[lang].isNew : pctLabel(cur.growth, lang)}
-        </span>
-      </div>
+      ))}
+      <span className={`${s.small} ${s.pushDown}`}>{b.formats.note}</span>
     </section>
   )
 }
 
-/* Top 5 du jour (à la place du « Top 10 des posts ») : créateurs et freelances, par interactions. */
-function Top5({ top, topLoading, period, onPeriod, data, lang, country, onShare, onShared, onPlay, focus }: BoardProps) {
-  const b = BOARD[lang].top
-  const t = RADAR[lang].top
-  const periods = (data.top?.availablePeriods ?? []).filter((x) => x !== 'day')
-  const entries = top?.entries.slice(0, 5) ?? []
+/* Action C : la cible à viser, d'après le relevé (moment, plateforme, centres d'intérêt, zone). */
+function ActionTarget({ data, lang, country, hours, media }: BoardProps) {
+  const b = BOARD[lang].actions
+  const mk = BOARD[lang].mock.actions
+  const views = new Map<string, number>()
+  for (const m of media) views.set(m.platform, (views.get(m.platform) ?? 0) + (m.metrics.views ?? 0))
+  const platform = [...views.entries()].sort((a, c) => c[1] - a[1])[0]?.[0] as Platform | undefined
+  const interests = uniqueByLabel(data.hashtags).slice(0, 5).map((h) => h.label)
+  const moment = hours ? hourSlot(hours.best, lang) : null
+  const lines = [
+    moment ? `${b.target.moment} : ${moment}` : null,
+    platform ? `${b.target.platform} : ${PLATFORM_NAMES[platform]}` : null,
+    interests.length ? `${b.target.interests} : ${interests.join(', ')}` : null,
+    `${b.target.zone} : ${countryName(country, lang)}`,
+  ].filter(Boolean) as string[]
+  const [copied, copy] = useCopy()
   return (
-    <section id='top5' aria-labelledby='top' className={s.cardLg} aria-busy={topLoading || undefined}>
-      <div className={s.between}>
-        <h2 id='top' className={s.h2s}>
-          {t.titles[period]}
-        </h2>
-        <span className={s.sub}>{b.when[period]}</span>
-      </div>
-      {periods.length > 0 ? (
-        <div role='group' aria-label={t.periodLabel} className={s.pillGroup}>
-          {(['day', ...periods] as TopPeriod[]).map((x) => (
-            <button key={x} type='button' className={s.pillBtn} aria-pressed={period === x} onClick={() => onPeriod(x)}>
-              {t.periods[x]}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      {entries.length === 0 ? (
-        <p className={s.sub}>{t.empty}</p>
-      ) : (
-        <ol className={s.topList}>
-          {entries.map((e, i) => {
-            const handle = `@${e.handle.replace(/^@/, '')}`
-            const target: EmbedTarget = { id: e.id, platform: e.platform, url: e.url, label: e.caption || handle, thumbnail: e.thumbnail }
-            return (
-              <li key={e.id} id={`top-${e.rank}`} className={s.topRow} data-focus={focus.top === e.rank || undefined}>
-                <span className={s.rankBadge} data-top={i < 3 || undefined}>
-                  {e.rank}
-                </span>
-                <Thumb item={target} onPlay={onPlay} label={`${t.view} — ${handle}`} />
-                <div className={s.topText}>
-                  <span className={s.topCaption}>{e.caption || handle}</span>
-                  <span className={s.sub}>
-                    {handle} · {PLATFORM_NAMES[e.platform]} <MovementChip movement={e.movement} lang={lang} />
-                  </span>
-                </div>
-                <span className={s.topVal} title={`${fmt(e.likes, lang)} ${t.metrics.likes} · ${fmt(e.comments, lang)} ${t.metrics.comments} · ${fmt(e.shares, lang)} ${t.metrics.shares}`}>
-                  {compactNum(e.interactions, lang)}
-                </span>
-                <span className={s.topActions}>
-                  <button type='button' className={s.linkBtn} onClick={() => onPlay(target)}>
-                    {b.see}
-                  </button>
-                  <button type='button' className={s.miniBtn} aria-label={t.shareLabel(handle)} onClick={() => onShare(topRequest(e, period, country, data.day, lang, false))}>
-                    <ShareGlyph />
-                  </button>
-                  {period === 'day' ? (
-                    <button type='button' className={s.miniBtn} data-badge aria-label={t.badgeLabel(handle)} onClick={() => onShare(topRequest(e, period, country, data.day, lang, true))}>
-                      <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
-                        <circle cx='12' cy='9' r='6' />
-                        <path d='m8.5 14-1.5 7 5-3 5 3-1.5-7' />
-                      </svg>
-                    </button>
-                  ) : null}
-                </span>
-              </li>
-            )
-          })}
-        </ol>
-      )}
-      <span className={s.sub}>{b.foot}</span>
-      {entries.length > 0 && period === 'day' ? <span className={s.sub}>{t.badgeHint}</span> : null}
-      <BriefShare data={data} lang={lang} onShared={onShared} />
-    </section>
-  )
-}
-
-/* Ça monte : hashtags, sons (à écouter) et vidéos, par évolution depuis la veille. */
-function Rising({ rising, data, lang, player, onPlay, trendItems, trendGrowth }: BoardProps) {
-  const b = BOARD[lang].up
-  const [filter, setFilter] = useState<'all' | 'topic' | 'hashtag' | 'sound'>('all')
-  const [all, setAll] = useState(false)
-  // Les sujets de l'IA (tendances) avec la croissance et le stade de leur élément principal.
-  const topics: RadarItem[] = data.trends.map((tr, n) => {
-    const main = trendItems(tr)[0]
-    return {
-      id: `topic:${tr.key}`, platform: tr.platforms[0] ?? main?.platform ?? 'tiktok', type: 'topic' as unknown as RadarItem['type'], label: tr[lang].title, url: null,
-      rank: n + 1, metrics: {}, growth: trendGrowth(tr), stage: main?.stage ?? 'emerging', handle: null, author: null, thumbnail: null,
-    }
-  })
-  const subjects = [...topics, ...rising.filter((i) => i.type === 'hashtag' || i.type === 'sound')]
-  const kindOf = (i: RadarItem) => (i.type as string) as 'topic' | 'hashtag' | 'sound'
-  const rows = subjects.filter((i) => filter === 'all' || kindOf(i) === filter).sort((a, c) => (c.growth ?? -Infinity) - (a.growth ?? -Infinity) || a.rank - c.rank)
-  const shown = rows.slice(0, all ? 15 : 7)
-  const kinds = (['topic', 'hashtag', 'sound'] as const).filter((k) => subjects.some((i) => kindOf(i) === k))
-  return (
-    <section id='ca-monte' aria-labelledby='up' className={s.cardLg}>
-      <div className={s.betweenWrap}>
-        <h2 id='up' className={s.h2s}>
-          {b.title}
-        </h2>
-        <div className={s.upTools}>
-          {kinds.length > 1 ? (
-            <div role='group' aria-label={b.filter} className={s.pillGroup}>
-              <button type='button' className={s.pillBtn} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
-                {b.any}
-              </button>
-              {kinds.map((k) => (
-                <button key={k} type='button' className={s.pillBtn} aria-pressed={filter === k} onClick={() => setFilter(k)}>
-                  {k === 'hashtag' ? b.tags : k === 'sound' ? b.sounds : b.topics}
-                </button>
-              ))}
+    <section aria-labelledby='act-c' className={s.action}>
+      <span className={s.actionKicker} data-k='c'>
+        C · {b.target.kicker}
+      </span>
+      <h2 id='act-c' className={s.actionTitle}>
+        {mk.target}
+      </h2>
+      <span className={s.lead}>{b.target.lead}</span>
+      {moment || platform ? (
+        <div className={s.targetGrid}>
+          {moment ? (
+            <div>
+              <span>{b.target.moment}</span>
+              <b>{moment}</b>
             </div>
           ) : null}
-          {rows.length > 7 ? (
-            <button type='button' className={s.linkBtn} aria-expanded={all} onClick={() => setAll((x) => !x)}>
-              {all ? b.less : b.all}
-            </button>
+          {platform ? (
+            <div>
+              <span>{b.target.platform}</span>
+              <b>{PLATFORM_NAMES[platform]}</b>
+            </div>
           ) : null}
         </div>
-      </div>
-      <div className={s.tableWrap}>
-        <table className={s.table}>
-          <thead>
-            <tr>
-              {b.cols.map((c, i) => (
-                <th key={c} scope='col' style={{ width: ['6%', '44%', '18%', '14%', '18%'][i] }}>
-                  {c}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((i, n) => (
-              <tr key={i.id}>
-                <td className={s.muted}>{n + 1}</td>
-                <th scope='row'>
-                  <span className={s.subject}>
-                    {i.type === 'sound' ? <SoundButton item={i} player={player} lang={lang} /> : null}
-                    {i.type === 'video' || i.type === 'post' ? (
-                      <button type='button' className={s.subjectBtn} onClick={() => onPlay(embedOf(i))}>
-                        ▶ {i.label}
-                      </button>
-                    ) : i.url && safeUrl(i.url) ? (
-                      <a href={safeUrl(i.url) as string} target='_blank' rel='noopener noreferrer nofollow'>
-                        {i.type === 'sound' ? `♪ ${i.label}` : i.label}
-                      </a>
-                    ) : (
-                      <span>{i.type === 'sound' ? `♪ ${i.label}` : i.label}</span>
-                    )}
-                  </span>
-                </th>
-                <td>{PLATFORM_NAMES[i.platform]}</td>
-                <td className={s.growthCell} data-down={(i.growth ?? 0) < 0 || undefined}>
-                  {i.growth === null ? RADAR[lang].isNew : pctLabel(i.growth, lang)}
-                </td>
-                <td>
-                  <span className={s.stageChip} style={{ background: STAGE_STYLE[i.stage].bg, color: STAGE_STYLE[i.stage].fg }}>
-                    {RADAR[lang].stage[i.stage]}
-                  </span>
-                </td>
-              </tr>
+      ) : null}
+      {interests.length ? (
+        <div className={s.stack6}>
+          <span className={s.small}>{b.target.interests}</span>
+          <div className={s.chipsRow}>
+            {interests.map((x) => (
+              <span key={x} className={s.chipGreen}>
+                {x}
+              </span>
             ))}
-          </tbody>
-        </table>
+          </div>
+        </div>
+      ) : null}
+      <div className={s.stack6}>
+        <span className={s.small}>{b.target.zone}</span>
+        <div className={s.chipsRow}>
+          <span className={s.chipGrey}>{countryName(country, lang)}</span>
+        </div>
       </div>
+      <button type='button' className={`${s.btnLineMd} ${s.pushDown}`} onClick={() => copy(lines.join('\n'))}>
+        {copied ? b.copied : b.target.cta}
+      </button>
     </section>
   )
 }
 
-/**
- * Carrousel compact des longues listes : piste sans barre de défilement visible,
- * flèches précédent / suivant, clavier (← → Début Fin) sur la piste.
- */
-function Carousel({ id, title, lang, children }: { id: string; title: string; lang: Lang; children: ReactNode }) {
-  const t = RADAR[lang].rail
-  const track = useRef<HTMLUListElement>(null)
-  const [edge, setEdge] = useState({ start: true, end: false })
-  const update = useCallback(() => {
-    const el = track.current
-    if (!el) return
-    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
-  }, [])
-  useEffect(() => {
-    const el = track.current
-    if (!el) return
-    update()
-    el.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      el.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [update, children])
-  const go = (dir: 1 | -1) => {
-    const el = track.current
-    if (el) el.scrollBy({ left: dir * Math.max(200, el.clientWidth * 0.85), behavior: reducedMotion() ? 'auto' : 'smooth' })
-  }
-  const onKey = (e: KeyboardEvent<HTMLUListElement>) => {
-    const el = track.current
-    if (!el || e.target !== el) return
-    if (e.key === 'ArrowRight') go(1)
-    else if (e.key === 'ArrowLeft') go(-1)
-    else if (e.key === 'Home') el.scrollTo({ left: 0 })
-    else if (e.key === 'End') el.scrollTo({ left: el.scrollWidth })
-    else return
-    e.preventDefault()
-  }
-  const arrows = (
-    <div className={s.arrows}>
-      <button type='button' aria-controls={`${id}-track`} aria-label={`${t.prev} — ${title}`} disabled={edge.start} onClick={() => go(-1)}>
-        <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
-          <path d='m15 6-6 6 6 6' />
-        </svg>
-      </button>
-      <button type='button' aria-controls={`${id}-track`} aria-label={`${t.next} — ${title}`} disabled={edge.end} onClick={() => go(1)}>
-        <svg aria-hidden width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
-          <path d='m9 6 6 6-6 6' />
-        </svg>
-      </button>
-    </div>
-  )
-  return (
-    <>
-      <div className={s.between}>
-        <h2 id={id} className={s.h2xs}>
-          {title}
-        </h2>
-        {edge.start && edge.end ? null : arrows}
-      </div>
-      <ul id={`${id}-track`} ref={track} className={s.slides} tabIndex={0} aria-roledescription='carousel' aria-label={`${title} — ${t.hint}`} onKeyDown={onKey}>
-        {children}
-      </ul>
-    </>
-  )
-}
-
-/** Choix du pays : bouton + liste (un menu à nous, plus sûr qu'un select natif dans la barre collée). */
-function CountryMenu({ order, country, lang, onPick }: { order: readonly RadarCountry[]; country: RadarCountry; lang: Lang; onPick: (c: RadarCountry) => void }) {
+/** Choix du pays : bouton + liste de la maquette (code, nom, coche). */
+function CountryMenu({ order, country, lang, onPick, openSignal }: { order: readonly RadarCountry[]; country: RadarCountry; lang: Lang; onPick: (c: RadarCountry) => void; openSignal: number }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
+  const btn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!openSignal) return
+    setOpen(true)
+    btn.current?.focus()
+    box.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' })
+  }, [openSignal])
   useEffect(() => {
     if (!open) return
     const onDown = (e: PointerEvent) => {
@@ -2057,11 +2181,14 @@ function CountryMenu({ order, country, lang, onPick }: { order: readonly RadarCo
   }, [open])
   return (
     <div ref={box} className={s.countryMenu}>
-      <button type='button' className={s.countrySelect} aria-haspopup='listbox' aria-expanded={open} aria-labelledby='country-label country-current' onClick={() => setOpen((x) => !x)}>
+      <button ref={btn} type='button' className={s.countrySelect} aria-haspopup='listbox' aria-expanded={open} aria-labelledby='country-label country-current' onClick={() => setOpen((x) => !x)}>
         <span id='country-current'>{countryName(country, lang)}</span>
+        <span aria-hidden className={s.countryArrow}>
+          {open ? '▲' : '▼'}
+        </span>
       </button>
       {open ? (
-        <ul role='listbox' aria-labelledby='country-label' className={s.countryList}>
+        <ul role='listbox' aria-labelledby='country-label' className={`${s.countryList} ${s.n0}`}>
           {order.map((code) => (
             <li key={code} role='option' aria-selected={country === code}>
               <button
@@ -2071,10 +2198,11 @@ function CountryMenu({ order, country, lang, onPick }: { order: readonly RadarCo
                   setOpen(false)
                 }}
               >
-                <span className={s.code} aria-hidden>
+                <span className={s.countryCode} aria-hidden>
                   {code}
                 </span>
-                {countryName(code, lang)}
+                <span className={s.grow}>{countryName(code, lang)}</span>
+                <span aria-hidden>{country === code ? '✓' : ''}</span>
               </button>
             </li>
           ))}
@@ -2084,25 +2212,19 @@ function CountryMenu({ order, country, lang, onPick }: { order: readonly RadarCo
   )
 }
 
-/** Squelette de chargement : le même plan que la page (Idée du jour, vidéos, chiffres, trois colonnes). */
+/** Squelette de chargement : le même plan que la page (Top 5 + Ça monte, vidéos, Idée du jour). */
 function RadarSkeleton() {
   const lines = (n: number) => Array.from({ length: n }, (_, i) => <i key={i} className={s.skLine} style={{ width: `${92 - i * 14}%` }} />)
   return (
     <div className={s.skeleton} aria-hidden>
-      <div className={s.skRow}>
-        <div className={`${s.skCard} ${s.skIdea}`}>
-          <i className={s.skPill} />
+      <div className={s.row}>
+        <div className={`${s.skCard} ${s.skYellow} ${s.col1}`}>
           <i className={s.skTitle} />
-          {lines(3)}
-          <div className={s.skInline}>
-            <i className={s.skBtn} />
-            <i className={s.skBtn} />
-          </div>
+          {lines(5)}
         </div>
-        <div className={s.skCard}>
-          <i className={s.skTitle} style={{ width: '55%' }} />
-          {lines(2)}
-          <i className={s.skBlock} />
+        <div className={`${s.skCard} ${s.col2}`}>
+          <i className={s.skTitle} style={{ width: '30%' }} />
+          {lines(5)}
         </div>
       </div>
       <div className={s.skCard}>
@@ -2113,64 +2235,6 @@ function RadarSkeleton() {
           ))}
         </div>
       </div>
-      <div className={s.skKpis}>
-        {Array.from({ length: 3 }, (_, i) => (
-          <div key={i} className={s.skCard}>
-            {lines(1)}
-            <i className={s.skTitle} style={{ width: '30%' }} />
-          </div>
-        ))}
-      </div>
-      <div className={s.skKpis}>
-        {Array.from({ length: 3 }, (_, i) => (
-          <div key={i} className={s.skCard}>
-            <i className={s.skTitle} style={{ width: '50%' }} />
-            {lines(4)}
-          </div>
-        ))}
-      </div>
     </div>
   )
 }
-
-/* Vidéos du jour : les TikTok, Reels et Shorts du relevé, en grandes cartes verticales lisibles sur la page. */
-function Videos({ media, lang, onPlay }: BoardProps) {
-  const b = BOARD[lang].videos
-  const m = RADAR[lang].metrics
-  const list = [...media].sort((a, c) => (c.metrics.views ?? c.metrics.likes ?? 0) - (a.metrics.views ?? a.metrics.likes ?? 0)).slice(0, 12)
-  return (
-    <section id='videos' aria-labelledby='videos-title' className={s.cardLg}>
-      <p className={s.sub}>{b.lead}</p>
-      <Carousel id='videos-title' title={b.title} lang={lang}>
-        {list.map((v) => {
-          const who = handleOf(v.handle) ?? PLATFORM_NAMES[v.platform]
-          const url = safeUrl(v.thumbnail)
-          const metric = v.metrics.views ? `${compactNum(v.metrics.views, lang)} ${m.views}` : v.metrics.likes ? `${compactNum(v.metrics.likes, lang)} ${m.likes}` : null
-          return (
-            <li key={v.id} className={s.videoSlide}>
-              <button type='button' className={s.videoCard} aria-label={`${b.play} — ${who}`} onClick={() => onPlay(embedOf(v))}>
-                <span className={s.videoThumb} data-p={v.platform}>
-                  {url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={url} alt='' loading='lazy' decoding='async' referrerPolicy='no-referrer' onError={(e) => (e.currentTarget.style.display = 'none')} />
-                  ) : null}
-                  <span className={s.videoPlatform}>
-                    <PlatformIcon platform={v.platform} size={14} />
-                    {PLATFORM_NAMES[v.platform]}
-                  </span>
-                  <span className={s.videoPlay} aria-hidden>
-                    ▶
-                  </span>
-                  {metric ? <span className={s.videoMetric}>{metric}</span> : null}
-                </span>
-                <span className={s.videoCaption}>{v.label}</span>
-                <span className={s.sub}>{who}</span>
-              </button>
-            </li>
-          )
-        })}
-      </Carousel>
-    </section>
-  )
-}
-
