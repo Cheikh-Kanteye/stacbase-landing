@@ -398,6 +398,12 @@ export function Home() {
           <a href={LINKS.instagram} target='_blank' rel='noreferrer'>
             Instagram
           </a>
+          <a href={LINKS.facebook} target='_blank' rel='noreferrer'>
+            Facebook
+          </a>
+          <a href={LINKS.tiktok} target='_blank' rel='noreferrer'>
+            TikTok
+          </a>
         </nav>
         <span className={ui.footMeta}>© {new Date().getFullYear()} Stacbase</span>
       </footer>

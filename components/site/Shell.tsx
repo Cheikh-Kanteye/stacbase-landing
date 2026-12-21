@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { LANGS, LINKS, type Lang } from '@/lib/copy'
-import { ArrowUpRight, InstagramIcon, LinkedInIcon } from './icons'
+import { ArrowUpRight, FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon } from './icons'
 
 const NAV = {
   en: {
@@ -146,6 +146,12 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <div className='footer-social'>
             <a href={LINKS.instagram} target='_blank' rel='noreferrer' aria-label='Instagram'>
               <InstagramIcon />
+            </a>
+            <a href={LINKS.facebook} target='_blank' rel='noreferrer' aria-label='Facebook'>
+              <FacebookIcon />
+            </a>
+            <a href={LINKS.tiktok} target='_blank' rel='noreferrer' aria-label='TikTok'>
+              <TikTokIcon />
             </a>
             <a href={LINKS.linkedin} target='_blank' rel='noreferrer' aria-label='LinkedIn'>
               <LinkedInIcon />

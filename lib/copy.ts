@@ -9,7 +9,9 @@ export const LINKS = {
   login: `${APP}/auth/login`,
   privacy: `${APP}/privacy`,
   terms: `${APP}/terms`,
-  instagram: 'https://www.instagram.com/app.stacbase/',
+  instagram: 'https://www.instagram.com/stacbase_hq/',
+  facebook: 'https://www.facebook.com/share/1AFLCryiYx/',
+  tiktok: 'https://www.tiktok.com/@stacbase3',
   linkedin: 'https://www.linkedin.com/company/stacbase/',
   /** Devenir co-propriétaire de Stacbase (page « Own the thing you use » de l'app). */
   invest: `${APP}/dashboard/billing`,

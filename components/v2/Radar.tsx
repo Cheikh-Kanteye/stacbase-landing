@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { LANGS, type Lang } from '@/lib/copy'
+import { LANGS, LINKS, type Lang } from '@/lib/copy'
 import {
   COUNTRY_NAMES, COUNTRY_TZ, PLATFORM_NAMES, RADAR, RADAR_API, RADAR_COUNTRIES, RADAR_DEFAULT, RADAR_PATH, isRadarCountry, radarShareUrl,
   trendAnchor, type Movement, type Platform, type RadarCountry, type RadarData, type RadarItem, type RadarTrend, type Stage, type TopData,
@@ -818,6 +818,17 @@ export function Radar({ lang }: { lang: Lang }) {
                   {code.toUpperCase()}
                 </a>
               ))}
+            </span>
+            <span className={s.langs}>
+              <a href={LINKS.instagram} target='_blank' rel='noreferrer'>
+                Instagram
+              </a>
+              <a href={LINKS.facebook} target='_blank' rel='noreferrer'>
+                Facebook
+              </a>
+              <a href={LINKS.tiktok} target='_blank' rel='noreferrer'>
+                TikTok
+              </a>
             </span>
             <span className={s.footNote}>© {new Date().getFullYear()} Stacbase</span>
           </footer>

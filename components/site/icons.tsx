@@ -70,3 +70,20 @@ export function LinkedInIcon(p: P) {
     </Svg>
   )
 }
+
+export function FacebookIcon(p: P) {
+  return (
+    <Svg {...p}>
+      <path d='M14.5 8.5H16V5.5h-2.2C11.6 5.5 10.5 7 10.5 9v2H8.5v3h2v6.5h3V14h2.2l.5-3h-2.7V9.4c0-.6.3-.9 1-.9Z' />
+    </Svg>
+  )
+}
+
+export function TikTokIcon(p: P) {
+  return (
+    <Svg {...p}>
+      <path d='M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5' />
+      <path d='M14 4c.4 2.4 2 4 4.5 4.3' />
+    </Svg>
+  )
+}
