@@ -31,8 +31,10 @@ div.radar {
   --orange: #8b5cf6;
   --card-shadow: 0 1px 0 var(--rule), 0 24px 48px -36px rgb(26 21 35 / 0.4);
   --glow: radial-gradient(120% 90% at 100% 0%, rgb(91 43 224 / 0.45), transparent 60%), radial-gradient(80% 70% at 0% 100%, rgb(139 92 246 / 0.22), transparent 60%);
-  --sans: var(--font-grotesk), 'Space Grotesk', system-ui, sans-serif;
-  --head: var(--font-serif), 'Fraunces', Georgia, serif;
+  /* Police de la maquette : Inter pour le texte, Space Grotesk pour les titres. */
+  --sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --head: var(--font-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --serif: var(--head);
 
   min-height: 100vh;
   background: var(--cream);
@@ -2996,3 +2998,10 @@ div.radar {
   color: var(--accent-deep);
 }
 
+
+/* Titres en Space Grotesk gras, comme la maquette. */
+div.radar :is(h1, h2, h3) {
+  font-family: var(--head);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
