@@ -1,30 +1,38 @@
-/* Radar social : la maquette d'Abdou reprise telle quelle (Claude Design,
-   « Radar social Stacbase — Brief du jour »). Palette, polices (Inter pour le
-   texte, Space Grotesk pour les titres), rayons, espacements et ordre des
-   blocs de la maquette ; seules les valeurs viennent de l'API. */
+/* Radar social : le contenu et l'ordre de la maquette d'Abdou (rail, carte
+   pays, sections 1 à 5), dans le style du site (socle « Use. Pay. Co-own. »
+   de ui.module.css) : fond crème, cartes blanches arrondies à ombre douce,
+   titres Fraunces, texte Space Grotesk, accent violet, blocs « nuit » à
+   halo violet. Le jaune (--pop) ne sert qu'au bouton principal. Seules les
+   valeurs viennent de l'API. */
 
 div.radar {
-  --cream: #efeee8;
-  --sand: #f6f5f1;
-  --soft: #f3f3f5;
-  --ink: #11131a;
-  --ink-2: #3a3f4e;
-  --muted: #5c6275;
-  --rule: #dcdde3;
-  --line: #eeeef1;
-  --accent: #2b4be0;
-  --accent-deep: #1a2f9e;
-  --violet-soft: #e9edff;
-  --pop: #ffc93d;
-  --pop-ink: #11131a;
-  --night: #11131a;
-  --night-2: #1d212d;
-  --focus: #ffc93d;
+  --cream: #faf6f2;
+  --sand: #f2ece6;
+  --soft: #f4f0fa;
+  --ink: #1a1523;
+  --ink-2: #3b3548;
+  --muted: #5e5870;
+  --rule: #e7e1da;
+  --line: #efe9e3;
+  --accent: #5b2be0;
+  --accent-deep: #3e1ba8;
+  --violet-soft: #ede7fe;
+  --violet-tint: #f6f2ff;
+  --violet-light: #c4b5fd;
+  --pop: #ffc531;
+  --pop-ink: #1a1523;
+  --night: #17112a;
+  --night-2: #241b3d;
+  --night-line: #3a2d5c;
+  --night-text: #cfc6e6;
+  --focus: #ffc531;
   --up: #17703f;
-  --down: #a1261b;
-  --orange: #ff6a2b;
-  --sans: var(--font-inter), Inter, system-ui, sans-serif;
-  --head: var(--font-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --down: #b42318;
+  --orange: #8b5cf6;
+  --card-shadow: 0 1px 0 var(--rule), 0 24px 48px -36px rgb(26 21 35 / 0.4);
+  --glow: radial-gradient(120% 90% at 100% 0%, rgb(91 43 224 / 0.45), transparent 60%), radial-gradient(80% 70% at 0% 100%, rgb(139 92 246 / 0.22), transparent 60%);
+  --sans: var(--font-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --head: var(--font-serif), 'Fraunces', Georgia, serif;
 
   min-height: 100vh;
   background: var(--cream);
@@ -115,12 +123,13 @@ div.radar {
 
 .col1 { flex: 1 1 420px; }
 .col2 { flex: 2 1 520px; }
-.colIdea { flex: 3 1 560px; align-self: flex-start; }
+.colIdea { flex: 3 1 560px; gap: 16px; }
 .colSide { flex: 2 1 380px; gap: 16px; }
 .colCurve { flex: 2 1 560px; }
 .colCloud { flex: 1 1 320px; }
 .colHalf { flex: 1 1 420px; }
 
+.colIdea > section,
 .col1 > section,
 .col2 > section,
 .colSide > section,
@@ -140,10 +149,12 @@ div.radar {
   flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 14px 10px;
+  gap: 8px;
+  padding: 10px 8px;
   border-radius: 999px;
-  background: var(--night);
+  background: #fff;
+  box-shadow: var(--card-shadow), 0 12px 30px -18px rgb(91 43 224 / 0.35);
+  transition: top 0.25s ease;
 }
 
 .railBtn {
@@ -155,17 +166,20 @@ div.radar {
   border: 0;
   border-radius: 50%;
   background: transparent;
+  color: var(--ink-2) !important;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .railBtn:hover {
-  background: #232836;
+  background: var(--violet-soft);
+  color: var(--accent) !important;
 }
 
 .railBtn[data-pop],
 .railBtn[data-pop]:hover {
-  background: var(--pop);
+  background: var(--accent);
+  color: #fff !important;
 }
 
 .railDot {
@@ -174,14 +188,15 @@ div.radar {
   right: 10px;
   width: 8px;
   height: 8px;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
 }
 
 .railSep {
   width: 24px;
   height: 1px;
-  background: #2e3344;
+  background: var(--rule);
 }
 
 .railShare {
@@ -200,7 +215,7 @@ div.radar {
   padding: 8px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 12px 40px rgb(17 19 26 / 0.18);
+  box-shadow: 0 18px 40px -18px rgb(26 21 35 / 0.45);
 }
 
 .railMenu a,
@@ -227,12 +242,27 @@ div.radar {
 /* ── Carte « Choisir un pays » ───────────────────────────────────────── */
 
 .filterCard {
+  position: sticky;
+  top: 12px;
+  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 12px 16px;
-  border-radius: 24px;
-  background: #fff;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: var(--card-shadow), 0 16px 36px -24px rgb(91 43 224 / 0.35);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  transition: top 0.25s ease;
+}
+
+.radar[data-docked] .filterCard {
+  top: 80px;
+}
+
+.radar[data-docked] .rail {
+  top: 88px;
 }
 
 .filterRow {
@@ -258,9 +288,9 @@ div.radar {
   gap: 8px;
   min-width: 220px;
   height: 40px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 999px;
   background: #fff;
   color: var(--ink);
   font: 600 14px var(--sans);
@@ -286,7 +316,7 @@ div.radar {
   overflow-y: auto;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 12px 40px rgb(17 19 26 / 0.18);
+  box-shadow: 0 18px 40px -18px rgb(26 21 35 / 0.45);
   list-style: none;
 }
 
@@ -307,7 +337,7 @@ div.radar {
 }
 
 .countryList li[aria-selected='true'] button {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -329,7 +359,7 @@ div.radar {
   height: 40px;
   padding: 0 6px 0 14px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
   font: 600 14px var(--sans);
 }
@@ -339,8 +369,8 @@ div.radar {
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
-  background: var(--pop);
-  color: var(--ink);
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
   font: 700 12px var(--sans);
   cursor: pointer;
 }
@@ -359,7 +389,7 @@ div.radar {
   height: 32px;
   padding: 0 12px;
   border-radius: 999px;
-  background: var(--soft);
+  background: var(--violet-tint);
   font-size: 13px;
 }
 
@@ -380,12 +410,12 @@ div.radar {
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--pop);
-  font: 700 15px var(--head);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font: 500 17px var(--head);
 }
 
 .sectionText {
@@ -394,8 +424,8 @@ div.radar {
 }
 
 .sectionTitle {
-  font: 700 22px var(--head);
-  letter-spacing: -0.01em;
+  font: 400 30px/1.1 var(--head);
+  letter-spacing: -0.018em;
 }
 
 .sectionLead {
@@ -413,11 +443,11 @@ div.radar {
 /* ── Textes communs ──────────────────────────────────────────────────── */
 
 .h2 {
-  font: 600 20px var(--head);
+  font: 500 20px var(--head);
 }
 
 .h2lg {
-  font: 700 22px var(--head);
+  font: 500 22px var(--head);
 }
 
 .lead {
@@ -431,7 +461,7 @@ div.radar {
 }
 
 .leadDark {
-  color: #9aa1b5;
+  color: #a79fbf;
   font-size: 13px;
 }
 
@@ -499,9 +529,10 @@ div.radar {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  padding: 20px;
-  border-radius: 24px;
+  padding: 22px;
+  border-radius: 28px;
   background: #fff;
+  box-shadow: var(--card-shadow);
 }
 
 .linkBtn,
@@ -551,7 +582,7 @@ div.radar {
 .btnInkSm {
   height: 40px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--ink);
   color: #fff;
   font-size: 13px;
@@ -563,16 +594,23 @@ div.radar {
 
 .btnInkMd {
   height: 44px;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--ink);
   color: #fff;
   font-size: 14px;
 }
 
+.btnInkLg:hover,
+.btnInkMd:hover,
+.btnInk:hover,
+.btnInkSm:hover {
+  background: var(--accent);
+}
+
 .btnInkLg {
   height: 48px;
   padding: 0 22px;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--ink);
   color: #fff;
   font-size: 15px;
@@ -582,7 +620,7 @@ div.radar {
   height: 48px;
   padding: 0 18px;
   border: 1.5px solid var(--ink);
-  border-radius: 14px;
+  border-radius: 999px;
   background: transparent;
   color: var(--ink);
   font-size: 15px;
@@ -591,7 +629,7 @@ div.radar {
 .btnLineMd {
   height: 44px;
   border: 1.5px solid var(--ink);
-  border-radius: 14px;
+  border-radius: 999px;
   background: #fff;
   color: var(--ink);
   font-size: 14px;
@@ -601,7 +639,7 @@ div.radar {
   height: 48px;
   padding: 0 18px;
   border: 1px solid var(--rule);
-  border-radius: 14px;
+  border-radius: 999px;
   background: #fff;
   color: var(--ink);
   font-size: 15px;
@@ -610,7 +648,7 @@ div.radar {
 .btnPop {
   height: 48px;
   padding: 0 22px;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--pop);
   color: var(--ink) !important;
   font-size: 15px;
@@ -618,13 +656,13 @@ div.radar {
 }
 
 .btnGhostDark {
-  height: 48px;
-  padding: 0 18px;
-  border: 1.5px solid #343a4c;
-  border-radius: 14px;
+  height: 56px;
+  padding: 0 28px;
+  border: 1.5px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
   background: transparent;
   color: #fff !important;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 /* ── Hero sombre ─────────────────────────────────────────────────────── */
@@ -634,8 +672,8 @@ div.radar {
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border-radius: 28px;
-  background: var(--night);
+  border-radius: 32px;
+  background: var(--glow), var(--night);
   color: #fff;
 }
 
@@ -674,27 +712,27 @@ div.radar {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff4d3d;
+  background: #ff5a4e;
   animation: blink 1.4s ease-in-out infinite;
 }
 
 .newChip {
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--pop);
+  background: var(--violet-light);
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
 }
 
 .h1 {
-  font: 700 46px/1.05 var(--head);
+  font: 400 56px/1.02 var(--head);
   letter-spacing: -0.025em;
 }
 
 .heroSub {
   max-width: 460px;
-  color: #b7bccb;
+  color: var(--night-text);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -708,10 +746,10 @@ div.radar {
 .dp {
   height: 32px;
   padding: 0 12px;
-  border: 1px solid #343a4c;
+  border: 1px solid var(--night-line);
   border-radius: 999px;
   background: transparent;
-  color: #c9cdd9;
+  color: var(--night-text);
   font: 600 12px var(--sans);
   cursor: pointer;
 }
@@ -756,7 +794,7 @@ div.radar {
 .marquee {
   padding: 12px 0;
   overflow: hidden;
-  border-top: 1px solid #232836;
+  border-top: 1px solid var(--night-line);
 }
 
 .mq {
@@ -770,12 +808,12 @@ div.radar {
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--night-2);
-  color: #c9cdd9;
+  color: var(--night-text);
   font-size: 13px;
   white-space: nowrap;
 }
 
-/* ── Top 5 (jaune) ───────────────────────────────────────────────────── */
+/* ── Top 5 (bloc violet) ───────────────────────────────────────────────────── */
 
 .topCard {
   display: flex;
@@ -783,12 +821,15 @@ div.radar {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  padding: 20px;
-  border-radius: 24px;
-  background: var(--pop);
+  padding: 22px;
+  border-radius: 28px;
+  background: radial-gradient(120% 80% at 100% 0%, rgb(196 181 253 / 0.35), transparent 60%), linear-gradient(160deg, var(--accent), var(--accent-deep));
+  color: #fff;
+  box-shadow: 0 24px 48px -30px rgb(62 27 168 / 0.7);
 }
 
 .tpKicker {
+  color: #e4dcfb;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -802,8 +843,8 @@ div.radar {
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--pop);
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
   font-size: 12px;
   font-weight: 600;
 }
@@ -814,11 +855,12 @@ div.radar {
 }
 
 .tpTitle {
-  font: 700 22px/1.2 var(--head);
+  font: 400 26px/1.15 var(--head);
+  letter-spacing: -0.015em;
 }
 
 .tpLead {
-  color: #3a2e00;
+  color: #e4dcfb;
   font-size: 13px;
 }
 
@@ -840,25 +882,25 @@ div.radar {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  background: #ffe58f;
+  padding: 8px 10px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.1);
   animation: inA 0.55s ease;
 }
 
 .tpRow[data-first] {
-  background: #fff6d6;
+  background: rgb(255 255 255 / 0.2);
 }
 
 .tpRow[data-focus] {
-  box-shadow: 0 0 0 3px var(--ink);
+  box-shadow: 0 0 0 3px #fff;
 }
 
 .tpRank {
   flex: none;
   width: 30px;
-  color: var(--ink);
-  font: 700 20px var(--head);
+  color: #fff;
+  font: 500 20px var(--head);
 }
 
 .tpText {
@@ -880,7 +922,7 @@ div.radar {
 }
 
 .tpText span {
-  color: #5c4a00;
+  color: #d9cffd;
   font-size: 11px;
 }
 
@@ -891,7 +933,7 @@ div.radar {
 }
 
 .tpNums > span:first-child {
-  font: 700 14px var(--head);
+  font: 500 14px var(--head);
 }
 
 .tpMove {
@@ -900,10 +942,10 @@ div.radar {
   white-space: nowrap;
 }
 
-.tpMove[data-dir='up'] { color: var(--up); }
-.tpMove[data-dir='down'] { color: var(--down); }
-.tpMove[data-dir='same'] { color: #5c4a00; }
-.tpMove[data-dir='new'] { color: var(--accent); }
+.tpMove[data-dir='up'] { color: #a7f3c4; }
+.tpMove[data-dir='down'] { color: #ffc2b8; }
+.tpMove[data-dir='same'] { color: #d9cffd; }
+.tpMove[data-dir='new'] { color: #fff; }
 
 .tpGo {
   display: grid;
@@ -912,9 +954,9 @@ div.radar {
   width: 34px;
   height: 34px;
   border: 0;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
   font-size: 14px;
   cursor: pointer;
 }
@@ -925,8 +967,20 @@ div.radar {
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  color: #3a2e00;
+  color: #e4dcfb;
   font-size: 12px;
+}
+
+.tpFoot .btnInkSm,
+.tpFoot .btnInkSm:hover {
+  background: #fff;
+  color: var(--accent-deep);
+}
+
+.tpThumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
 }
 
 .tpPick {
@@ -935,14 +989,14 @@ div.radar {
   align-items: center;
   gap: 6px;
   padding: 10px 12px;
-  border-radius: 16px;
-  background: #fff6d6;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.12);
   font-size: 12px;
 }
 
 .tpPick > span {
   width: 100%;
-  color: #3a2e00;
+  color: #fff;
   font-weight: 600;
 }
 
@@ -951,8 +1005,8 @@ div.radar {
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
+  background: #fff;
+  color: var(--accent-deep);
   font: 600 12px var(--sans);
   cursor: pointer;
 }
@@ -960,7 +1014,15 @@ div.radar {
 /* ── Ça monte (tableau) ──────────────────────────────────────────────── */
 
 .tableWrap {
-  overflow-x: auto;
+  flex: 1 1 0;
+  min-height: 280px;
+  overflow: auto;
+  contain: size;
+}
+
+.tableWrap[data-all] {
+  flex: none;
+  contain: none;
 }
 
 .table {
@@ -1065,7 +1127,7 @@ div.radar {
 
 .ringFront {
   fill: none;
-  stroke: var(--pop);
+  stroke: var(--violet-light);
   stroke-width: 2.5;
   transition: stroke-dashoffset 0.25s linear;
 }
@@ -1075,6 +1137,29 @@ div.radar {
   width: 13px;
   height: 13px;
   fill: currentColor;
+}
+
+/* ── Vignettes réelles (image de l'API ; fond « nuit » si elle manque) ── */
+
+.thumb {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  background: radial-gradient(90% 70% at 70% 20%, rgb(139 92 246 / 0.45), transparent 70%), var(--night);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.topThumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
 }
 
 /* ── Vidéos et posts qui cartonnent ──────────────────────────────────── */
@@ -1110,7 +1195,7 @@ div.radar {
 
 .vidNext {
   border: 0;
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -1125,6 +1210,7 @@ div.radar {
 }
 
 .vidCard {
+  position: relative;
   display: flex;
   flex: none;
   flex-direction: column;
@@ -1132,13 +1218,67 @@ div.radar {
   box-sizing: border-box;
   width: 200px;
   min-width: 200px;
-  height: 340px;
-  padding: 16px;
+  aspect-ratio: 9 / 16;
+  padding: 12px;
+  overflow: hidden;
   border: 0;
-  border-radius: 20px;
+  border-radius: 22px;
+  background: var(--night);
   color: #fff;
   text-align: left;
   cursor: pointer;
+  isolation: isolate;
+}
+
+.vidImg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transition: transform 0.6s var(--ease);
+}
+
+.vidCard::after,
+.ideaProof::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(23 17 42 / 0.45) 0%, transparent 28%, transparent 45%, rgb(23 17 42 / 0.92) 100%);
+}
+
+.vidCard:hover .vidImg,
+.ideaProof:hover .vidImg {
+  transform: scale(1.04);
+}
+
+.vidPlatform {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vidPlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--accent);
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s var(--ease);
+}
+
+.vidCard:hover .vidPlay,
+.ideaProof:hover .vidPlay {
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .vidTop {
@@ -1150,7 +1290,7 @@ div.radar {
 .vidRank {
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(23 17 42 / 0.6);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1163,16 +1303,16 @@ div.radar {
 }
 
 .vidViews {
-  font: 700 24px var(--head);
+  font: 500 22px var(--head);
 }
 
 .vidText {
   display: -webkit-box;
   overflow: hidden;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.35;
   overflow-wrap: anywhere;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 
@@ -1184,22 +1324,23 @@ div.radar {
   white-space: nowrap;
 }
 
-/* ── Idée du jour (jaune) ────────────────────────────────────────────── */
+/* ── Idée du jour (carte blanche, accent violet) ────────────────────────────────────────────── */
 
 .idea {
   position: relative;
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   min-width: 0;
   padding: 28px;
-  border-radius: 28px;
-  background: var(--pop);
+  border-radius: 32px;
+  background: radial-gradient(90% 60% at 100% 0%, var(--violet-soft), transparent 65%), #fff;
+  box-shadow: var(--card-shadow), inset 0 0 0 1.5px var(--violet-soft);
 }
 
 .idea[data-focus] {
-  box-shadow: 0 0 0 3px var(--ink);
+  box-shadow: 0 0 0 3px var(--accent);
 }
 
 .ideaTag {
@@ -1208,8 +1349,8 @@ div.radar {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--pop);
+  background: var(--accent);
+  color: #fff;
   font-size: 13px;
   font-weight: 700;
 }
@@ -1217,14 +1358,15 @@ div.radar {
 .ideaChip {
   padding: 6px 12px;
   border-radius: 999px;
-  background: #ffe58f;
+  background: var(--violet-soft);
+  color: var(--accent-deep);
   font-size: 13px;
   font-weight: 600;
 }
 
 .ideaTitle {
   color: var(--ink);
-  font: 700 36px/1.1 var(--head);
+  font: 400 36px/1.12 var(--head);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
   white-space: pre-line;
@@ -1244,7 +1386,7 @@ div.radar {
 
 .ideaHook {
   max-width: 640px;
-  color: #3a2e00;
+  color: var(--ink-2);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -1260,17 +1402,85 @@ div.radar {
   flex-direction: column;
   gap: 2px;
   padding: 12px 14px;
-  border-radius: 16px;
-  background: #fff6d6;
+  border-radius: 18px;
+  background: var(--violet-tint);
+  box-shadow: inset 0 0 0 1px var(--violet-soft);
 }
 
 .ideaTiles span {
-  color: #6b5300;
+  color: var(--accent-deep);
   font-size: 12px;
 }
 
 .ideaTiles b {
   font-size: 15px;
+}
+
+/* Les publications sur lesquelles s'appuie l'idée : elles prennent la hauteur libre de la carte. */
+.ideaProofs {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.ideaProofsLabel {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ideaProofRow {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-auto-rows: minmax(190px, 1fr);
+  gap: 10px;
+}
+
+.ideaProof {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: var(--night);
+  color: #fff;
+  font-family: var(--sans);
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.ideaProof .vidPlay {
+  width: 38px;
+  height: 38px;
+}
+
+.ideaProofMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ideaProofMeta b {
+  font-size: 13px;
+}
+
+.ideaProofMeta span {
+  overflow: hidden;
+  font-size: 11px;
+  opacity: 0.85;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ideaBtns {
@@ -1291,6 +1501,7 @@ div.radar {
   padding: 24px;
   border-radius: 28px;
   background: #fff;
+  box-shadow: var(--card-shadow);
 }
 
 .chipGroup {
@@ -1311,8 +1522,8 @@ div.radar {
 }
 
 .ch[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -1328,7 +1539,7 @@ div.radar {
 }
 
 .museCard[data-focus] {
-  box-shadow: 0 0 0 3px var(--ink);
+  box-shadow: 0 0 0 3px var(--accent);
 }
 
 .tagDark,
@@ -1345,7 +1556,7 @@ div.radar {
 .tagWhite { background: #fff; color: var(--ink-2); }
 
 .museHook {
-  font: 700 21px/1.25 var(--head);
+  font: 500 21px/1.25 var(--head);
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
@@ -1369,9 +1580,9 @@ div.radar {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  padding: 20px;
-  border-radius: 24px;
-  background: var(--night);
+  padding: 22px;
+  border-radius: 28px;
+  background: var(--glow), var(--night);
   color: #fff;
 }
 
@@ -1382,12 +1593,12 @@ div.radar {
 }
 
 .hourBest span {
-  color: var(--pop);
-  font: 700 36px var(--head);
+  color: var(--violet-light);
+  font: 400 40px var(--head);
 }
 
 .hourBest small {
-  color: #c9cdd9;
+  color: var(--night-text);
   font-size: 13px;
 }
 
@@ -1397,7 +1608,8 @@ div.radar {
 }
 
 .hourTip {
-  color: #c9cdd9;
+  margin-top: auto;
+  color: var(--night-text);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -1409,9 +1621,9 @@ div.radar {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 24px;
-  padding: 20px 24px;
-  border-radius: 24px;
-  background: var(--night);
+  padding: 22px 26px;
+  border-radius: 28px;
+  background: var(--glow), var(--night);
   color: #fff;
 }
 
@@ -1428,12 +1640,12 @@ div.radar {
 }
 
 .shareText > span {
-  color: #c9cdd9;
+  color: var(--night-text);
   font-size: 14px;
 }
 
 .shareText b {
-  color: var(--pop);
+  color: var(--violet-light);
 }
 
 .shareActions {
@@ -1451,7 +1663,7 @@ div.radar {
   box-sizing: border-box;
   padding: 0 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--night-2);
   color: #fff;
   font: 500 14px var(--sans);
@@ -1466,7 +1678,7 @@ div.radar {
   height: 46px;
   padding: 0 18px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 999px;
   font: 700 14px var(--sans);
   text-decoration: none;
   white-space: nowrap;
@@ -1474,12 +1686,13 @@ div.radar {
 }
 
 .shareCopy {
-  background: var(--pop);
-  color: var(--ink);
+  background: var(--accent);
+  color: #fff;
 }
 
 .shareCopy[data-done] {
   background: #6ee7a0;
+  color: var(--ink);
 }
 
 .waBtn {
@@ -1502,18 +1715,19 @@ div.radar {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 18px;
+  padding: 20px;
   border: 2px solid transparent;
-  border-radius: 24px;
+  border-radius: 28px;
   background: #fff;
+  box-shadow: var(--card-shadow);
 }
 
 .sectorCard[data-mine] {
-  border-color: var(--ink);
+  border-color: var(--violet-light);
 }
 
 .sectorCard[data-cur] {
-  border-color: var(--pop);
+  border-color: var(--accent);
 }
 
 .sectorCard[data-calm] {
@@ -1535,11 +1749,11 @@ div.radar {
 }
 
 .sectorName h3 {
-  font: 700 19px/1.2 var(--head);
+  font: 500 19px/1.2 var(--head);
 }
 
 .sectorMine {
-  color: #8a4a00;
+  color: var(--accent);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1554,16 +1768,16 @@ div.radar {
 }
 
 .sectorAct[data-act='0'] { background: #e3f5ea; color: var(--up); }
-.sectorAct[data-act='1'] { background: #eef0f6; color: #3b4a7a; }
-.sectorAct[data-act='2'] { background: #f0f0f3; color: var(--muted); }
+.sectorAct[data-act='1'] { background: var(--violet-soft); color: var(--accent-deep); }
+.sectorAct[data-act='2'] { background: var(--sand); color: var(--muted); }
 
 .sectorTrend {
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
-  border-radius: 14px;
-  background: #f3f5ff;
+  border-radius: 16px;
+  background: var(--violet-tint);
 }
 
 .sectorTrend b {
@@ -1593,12 +1807,12 @@ div.radar {
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
-  border-radius: 14px;
-  background: #fff6d6;
+  border-radius: 16px;
+  background: var(--sand);
 }
 
 .sectorIdea span {
-  color: #6b5300;
+  color: var(--accent-deep);
   font-size: 12px;
 }
 
@@ -1611,7 +1825,7 @@ div.radar {
 .sectorWait i {
   height: 46px;
   border-radius: 14px;
-  background: linear-gradient(90deg, #f3f3f5 25%, #e9e9ee 50%, #f3f3f5 75%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, var(--sand) 25%, #e9e2f7 50%, var(--sand) 75%) 0 0 / 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
 
@@ -1619,7 +1833,7 @@ div.radar {
   height: 42px;
   margin-top: auto;
   border: 1.5px solid var(--ink);
-  border-radius: 14px;
+  border-radius: 999px;
   background: #fff;
   color: var(--ink);
   font: 600 14px var(--sans);
@@ -1627,7 +1841,9 @@ div.radar {
 }
 
 .sectorBtn[data-cur] {
-  background: var(--pop);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 /* ── Courbe des tendances ────────────────────────────────────────────── */
@@ -1653,7 +1869,7 @@ div.radar {
 }
 
 .pill[aria-pressed='true'] {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -1718,7 +1934,7 @@ div.radar {
 }
 
 .tg[aria-pressed='true'] {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff !important;
 }
 
@@ -1738,7 +1954,7 @@ div.radar {
 
 .tagDelta {
   color: var(--up);
-  font: 700 20px var(--head);
+  font: 500 20px var(--head);
   white-space: nowrap;
 }
 
@@ -1761,7 +1977,7 @@ div.radar {
   align-items: center;
   gap: 10px;
   padding: 8px 0;
-  border-bottom: 1px solid #f0f0f3;
+  border-bottom: 1px solid var(--line);
 }
 
 .rankBadge {
@@ -1770,15 +1986,15 @@ div.radar {
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 8px;
-  background: #f0f0f3;
+  border-radius: 50%;
+  background: var(--sand);
   color: var(--ink-2);
   font-size: 12px;
   font-weight: 700;
 }
 
 .rankBadge[data-top] {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -1812,9 +2028,11 @@ div.radar {
 /* ── Mur des mentions ────────────────────────────────────────────────── */
 
 .wallWindow {
-  height: 460px;
+  flex: 1 1 0;
+  min-height: 320px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 18px;
+  contain: size;
 }
 
 .vq {
@@ -1881,9 +2099,10 @@ div.radar {
   flex-direction: column;
   gap: 18px;
   min-width: 0;
-  padding: 22px;
-  border-radius: 24px;
+  padding: 24px;
+  border-radius: 28px;
   background: #fff;
+  box-shadow: var(--card-shadow);
 }
 
 .crossPick {
@@ -1919,12 +2138,12 @@ div.radar {
   flex-direction: column;
   gap: 10px;
   padding: 18px 20px;
-  border-radius: 20px;
-  background: #fff6d6;
+  border-radius: 22px;
+  background: radial-gradient(90% 80% at 100% 0%, var(--violet-soft), transparent 70%), var(--violet-tint);
 }
 
 .crossKind {
-  color: #8a4a00;
+  color: var(--accent-deep);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1933,7 +2152,7 @@ div.radar {
 
 .crossBig {
   color: var(--ink);
-  font: 700 34px/1.1 var(--head);
+  font: 400 38px/1.1 var(--head);
   overflow-wrap: anywhere;
 }
 
@@ -1994,7 +2213,7 @@ div.radar {
 }
 
 .routeStop[data-kind='origin'] .routeCode {
-  background: var(--pop);
+  background: var(--violet-light);
   color: var(--ink);
 }
 
@@ -2036,7 +2255,7 @@ div.radar {
   height: 14px;
   border-radius: 50%;
   background: var(--orange);
-  box-shadow: 0 0 0 6px rgb(255 106 43 / 0.2);
+  box-shadow: 0 0 0 6px rgb(139 92 246 / 0.22);
   animation: travel 5s ease-in-out infinite;
 }
 
@@ -2057,7 +2276,7 @@ div.radar {
 }
 
 .stop[data-origin] {
-  background: #fffbea;
+  background: var(--violet-tint);
 }
 
 .stop b {
@@ -2069,7 +2288,7 @@ div.radar {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--ink);
   color: #fff;
   font-size: 13px;
@@ -2084,12 +2303,12 @@ div.radar {
   white-space: nowrap;
 }
 
-.stopStatus[data-s='origin'] { background: var(--pop); color: var(--ink); }
+.stopStatus[data-s='origin'] { background: var(--accent); color: #fff; }
 .stopStatus[data-s='active'] { background: #e3f5ea; color: var(--up); }
 .stopStatus[data-s='seen'] { background: var(--violet-soft); color: var(--accent); }
 
 .stopVol {
-  font: 700 18px var(--head);
+  font: 500 18px var(--head);
 }
 
 .stopVol small {
@@ -2103,14 +2322,14 @@ div.radar {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  padding: 18px;
-  border-radius: 20px;
-  background: var(--night);
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--glow), var(--night);
   color: #fff;
 }
 
 .readingKicker {
-  color: var(--pop);
+  color: var(--violet-light);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -2118,11 +2337,11 @@ div.radar {
 }
 
 .readingTitle {
-  font: 600 18px/1.3 var(--head);
+  font: 500 18px/1.3 var(--head);
 }
 
 .readingText {
-  color: #c9cdd9;
+  color: var(--night-text);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -2138,7 +2357,7 @@ div.radar {
 }
 
 .readingTip b {
-  color: var(--pop);
+  color: var(--violet-light);
 }
 
 /* ── 3 actions à lancer ──────────────────────────────────────────────── */
@@ -2149,9 +2368,10 @@ div.radar {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  padding: 20px;
-  border-radius: 24px;
+  padding: 22px;
+  border-radius: 28px;
   background: #fff;
+  box-shadow: var(--card-shadow);
 }
 
 .actionKicker {
@@ -2162,12 +2382,12 @@ div.radar {
   font-weight: 700;
 }
 
-.actionKicker[data-k='a'] { background: var(--pop); color: var(--ink); }
+.actionKicker[data-k='a'] { background: var(--accent); color: #fff; }
 .actionKicker[data-k='b'] { background: var(--violet-soft); color: var(--accent); }
 .actionKicker[data-k='c'] { background: #e3f5ea; color: var(--up); }
 
 .actionTitle {
-  font: 700 20px/1.2 var(--head);
+  font: 500 20px/1.2 var(--head);
 }
 
 .creator {
@@ -2225,7 +2445,7 @@ div.radar {
 }
 
 .channel[data-first] {
-  background: #f3f5ff;
+  background: var(--violet-tint);
 }
 
 .channel b {
@@ -2234,7 +2454,7 @@ div.radar {
 
 .channelRate {
   color: var(--accent);
-  font: 700 22px var(--head);
+  font: 500 22px var(--head);
   white-space: nowrap;
 }
 
@@ -2242,7 +2462,7 @@ div.radar {
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: #e6e7ec;
+  background: var(--rule);
 }
 
 .channelBar div {
@@ -2291,7 +2511,7 @@ div.radar {
 }
 
 .chipGreen { background: #e3f5ea; color: var(--up); }
-.chipGrey { background: #f0f0f3; color: var(--ink); }
+.chipGrey { background: var(--sand); color: var(--ink); }
 
 /* ── États : chargement, vide, erreur ────────────────────────────────── */
 
@@ -2309,7 +2529,7 @@ div.radar {
 
 .waitTitle {
   color: var(--ink);
-  font: 700 20px var(--head);
+  font: 500 20px var(--head);
 }
 
 .skeleton {
@@ -2323,12 +2543,13 @@ div.radar {
   flex-direction: column;
   gap: 12px;
   padding: 20px;
-  border-radius: 24px;
+  border-radius: 28px;
   background: #fff;
+  box-shadow: var(--card-shadow);
 }
 
 .skYellow {
-  background: #ffe58f;
+  background: var(--violet-soft);
 }
 
 .skTitle,
@@ -2336,7 +2557,7 @@ div.radar {
 .skVideo {
   display: block;
   border-radius: 10px;
-  background: linear-gradient(90deg, rgb(17 19 26 / 0.06) 25%, rgb(17 19 26 / 0.11) 50%, rgb(17 19 26 / 0.06) 75%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, rgb(26 21 35 / 0.06) 25%, rgb(26 21 35 / 0.11) 50%, rgb(26 21 35 / 0.06) 75%) 0 0 / 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
 
@@ -2358,7 +2579,7 @@ div.radar {
 .skVideo {
   flex: none;
   width: 200px;
-  height: 340px;
+  aspect-ratio: 9 / 16;
   border-radius: 20px;
 }
 
@@ -2371,9 +2592,9 @@ div.radar {
   justify-content: space-between;
   gap: 20px 32px;
   margin-top: 14px;
-  padding: 32px 36px;
-  border-radius: 28px;
-  background: var(--night);
+  padding: 40px 44px;
+  border-radius: 32px;
+  background: var(--glow), var(--night);
   color: #fff;
 }
 
@@ -2386,13 +2607,13 @@ div.radar {
 }
 
 .ctaText h2 {
-  font: 700 34px/1.1 var(--head);
+  font: 400 44px/1.05 var(--head);
   letter-spacing: -0.02em;
 }
 
 .ctaText p {
   max-width: 620px;
-  color: #b7bccb;
+  color: var(--night-text);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -2416,7 +2637,7 @@ div.radar {
 
 .footBrand {
   color: var(--ink) !important;
-  font: 700 22px var(--head);
+  font: 500 22px var(--head);
   letter-spacing: -0.02em;
   text-decoration: none;
 }
@@ -2431,6 +2652,7 @@ div.radar {
   padding: 4px;
   border-radius: 999px;
   background: #fff;
+  box-shadow: var(--card-shadow);
 }
 
 .langs a {
@@ -2446,7 +2668,7 @@ div.radar {
 }
 
 .langs a[aria-current='true'] {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff !important;
 }
 
@@ -2515,6 +2737,26 @@ div.radar {
   }
 }
 
+/* Colonnes empilées (sous ~1100 px, Top 5 / Ça monte et Top 10 / Mur passent l'un sous l'autre) :
+   plus de hauteur imposée par la colonne voisine. */
+@media (max-width: 1100px) {
+  .tableWrap {
+    flex: none;
+    min-height: 0;
+    contain: none;
+  }
+
+  .tableWrap:not([data-all]) tbody tr:nth-child(n + 7) {
+    display: none;
+  }
+
+  .wallWindow {
+    flex: none;
+    height: 460px;
+    contain: none;
+  }
+}
+
 /* ── Petits écrans : la maquette s'empile ────────────────────────────── */
 
 @media (max-width: 760px) {
@@ -2535,6 +2777,22 @@ div.radar {
   .railSep {
     width: 1px;
     height: 24px;
+  }
+
+  .radar[data-docked] .rail {
+    top: 76px;
+  }
+
+  /* Sur téléphone, seul le rail reste collé : la carte pays défile avec la page. */
+  .filterCard,
+  .radar[data-docked] .filterCard {
+    position: static;
+    border-radius: 24px;
+  }
+
+  .ideaProofRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 220px;
   }
 
   .railMenu {
@@ -2567,11 +2825,15 @@ div.radar {
   }
 
   .h1 {
-    font-size: 36px;
+    font-size: 40px;
   }
 
   .sectionTitle {
-    font-size: 19px;
+    font-size: 24px;
+  }
+
+  .tpTitle {
+    font-size: 22px;
   }
 
   .idea,
@@ -2612,7 +2874,7 @@ div.radar {
   }
 
   .ctaText h2 {
-    font-size: 26px;
+    font-size: 32px;
   }
 
   .col1,

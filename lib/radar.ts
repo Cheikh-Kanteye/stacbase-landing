@@ -274,8 +274,6 @@ export const RADAR = {
       body: 'Le relevé de ce pays n’est pas encore prêt. Les tendances arrivent chaque jour vers 6 h (UTC). En attendant, essayez un autre pays.',
       error: 'Le radar est momentanément injoignable. Réessayez dans quelques minutes.',
       retry: 'Réessayer',
-      example: 'Exemple',
-      exampleNote: 'Aperçu de ce que vous verrez ici. Ce n’est pas une vraie tendance.',
     },
     sections: {
       trends: ['Tendances du jour', 'Panne d’inspiration ? Chaque tendance vient avec pourquoi elle marche et le format à copier.'],
@@ -392,8 +390,6 @@ export const RADAR = {
       body: 'This country’s reading isn’t ready yet. Trends arrive every day around 6 am (UTC). Meanwhile, try another country.',
       error: 'The radar can’t be reached right now. Try again in a few minutes.',
       retry: 'Try again',
-      example: 'Example',
-      exampleNote: 'A preview of what you’ll see here. Not a real trend.',
     },
     sections: {
       trends: ['Today’s trends', 'Out of ideas? Each trend comes with why it works and the format to copy.'],
@@ -485,49 +481,3 @@ export const RADAR = {
     footer: 'Stacbase social radar. Public TikTok, Instagram and YouTube data.',
   },
 } as const
-
-/** Aperçus de tendances, affichés SEULEMENT sous l'étiquette « Exemple » quand il n'y a pas de données. */
-export const RADAR_EXAMPLES: Record<Lang, TrendText>[] = [
-  {
-    fr: {
-      title: 'Le « avant / après » en 3 secondes',
-      what: 'Une transformation montrée en un seul cut, sur un son qui monte.',
-      why: 'Le résultat arrive avant que le pouce ne défile : la vidéo est revue en boucle.',
-      format: 'Vidéo verticale de 7 s : le problème, un cut sur le temps fort du son, le résultat avec votre produit.',
-    },
-    en: {
-      title: 'The 3-second before / after',
-      what: 'A transformation shown in a single cut, on a rising sound.',
-      why: 'The payoff lands before the thumb scrolls, so the video gets rewatched on loop.',
-      format: '7 s vertical video: the problem, a cut on the sound’s beat drop, the result with your product.',
-    },
-  },
-  {
-    fr: {
-      title: 'Le « POV » client',
-      what: 'Une scène filmée du point de vue du client, avec un texte « POV : … » en haut.',
-      why: 'On se reconnaît dans la situation : les gens commentent et identifient un ami.',
-      format: 'Vidéo de 10 s en caméra subjective : « POV : vous venez de découvrir… », puis votre produit qui règle le problème.',
-    },
-    en: {
-      title: 'The customer “POV”',
-      what: 'A scene filmed from the customer’s point of view, with a “POV: …” caption on top.',
-      why: 'People recognise themselves: they comment and tag a friend.',
-      format: '10 s first-person video: “POV: you just found…”, then your product solving the problem.',
-    },
-  },
-  {
-    fr: {
-      title: 'Le carrousel « 3 erreurs à éviter »',
-      what: 'Un carrousel qui liste les erreurs courantes d’un sujet, une par image.',
-      why: 'Il est sauvegardé pour plus tard : les sauvegardes poussent le post dans le fil.',
-      format: 'Carrousel de 5 images : un titre qui accroche, 3 erreurs, puis votre solution et un appel à l’action.',
-    },
-    en: {
-      title: 'The “3 mistakes to avoid” carousel',
-      what: 'A carousel listing common mistakes on a topic, one per slide.',
-      why: 'It gets saved for later, and saves push the post up the feed.',
-      format: '5-slide carousel: a hook title, 3 mistakes, then your solution and a call to action.',
-    },
-  },
-]
