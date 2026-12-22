@@ -1,0 +1,502 @@
+{
+ "name": "Shared WhatsApp inbox (EN)",
+ "url": "/en/features/shared-whatsapp-inbox",
+ "title": "Shared WhatsApp Business Inbox for Teams | Stacbase",
+ "meta": "Your whole team answers customers from one WhatsApp Business number: assigned conversations, full history on the CRM record. From $5 a month.",
+ "kw": [
+  {
+   "q": "shared WhatsApp inbox",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "WhatsApp Business for teams",
+   "r": "Secondaire",
+   "w": "Title, H1"
+  },
+  {
+   "q": "multiple users WhatsApp Business",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "WhatsApp Business API vs app",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "WhatsApp CRM",
+   "r": "Secondaire",
+   "w": "Modules, H3 FAQ"
+  }
+ ],
+ "lex": [
+  "WhatsApp Business",
+  "shared inbox",
+  "team inbox",
+  "multiple agents",
+  "API",
+  "assignment",
+  "customer service",
+  "conversation history",
+  "CRM",
+  "business number",
+  "quote",
+  "invoice",
+  "response time",
+  "small business"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Shared WhatsApp Business inbox: the whole team answers from one number"
+  ],
+  [
+   "h2",
+   "What is a shared WhatsApp inbox?"
+  ],
+  [
+   "h2",
+   "Answer. The whole team on the same number"
+  ],
+  [
+   "h2",
+   "Assign. An owner for every conversation"
+  ],
+  [
+   "h2",
+   "Find. The full history on the contact record"
+  ],
+  [
+   "h2",
+   "Conversations, assignments and customer records on one screen"
+  ],
+  [
+   "h2",
+   "How to share WhatsApp Business with your team in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your business number"
+  ],
+  [
+   "h3",
+   "2. Invite your colleagues"
+  ],
+  [
+   "h3",
+   "3. Assign conversations"
+  ],
+  [
+   "h2",
+   "Built for customer service, sales teams and small businesses"
+  ],
+  [
+   "h3",
+   "Customer service"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h2",
+   "Where your conversations go further"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp bulk messaging"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "h2",
+   "Shared WhatsApp from $5 a month"
+  ],
+  [
+   "h2",
+   "Shared WhatsApp Business: your questions"
+  ],
+  [
+   "h3",
+   "Can several people use one WhatsApp Business number?"
+  ],
+  [
+   "h3",
+   "What is the difference between the WhatsApp Business app and the API?"
+  ],
+  [
+   "h3",
+   "Can I keep my current WhatsApp number?"
+  ],
+  [
+   "h3",
+   "Are conversations linked to the CRM?"
+  ],
+  [
+   "h3",
+   "How many WhatsApp numbers can I connect?"
+  ],
+  [
+   "h2",
+   "Connect your WhatsApp number today."
+  ]
+ ],
+ "tbc": [
+  "[À VÉRIFIER : limite d’appareils de l’application]",
+  "[À CONFIRMER] Conditions for migrating an existing WhatsApp number"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › CollabHub › WhatsApp"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Shared WhatsApp Business inbox: the whole team answers from one number"
+  ],
+  [
+   "p",
+   "Connect your WhatsApp Business number once: every colleague answers from their own computer, conversations are assigned, and each one lands on the customer record."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "From $5/month with Solo · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/whatsapp), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "One shared phone at the office",
+    "WhatsApp Web on a single computer",
+    "Forwarded screenshots"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your WhatsApp conversations, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a shared WhatsApp inbox?"
+  ],
+  [
+   "p",
+   "A shared WhatsApp inbox lets several people answer customers from the same WhatsApp Business number, each from their own computer."
+  ],
+  [
+   "p",
+   "It ends the shared office phone: every conversation has an owner, nobody answers twice, and the history stays with the company, not with one employee’s phone."
+  ],
+  [
+   "p",
+   "In Stacbase, the shared inbox runs on the official WhatsApp Business platform, and every conversation is linked to the CRM record, with its quotes and invoices."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Answer. The whole team on the same number"
+  ],
+  [
+   "p",
+   "Each colleague from their own computer."
+  ],
+  [
+   "h2",
+   "Assign. An owner for every conversation"
+  ],
+  [
+   "p",
+   "Everyone knows who handles what."
+  ],
+  [
+   "h2",
+   "Find. The full history on the contact record"
+  ],
+  [
+   "p",
+   "Quotes, invoices and chats in one place."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Conversations, assignments and customer records on one screen"
+  ],
+  [
+   "p",
+   "A WhatsApp question becomes a contact, then a quote, then an invoice, without leaving Stacbase."
+  ],
+  [
+   "small",
+   "Onglets : Open · Assigned to me · Closed — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to share WhatsApp Business with your team in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your business number"
+  ],
+  [
+   "p",
+   "Once, on the WhatsApp Business platform. (about 10 minutes)"
+  ],
+  [
+   "h3",
+   "2. Invite your colleagues"
+  ],
+  [
+   "p",
+   "Up to 5 people on Pro. (a few seconds)"
+  ],
+  [
+   "h3",
+   "3. Assign conversations"
+  ],
+  [
+   "p",
+   "One owner for each customer. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for customer service, sales teams and small businesses"
+  ],
+  [
+   "h3",
+   "Customer service"
+  ],
+  [
+   "p",
+   "No message left unanswered."
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "p",
+   "Questions turned into quotes."
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "p",
+   "The team behind one number."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Clients answered fast, as a team."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Where your conversations go further"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Every conversation on the contact record. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "WhatsApp bulk messaging"
+  ],
+  [
+   "p",
+   "One offer to your whole list. → lien « Découvrir » vers /en/features/whatsapp-bulk-messaging"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "p",
+   "The invoice sent from the conversation. → lien « Découvrir » vers /en/features/free-invoicing-software"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Shared WhatsApp from $5 a month"
+  ],
+  [
+   "p",
+   "The WhatsApp number is included in paid plans. On Pro, up to 5 people answer across 3 numbers."
+  ],
+  [
+   "card",
+   "Solo — $5 /month · 1 WhatsApp number, 2,500 messages · Conversations and history · Linked to the CRM · Bouton : Choose Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people, 3 WhatsApp numbers · Shares in Stacbase: you become a co-owner · 10,000 WhatsApp messages · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Large at $150/month with 10 WhatsApp numbers. The CRM stays free on every plan. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With the shared WhatsApp inbox, 24 other tools included",
+    "current": "whatsapp",
+    "hub": "collab",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Shared WhatsApp Business: your questions"
+  ],
+  [
+   "faq",
+   [
+    "Can several people use one WhatsApp Business number?",
+    "The app alone is limited to a few devices. With Stacbase, the whole team answers from the same number, each on their own computer. [À VÉRIFIER : limite d’appareils de l’application]"
+   ]
+  ],
+  [
+   "faq",
+   [
+    "What is the difference between the WhatsApp Business app and the API?",
+    "The app suits a small shop. The API platform, used by Stacbase, enables shared inboxes, broadcasts and a CRM connection."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I keep my current WhatsApp number?",
+    "[À CONFIRMER] Conditions for migrating an existing WhatsApp number."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Are conversations linked to the CRM?",
+    "Yes. Every conversation is added to the contact record, with its quotes and invoices."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How many WhatsApp numbers can I connect?",
+    "1 number on Solo, 3 on Pro and 10 on Large."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Connect your WhatsApp number today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

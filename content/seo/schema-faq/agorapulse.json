@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Agorapulse est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non : Agorapulse propose un essai gratuit, puis des offres facturées par utilisateur. Chez Stacbase, le plan Free permet de publier sur 3 comptes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Agorapulse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour une PME ou une agence francophone, Stacbase : la publication de posts et 24 autres outils pour 20 $ par mois et 5 personnes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte Agorapulse pour 5 personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 495 $ par mois en Standard sans engagement, soit près de 25 fois le prix de Stacbase Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stacbase convient-il à une agence ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : comptes de plusieurs clients, file d’attente partagée et CRM gratuit, jusqu’à 5 personnes en Pro et plusieurs marques en Large."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

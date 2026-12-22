@@ -1,0 +1,630 @@
+{
+ "name": "Campagnes Meta",
+ "url": "/fr/fonctionnalites/publicite-facebook-instagram",
+ "title": "Gérer ses publicités Facebook et Instagram | Stacbase",
+ "meta": "Lancez et suivez vos campagnes Facebook et Instagram depuis Stacbase : budget, audiences, coût par résultat et rapport client. Inclus dès le plan gratuit.",
+ "kw": [
+  {
+   "q": "gérer ses publicités Facebook et Instagram",
+   "r": "Principal",
+   "w": "URL, title, H1"
+  },
+  {
+   "q": "outil de gestion des publicités Meta",
+   "r": "Secondaire",
+   "w": "H2 définition"
+  },
+  {
+   "q": "lancer une campagne Meta",
+   "r": "Secondaire",
+   "w": "H2 étapes"
+  },
+  {
+   "q": "comment faire une publicité sur Facebook",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "budget publicité Facebook",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "publicité Facebook vers WhatsApp",
+   "r": "Local",
+   "w": "H3 FAQ, définition (Afrique de l’Ouest)"
+  }
+ ],
+ "lex": [
+  "publicité Facebook et Instagram",
+  "Gestionnaire de publicités",
+  "compte publicitaire",
+  "campagne",
+  "annonce",
+  "audience",
+  "ciblage",
+  "budget quotidien",
+  "objectif de campagne",
+  "portée",
+  "CPM",
+  "coût par résultat",
+  "conversion",
+  "conversation WhatsApp",
+  "visuel",
+  "média buyer",
+  "rapport client",
+  "Meta Ads"
+ ],
+ "og": {
+  "title": "Gérez vos publicités Facebook et Instagram à côté de vos posts",
+  "description": "Budget, audiences et coût par résultat de chaque campagne Meta. Inclus dès le plan gratuit."
+ },
+ "outline": [
+  [
+   "h1",
+   "Gérez vos publicités Facebook et Instagram à côté de vos posts"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un outil de gestion des publicités Meta ?"
+  ],
+  [
+   "h2",
+   "Ciblez. Une audience par ville, âge et centres d’intérêt"
+  ],
+  [
+   "h2",
+   "Lancez. Un objectif, un budget quotidien, une date de fin"
+  ],
+  [
+   "h2",
+   "Mesurez. Dépense, portée et coût par résultat, annonce par annonce"
+  ],
+  [
+   "h2",
+   "Campagnes, audiences et rapports client sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment lancer une campagne Meta en 3 étapes"
+  ],
+  [
+   "h3",
+   "Connectez votre compte publicitaire"
+  ],
+  [
+   "h3",
+   "Partez d’un post ou d’une annonce"
+  ],
+  [
+   "h3",
+   "Fixez budget et durée"
+  ],
+  [
+   "h2",
+   "Pensé pour les média buyers, les agences et les freelances"
+  ],
+  [
+   "h3",
+   "Média buyer"
+  ],
+  [
+   "h3",
+   "Performance marketer"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h2",
+   "Après l’annonce : posts, Google Ads et CRM"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "h3",
+   "Campagnes Google"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h2",
+   "Vos campagnes Meta, gérées gratuitement dès le plan Free"
+  ],
+  [
+   "h2",
+   "Publicité Facebook et Instagram : vos questions"
+  ],
+  [
+   "h3",
+   "Comment faire une publicité sur Facebook et Instagram ?"
+  ],
+  [
+   "h3",
+   "Quel budget prévoir pour une publicité Facebook ?"
+  ],
+  [
+   "h3",
+   "Peut-on faire une publicité Facebook qui renvoie vers WhatsApp ?"
+  ],
+  [
+   "h3",
+   "Stacbase prend-il une commission sur le budget publicitaire ?"
+  ],
+  [
+   "h3",
+   "Peut-on gérer les publicités de plusieurs clients ?"
+  ],
+  [
+   "h2",
+   "Lancez votre première campagne aujourd’hui."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Le budget publicitaire est payé directement à Meta"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Publicités › Campagnes Meta"
+  ],
+  [
+   "h1",
+   "Gérez vos publicités Facebook et Instagram à côté de vos posts"
+  ],
+  [
+   "p",
+   "Lancez et suivez vos campagnes Facebook et Instagram sans changer d’outil, avec le coût par résultat toujours sous les yeux."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗"
+  ],
+  [
+   "cta",
+   "Voir la démo"
+  ],
+  [
+   "small",
+   "Plan Free à 0 $/mois · Campagnes Google et Meta incluses dès Free · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : Écran Campagnes Meta, données d’exemple"
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Tableur de suivi des pubs",
+    "Outil de reporting",
+    "Captures d’écran pour le client"
+   ]
+  ],
+  [
+   "small",
+   "[X] $ · par mois, calculé avec le simulateur"
+  ],
+  [
+   "section",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "p",
+   "Use."
+  ],
+  [
+   "p",
+   "Gérez vos campagnes Meta, et 24 autres outils, dans un seul espace."
+  ],
+  [
+   "p",
+   "Pay."
+  ],
+  [
+   "p",
+   "Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin."
+  ],
+  [
+   "p",
+   "Co-own."
+  ],
+  [
+   "p",
+   "Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+  ],
+  [
+   "p",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc."
+  ],
+  [
+   "cta",
+   "Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un outil de gestion des publicités Meta ?"
+  ],
+  [
+   "p",
+   "Un outil de gestion des publicités Meta sert à créer, suivre et ajuster vos campagnes Facebook et Instagram sans passer vos journées dans le Gestionnaire de publicités. Il regroupe la dépense, la portée et le coût par résultat de chaque campagne sur un seul écran."
+  ],
+  [
+   "p",
+   "Pour un média buyer ou une agence, l’enjeu est de comparer vite : quelle audience convertit, quel visuel s’essouffle, quel budget quotidien augmenter. En Afrique de l’Ouest, beaucoup d’annonces visent des conversations WhatsApp plutôt que des clics : l’indicateur qui compte devient alors le coût par conversation."
+  ],
+  [
+   "p",
+   "Dans Stacbase, vos campagnes vivent à côté de vos posts et de votre CRM. Une personne qui écrit après une annonce devient un contact, et vous voyez quelle campagne a réellement amené un client."
+  ],
+  [
+   "h2",
+   "Ciblez. Une audience par ville, âge et centres d’intérêt"
+  ],
+  [
+   "p",
+   "Choisissez votre audience par ville, âge et centres d’intérêt, à partir d’un post qui marche déjà."
+  ],
+  [
+   "small",
+   "Facebook · Instagram"
+  ],
+  [
+   "h2",
+   "Lancez. Un objectif, un budget quotidien, une date de fin"
+  ],
+  [
+   "p",
+   "Fixez un budget par jour et une durée. La campagne part sans ouvrir un autre onglet."
+  ],
+  [
+   "h2",
+   "Mesurez. Dépense, portée et coût par résultat, annonce par annonce"
+  ],
+  [
+   "p",
+   "Dépense, résultats et coût par résultat, campagne par campagne, à côté de vos posts et de vos contacts."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement"
+  ],
+  [
+   "h2",
+   "Campagnes, audiences et rapports client sur un même écran"
+  ],
+  [
+   "p",
+   "Une campagne qui génère des messages les envoie dans votre boîte de réception et vos contacts dans le CRM. Rien ne se perd entre deux outils."
+  ],
+  [
+   "small",
+   "Onglets : Campagnes · Audiences · Rapport client"
+  ],
+  [
+   "note",
+   "Visuel : Écran Campagnes, données d’exemple"
+  ],
+  [
+   "small",
+   "Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment lancer une campagne Meta en 3 étapes"
+  ],
+  [
+   "small",
+   "1"
+  ],
+  [
+   "h3",
+   "Connectez votre compte publicitaire"
+  ],
+  [
+   "p",
+   "Le compte Meta de votre entreprise ou celui de votre client."
+  ],
+  [
+   "small",
+   "Durée : environ 1 minute"
+  ],
+  [
+   "small",
+   "2"
+  ],
+  [
+   "h3",
+   "Partez d’un post ou d’une annonce"
+  ],
+  [
+   "p",
+   "Reprenez un post publié ou créez une annonce, avec l’aperçu Facebook et Instagram."
+  ],
+  [
+   "small",
+   "Durée : environ 3 minutes"
+  ],
+  [
+   "small",
+   "3"
+  ],
+  [
+   "h3",
+   "Fixez budget et durée"
+  ],
+  [
+   "p",
+   "Un montant par jour, une date de fin, et la campagne part."
+  ],
+  [
+   "small",
+   "Durée : environ 1 minute"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les média buyers, les agences et les freelances"
+  ],
+  [
+   "h3",
+   "Média buyer"
+  ],
+  [
+   "p",
+   "Toutes les campagnes et leur coût par résultat, sur un écran."
+  ],
+  [
+   "h3",
+   "Performance marketer"
+  ],
+  [
+   "p",
+   "La pub, le contact et la vente dans le même espace."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Un rapport clair à envoyer au client chaque semaine."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Les comptes de plusieurs clients, sans mélanger."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Après l’annonce : posts, Google Ads et CRM"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "p",
+   "Repérez le post qui marche, puis sponsorisez-le en un clic."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/programmer-posts-reseaux-sociaux"
+  ],
+  [
+   "h3",
+   "Campagnes Google"
+  ],
+  [
+   "p",
+   "Search et Display, suivis avec les mêmes chiffres."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/campagnes-google-ads-search"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Chaque personne qui écrit après une pub devient un contact."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Vos campagnes Meta, gérées gratuitement dès le plan Free"
+  ],
+  [
+   "p",
+   "Le plan Free inclut les campagnes Google et Meta. Votre budget publicitaire reste payé directement à Meta."
+  ],
+  [
+   "small",
+   "Plan Free"
+  ],
+  [
+   "small",
+   "0 $ · /mois"
+  ],
+  [
+   "p",
+   "Campagnes incluses, 3 comptes connectés"
+  ],
+  [
+   "list",
+   [
+    "Campagnes Google et Meta",
+    "Dépense et coût par résultat"
+   ]
+  ],
+  [
+   "cta",
+   "Commencer gratuitement"
+  ],
+  [
+   "small",
+   "Pro · Recommandé"
+  ],
+  [
+   "small",
+   "20 $ · /mois pour les 25 outils"
+  ],
+  [
+   "p",
+   "soit 0,80 $ par outil · 0,64 $ en paiement annuel"
+  ],
+  [
+   "p",
+   "15 comptes connectés, jusqu’à 5 personnes"
+  ],
+  [
+   "list",
+   [
+    "Pubs, publication, CRM, factures et tous les autres outils",
+    "Des parts de Stacbase : vous devenez copropriétaire"
+   ]
+  ],
+  [
+   "cta",
+   "Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Comparer les plans"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec les campagnes Meta, 24 autres outils inclus",
+    "current": "meta",
+    "hub": "pub"
+   }
+  ],
+  [
+   "h2",
+   "Publicité Facebook et Instagram : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Comment faire une publicité sur Facebook et Instagram ?",
+    "Il faut un compte publicitaire Meta. Connectez-le à Stacbase, partez d’un post ou créez une annonce, choisissez l’audience, le budget quotidien et la durée, puis lancez la campagne."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quel budget prévoir pour une publicité Facebook ?",
+    "Meta impose un budget minimum par jour, qui varie selon la devise et l’objectif. Commencez petit, mesurez le coût par résultat pendant quelques jours, puis augmentez le budget des annonces qui convertissent."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on faire une publicité Facebook qui renvoie vers WhatsApp ?",
+    "Oui, Meta propose un objectif de campagne qui ouvre une conversation WhatsApp. Dans Stacbase, ces conversations apparaissent comme résultats de la campagne."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Stacbase prend-il une commission sur le budget publicitaire ?",
+    "[À CONFIRMER] Le budget publicitaire est payé directement à Meta."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on gérer les publicités de plusieurs clients ?",
+    "Oui, en connectant le compte publicitaire de chaque client, dans la limite de comptes de votre plan."
+   ]
+  ],
+  [
+   "small",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Lancez votre première campagne aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗"
+  ],
+  [
+   "cta",
+   "Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ],
+  [
+   "small",
+   "stacbase"
+  ],
+  [
+   "small",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "small",
+   "Manifeste · Espace de travail · Abonnement · Confidentialité"
+  ]
+ ]
+}

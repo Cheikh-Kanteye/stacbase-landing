@@ -1,0 +1,569 @@
+{
+ "name": "Alternative à Trello",
+ "url": "/fr/alternatives/trello",
+ "title": "Alternative gratuite à Trello pour le marketing | Stacbase",
+ "meta": "Stacbase ou Trello : tâches gratuites dans tous les plans, au lieu de 30 $ à 62,50 $ par mois pour 5 personnes, et 24 outils marketing autour.",
+ "kw": [
+  {
+   "q": "alternative à Trello",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 contexte"
+  },
+  {
+   "q": "alternative gratuite à Trello",
+   "r": "Secondaire",
+   "w": "Title, H1, H3 FAQ"
+  },
+  {
+   "q": "Trello gratuit",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "prix Trello",
+   "r": "Question",
+   "w": "H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "gestion de tâches marketing",
+   "r": "Secondaire",
+   "w": "Lead, modules"
+  }
+ ],
+ "lex": [
+  "alternative à Trello",
+  "gestion de tâches",
+  "tableau",
+  "kanban",
+  "carte",
+  "Power-Ups",
+  "échéance",
+  "projet",
+  "équipe marketing",
+  "gratuit",
+  "prix par utilisateur",
+  "tout-en-un",
+  "copropriété",
+  "campagne"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "L’alternative gratuite à Trello, au milieu de vos outils marketing"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "h2",
+   "Trello ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à Trello ?"
+  ],
+  [
+   "h2",
+   "Stacbase ou Trello : le comparatif besoin par besoin"
+  ],
+  [
+   "h2",
+   "Combien coûte Trello pour une équipe de 5 personnes ?"
+  ],
+  [
+   "h2",
+   "Ce que Trello fait mieux que nous"
+  ],
+  [
+   "h3",
+   "Les Power-Ups"
+  ],
+  [
+   "h3",
+   "Les automatisations"
+  ],
+  [
+   "h3",
+   "Les vues avancées"
+  ],
+  [
+   "h2",
+   "Passer de Trello à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos tableaux"
+  ],
+  [
+   "h3",
+   "2. Recréez vos projets"
+  ],
+  [
+   "h3",
+   "3. Invitez votre équipe"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent Trello"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "h3",
+   "Chat d’équipe"
+  ],
+  [
+   "h2",
+   "Trello et ses alternatives : vos questions"
+  ],
+  [
+   "h3",
+   "Trello est-il gratuit ?"
+  ],
+  [
+   "h3",
+   "Quelle est la meilleure alternative gratuite à Trello ?"
+  ],
+  [
+   "h3",
+   "Combien coûte Trello pour 5 personnes ?"
+  ],
+  [
+   "h3",
+   "Peut-on importer ses tableaux Trello ?"
+  ],
+  [
+   "h3",
+   "Qu’est-ce que la copropriété Stacbase ?"
+  ],
+  [
+   "h2",
+   "Organisez votre prochaine campagne avec Stacbase, gratuitement."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Import direct des fichiers Trello"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Comparatifs › Trello"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "L’alternative gratuite à Trello, au milieu de vos outils marketing"
+  ],
+  [
+   "p",
+   "Trello facture chaque utilisateur dès qu’on dépasse l’offre gratuite. Chez Stacbase, les tâches sont gratuites dans tous les plans, à côté de vos posts, de vos pubs et de vos factures."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir le comparatif"
+  ],
+  [
+   "small",
+   "Copropriétaire de Stacbase dès Pro · Comparatif mis à jour le 9 décembre 2026"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "small",
+   "Choisissez Stacbase si…"
+  ],
+  [
+   "list",
+   [
+    "vous voulez des tâches gratuites, sans limite de tableaux ;",
+    "vous voulez les tâches à côté des posts, des pubs et du CRM ;",
+    "vous voulez 24 outils marketing en plus pour 20 $ ;",
+    "vous voulez posséder une part de votre outil."
+   ]
+  ],
+  [
+   "small",
+   "Choisissez Trello si…"
+  ],
+  [
+   "list",
+   [
+    "vous gérez des projets hors marketing ;",
+    "vous comptez sur les Power-Ups de Trello ;",
+    "vous n’avez besoin que d’un tableau de tâches."
+   ]
+  ],
+  [
+   "section",
+   "Trois différences"
+  ],
+  [
+   "h2",
+   "Trello ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "list",
+   [
+    "Use. 25 outils — Trello Standard couvre 1 de nos 10 besoins. Trello gère vos tâches. Pour publier, faire de la pub ou suivre vos clients, il faut d’autres outils.",
+    "Pay. 0 $ pour les tâches chez Stacbase — Trello Standard coûte 30 $ par mois pour 5 personnes, Premium 62,50 $. Chez Stacbase, les tâches sont gratuites dans tous les plans.",
+    "Co-own. 0 part chez Trello, des parts chez Stacbase — Vos abonnements font grandir la valeur de Trello, sans que vous n’en déteniez rien. Chez Stacbase, les membres Pro et Large reçoivent des parts : la plateforme grandit avec ses utilisateurs."
+   ]
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos tâches, vos posts, vos pubs et votre CRM dans un seul espace.",
+    "Pay. 25 outils pour 20 $ par mois et pour 5 personnes, soit 0,80 $ par outil.",
+    "Co-own. Trello vous loue un logiciel. Stacbase vous en donne une part : ses membres Pro et Large en sont copropriétaires."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Contexte"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à Trello ?"
+  ],
+  [
+   "p",
+   "Trello a popularisé les tableaux kanban : simple, visuel, et gratuit pour les petites équipes."
+  ],
+  [
+   "p",
+   "Les équipes marketing cherchent une alternative quand elles dépassent l’offre gratuite et que chaque utilisateur se paie, et quand leurs tâches vivent loin des outils qui font le travail : posts, pubs, e-mails."
+  ],
+  [
+   "p",
+   "Chez Stacbase, les tâches sont gratuites dans tous les plans, à côté de 24 outils marketing. Et ses membres Pro et Large deviennent copropriétaires."
+  ],
+  [
+   "section",
+   "Comparatif"
+  ],
+  [
+   "h2",
+   "Stacbase ou Trello : le comparatif besoin par besoin"
+  ],
+  [
+   "table",
+   [
+    [
+     "Besoin",
+     "Stacbase",
+     "Trello Standard"
+    ],
+    [
+     "CRM",
+     "✓ Gratuit dans tous les plans",
+     "✕ Absent"
+    ],
+    [
+     "Publication de posts sur les réseaux",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "Publicités Facebook, Instagram et Google",
+     "✓ Inclus, sans compte Google Ads",
+     "✕ Absent"
+    ],
+    [
+     "E-mailing et newsletters",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "WhatsApp pour l’équipe",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "WhatsApp en masse",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "Devis et factures",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "Signature électronique",
+     "✓ Incluse, certifiée XDOCAUT",
+     "✕ Absent"
+    ],
+    [
+     "Tâches et notes",
+     "✓ Gratuites",
+     "✓ Son cœur de métier"
+    ],
+    [
+     "Chat d’équipe et messagerie unifiée",
+     "✓ Gratuits, utilisateurs illimités",
+     "✕ Commentaires sur les cartes seulement"
+    ],
+    [
+     "Besoins couverts dans l’offre",
+     "10 / 10",
+     "1 / 10"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "✓ inclus · ± en option, dans une offre supérieure ou une autre application payante · ✕ absent. Trello est une marque de Atlassian. Stacbase n’est pas affilié à Trello. Fonctions et prix relevés sur les pages publiques de l’éditeur le 9 décembre 2026."
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Combien coûte Trello pour une équipe de 5 personnes ?"
+  ],
+  [
+   "p",
+   "Trello facture chaque utilisateur au-delà de l’offre gratuite. Chez Stacbase, les tâches ne coûtent rien, quel que soit le plan."
+  ],
+  [
+   "table",
+   [
+    [
+     "Offre",
+     "Prix public au 9 décembre 2026",
+     "Pour 5 personnes, par mois",
+     "Écart"
+    ],
+    [
+     "Stacbase Pro · 25 outils",
+     "20 $ par mois pour 5 personnes",
+     "20 $",
+     "Référence"
+    ],
+    [
+     "Trello Standard",
+     "6 $ par utilisateur et par mois (5 $ en annuel)",
+     "30 $",
+     "1,5 fois plus cher que Stacbase Pro et ses 25 outils"
+    ],
+    [
+     "Trello Premium",
+     "12,50 $ par utilisateur et par mois (10 $ en annuel)",
+     "62,50 $",
+     "plus de 3 fois plus cher"
+    ],
+    [
+     "Tâches Stacbase seules",
+     "Gratuit dans tous les plans",
+     "0 $",
+     "Gratuit"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "Prix publics hors taxes, en paiement mensuel, relevés le 9 décembre 2026 sur les pages publiques des éditeurs. Promotions temporaires non prises en compte."
+  ],
+  [
+   "section",
+   "En toute honnêteté"
+  ],
+  [
+   "h2",
+   "Ce que Trello fait mieux que nous"
+  ],
+  [
+   "p",
+   "Un comparatif qui ne reconnaît rien à l’autre ne vaut rien. Voici où Trello garde l’avantage."
+  ],
+  [
+   "h3",
+   "Les Power-Ups"
+  ],
+  [
+   "p",
+   "Un très large catalogue d’extensions pour adapter les tableaux."
+  ],
+  [
+   "h3",
+   "Les automatisations"
+  ],
+  [
+   "p",
+   "L’automatisation intégrée de Trello va plus loin que la nôtre."
+  ],
+  [
+   "h3",
+   "Les vues avancées"
+  ],
+  [
+   "p",
+   "Chronologie, tableau de bord et vues multiples en Premium."
+  ],
+  [
+   "section",
+   "Changer d’outil"
+  ],
+  [
+   "h2",
+   "Passer de Trello à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos tableaux"
+  ],
+  [
+   "p",
+   "Depuis Trello, au format CSV ou JSON. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Recréez vos projets"
+  ],
+  [
+   "p",
+   "Un projet par client ou par campagne. (environ 10 minutes)"
+  ],
+  [
+   "h3",
+   "3. Invitez votre équipe"
+  ],
+  [
+   "p",
+   "Les tâches restent gratuites, quel que soit le plan. (quelques secondes)"
+  ],
+  [
+   "section",
+   "À découvrir"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent Trello"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "p",
+   "Tableaux, échéances et jalons, gratuits dans tous les plans. → lien « Découvrir » vers /fr/fonctionnalites/gestion-taches-projets"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "p",
+   "La tâche « publier » mène au post à programmer. → lien « Découvrir » vers /fr/fonctionnalites/programmer-posts-reseaux-sociaux"
+  ],
+  [
+   "h3",
+   "Chat d’équipe"
+  ],
+  [
+   "p",
+   "L’alternative gratuite à Slack, en utilisateurs illimités. → lien « Découvrir » vers /fr/fonctionnalites/alternative-slack-gratuite"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Les 25 outils qui remplacent Trello, pour 20 $",
+    "current": "",
+    "hub": "outils"
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Trello et ses alternatives : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Trello est-il gratuit ?",
+    "Oui, jusqu’à 10 collaborateurs par espace de travail, avec des limites. Ensuite, 5 $ par utilisateur et par mois en annuel."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle est la meilleure alternative gratuite à Trello ?",
+    "Pour une équipe marketing, Stacbase : tâches gratuites dans tous les plans, à côté des posts, des pubs et du CRM."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte Trello pour 5 personnes ?",
+    "30 $ par mois en Standard, 62,50 $ en Premium, en paiement mensuel."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on importer ses tableaux Trello ?",
+    "Exportez-les depuis Trello, puis recréez vos projets dans Stacbase. [À CONFIRMER] Import direct des fichiers Trello."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Qu’est-ce que la copropriété Stacbase ?",
+    "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Organisez votre prochaine campagne avec Stacbase, gratuitement."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25 outils pour 20 $ · Parts de copropriété en Pro"
+  ]
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment programmer une publication sur Facebook ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connectez votre page Facebook à Stacbase, rédigez le post, choisissez la date et l’heure, puis cliquez sur Programmer. La publication part toute seule, même si votre ordinateur est éteint."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on programmer un post Instagram gratuitement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Le plan Free de Stacbase permet de programmer vos posts Instagram, Facebook et LinkedIn sur 3 comptes connectés, sans frais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure heure pour publier sur les réseaux sociaux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elle dépend de votre audience. Programmez vos posts sur plusieurs créneaux pendant deux semaines, puis comparez les statistiques de chaque publication pour garder les meilleurs horaires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on programmer un post LinkedIn ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. LinkedIn est pris en charge avec Instagram et Facebook, et vous choisissez les réseaux post par post."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que devient un post programmé si je change de plan ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il reste programmé. Vos brouillons, vos publications à venir et votre historique restent en place."
+      }
+    }
+  ]
+}

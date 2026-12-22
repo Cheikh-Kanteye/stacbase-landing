@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment faire une publicité sur Facebook et Instagram ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il faut un compte publicitaire Meta. Connectez-le à Stacbase, partez d’un post ou créez une annonce, choisissez l’audience, le budget quotidien et la durée, puis lancez la campagne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel budget prévoir pour une publicité Facebook ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meta impose un budget minimum par jour, qui varie selon la devise et l’objectif. Commencez petit, mesurez le coût par résultat pendant quelques jours, puis augmentez le budget des annonces qui convertissent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on faire une publicité Facebook qui renvoie vers WhatsApp ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, Meta propose un objectif de campagne qui ouvre une conversation WhatsApp. Dans Stacbase, ces conversations apparaissent comme résultats de la campagne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stacbase prend-il une commission sur le budget publicitaire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le budget publicitaire est payé directement à Meta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on gérer les publicités de plusieurs clients ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, en connectant le compte publicitaire de chaque client, dans la limite de comptes de votre plan."
+      }
+    }
+  ]
+}

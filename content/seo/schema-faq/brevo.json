@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Brevo propose-t-il WhatsApp ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, mais les campagnes WhatsApp demandent l’offre Professional, à partir de 499 $ par mois, plus le coût des messages. Chez Stacbase, WhatsApp en masse est inclus dès Pro à 20 $."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Brevo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si vous voulez l’e-mailing et WhatsApp ensemble, Stacbase : les deux, plus un CRM gratuit et 22 autres outils, pour 20 $ par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte Brevo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "À partir de 9 $ par mois pour l’e-mail seul ; l’offre avec WhatsApp démarre autour de 499 $ par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on importer ses contacts Brevo dans Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : exportez-les en CSV depuis Brevo, puis importez le fichier dans le CRM Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

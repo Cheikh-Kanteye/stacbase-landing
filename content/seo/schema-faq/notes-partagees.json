@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quelle application de prise de notes gratuite pour une équipe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cherchez des dossiers partagés, une version unique de chaque note et un lien avec vos outils de travail. Dans Stacbase, les notes sont gratuites et à côté des campagnes et du CRM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment rédiger un brief client ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Indiquez l’objectif, la cible, le message clé, les canaux, le budget et les dates. Rangez-le dans le dossier du client pour que toute l’équipe s’y réfère."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment faire un compte rendu de réunion ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Notez la date, les participants, les décisions prises et les actions, avec un responsable et une échéance pour chacune."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les notes sont-elles vraiment gratuites ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, dans tous les plans, Free compris. Pas d’abonnement séparé à payer pour une application de notes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on partager une note avec un client ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Partage externe des notes."
+      }
+    }
+  ]
+}

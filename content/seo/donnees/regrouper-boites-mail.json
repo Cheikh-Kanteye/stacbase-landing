@@ -1,0 +1,501 @@
+{
+ "name": "Messagerie",
+ "url": "/fr/fonctionnalites/regrouper-boites-mail",
+ "title": "Regrouper toutes ses boîtes mail, gratuitement | Stacbase",
+ "meta": "Gmail, Outlook, adresses pro : regroupez toutes vos boîtes mail dans un seul espace, sans onglet de plus. Messagerie 100 % gratuite, reliée à votre CRM.",
+ "kw": [
+  {
+   "q": "regrouper ses boîtes mail",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 étapes"
+  },
+  {
+   "q": "messagerie unifiée gratuite",
+   "r": "Secondaire",
+   "w": "H2 définition, H2 tarifs"
+  },
+  {
+   "q": "regrouper Gmail et Outlook",
+   "r": "Question",
+   "w": "H3 FAQ, lead"
+  },
+  {
+   "q": "boîte mail partagée",
+   "r": "Secondaire",
+   "w": "H3 FAQ, rôles"
+  },
+  {
+   "q": "centraliser ses e-mails",
+   "r": "Longue traîne",
+   "w": "Définition"
+  }
+ ],
+ "lex": [
+  "messagerie unifiée",
+  "boîte de réception unique",
+  "regrouper",
+  "Gmail",
+  "Outlook",
+  "adresse professionnelle",
+  "onglets",
+  "boîte mail partagée",
+  "contact@",
+  "CRM",
+  "fiche contact",
+  "historique",
+  "synchronisation",
+  "gratuit"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Regroupez toutes vos boîtes mail dans un seul espace, gratuitement"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’une messagerie unifiée ?"
+  ],
+  [
+   "h2",
+   "Regroupez. Gmail, Outlook et adresses pro au même endroit"
+  ],
+  [
+   "h2",
+   "Répondez. Sans changer d’onglet ni de compte"
+  ],
+  [
+   "h2",
+   "Classez. Chaque e-mail rattaché à la fiche du contact"
+  ],
+  [
+   "h2",
+   "Toutes vos boîtes, vos contacts et vos deals sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment regrouper ses boîtes mail en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Connectez une première boîte"
+  ],
+  [
+   "h3",
+   "2. Ajoutez vos autres adresses"
+  ],
+  [
+   "h3",
+   "3. Traitez tout depuis un écran"
+  ],
+  [
+   "h2",
+   "Pensé pour les community managers, les agences et les commerciaux"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "h3",
+   "Dirigeant de PME"
+  ],
+  [
+   "h2",
+   "Ce que deviennent vos e-mails"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h2",
+   "Une messagerie 100 % gratuite, quel que soit votre plan"
+  ],
+  [
+   "h2",
+   "Regrouper ses boîtes mail : vos questions"
+  ],
+  [
+   "h3",
+   "Comment regrouper plusieurs boîtes mail en une seule ?"
+  ],
+  [
+   "h3",
+   "La messagerie Stacbase est-elle vraiment gratuite ?"
+  ],
+  [
+   "h3",
+   "Peut-on regrouper Gmail et Outlook ?"
+  ],
+  [
+   "h3",
+   "Comment partager une boîte mail avec son équipe ?"
+  ],
+  [
+   "h3",
+   "Mes e-mails restent-ils dans Gmail ou Outlook ?"
+  ],
+  [
+   "h2",
+   "Regroupez vos boîtes mail aujourd’hui, gratuitement."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Synchronisation dans les deux sens"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › CollabHub › Messagerie"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Regroupez toutes vos boîtes mail dans un seul espace, gratuitement"
+  ],
+  [
+   "p",
+   "Gmail, Outlook, adresses pro : connectez toutes vos boîtes mail et traitez-les depuis un seul écran. Plus un onglet à ouvrir par compte, et chaque correspondant rejoint votre CRM."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "100 % gratuit, dans tous les plans · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/inbox), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Un onglet par boîte mail",
+    "Jongler entre les comptes",
+    "Copier-coller vers le CRM"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Toutes vos boîtes mail, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’une messagerie unifiée ?"
+  ],
+  [
+   "p",
+   "Une messagerie unifiée regroupe plusieurs boîtes mail, Gmail, Outlook ou adresses professionnelles, dans une seule boîte de réception. Vous lisez, répondez et classez tous vos e-mails sans passer d’un compte à l’autre."
+  ],
+  [
+   "p",
+   "Pour un community manager, un freelance ou une agence qui gère plusieurs adresses, c’est la fin des dix onglets ouverts et des messages oubliés dans une boîte qu’on ne consulte plus. Toute l’équipe voit qui a répondu et ce qui attend."
+  ],
+  [
+   "p",
+   "Chez Stacbase, la messagerie est 100 % gratuite, dans tous les plans : lire ses propres e-mails ne devrait rien coûter. Chaque correspondant rejoint automatiquement le CRM, lui aussi gratuit."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Regroupez. Gmail, Outlook et adresses pro au même endroit"
+  ],
+  [
+   "p",
+   "Une seule boîte de réception pour tous vos comptes."
+  ],
+  [
+   "h2",
+   "Répondez. Sans changer d’onglet ni de compte"
+  ],
+  [
+   "p",
+   "Toute l’équipe voit qui a répondu et ce qui attend."
+  ],
+  [
+   "h2",
+   "Classez. Chaque e-mail rattaché à la fiche du contact"
+  ],
+  [
+   "p",
+   "Le CRM se remplit à partir de vos échanges."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Toutes vos boîtes, vos contacts et vos deals sur un même écran"
+  ],
+  [
+   "p",
+   "Passez de la boîte commerciale à votre Gmail en un clic, puis transformez une demande de tarif en contact, en deal et en facture."
+  ],
+  [
+   "small",
+   "Onglets : Toutes les boîtes · Non lus · Classés — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment regrouper ses boîtes mail en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Connectez une première boîte"
+  ],
+  [
+   "p",
+   "Gmail ou Outlook, en vous connectant à votre compte. (environ 2 minutes)"
+  ],
+  [
+   "h3",
+   "2. Ajoutez vos autres adresses"
+  ],
+  [
+   "p",
+   "Perso, pro ou partagées : toutes au même endroit. (environ 2 minutes par boîte)"
+  ],
+  [
+   "h3",
+   "3. Traitez tout depuis un écran"
+  ],
+  [
+   "p",
+   "Répondez, classez, reliez au CRM. (tout de suite)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les community managers, les agences et les commerciaux"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "Les boîtes de chaque client, sans dix onglets ouverts."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Toutes les adresses clients regroupées et partagées."
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "p",
+   "Les demandes de devis suivies jusqu’à la vente."
+  ],
+  [
+   "h3",
+   "Dirigeant de PME"
+  ],
+  [
+   "p",
+   "Une vue claire de ce qui attend une réponse."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Ce que deviennent vos e-mails"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Chaque correspondant devient un contact. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "Les conversations WhatsApp à côté des e-mails. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-business-equipe"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "La facture envoyée depuis le fil du client. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Une messagerie 100 % gratuite, quel que soit votre plan"
+  ],
+  [
+   "p",
+   "Regrouper vos boîtes mail ne vous coûtera jamais rien : la messagerie est gratuite dans tous les plans, comme le CRM. Le bouquet à 20 $ ajoute l’équipe et les 24 autres outils."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · Messagerie gratuite, pour toujours · Gmail, Outlook et adresses pro · Lien avec le CRM gratuit · Bouton : Regrouper mes boîtes mail"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes sur les mêmes boîtes · Des parts de Stacbase : vous devenez copropriétaire · Vos boîtes partagées avec toute l’équipe · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec la messagerie gratuite, 24 autres outils inclus",
+    "current": "inbox",
+    "hub": "collab",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Regrouper ses boîtes mail : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Comment regrouper plusieurs boîtes mail en une seule ?",
+    "Connectez chaque adresse à Stacbase, Gmail, Outlook ou adresse professionnelle : tous vos e-mails arrivent dans une seule boîte de réception, sans onglet supplémentaire."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "La messagerie Stacbase est-elle vraiment gratuite ?",
+    "Oui, à 100 %, dans tous les plans, Free compris. Vous ne payez que si vous voulez le bouquet des 25 outils pour votre équipe."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on regrouper Gmail et Outlook ?",
+    "Oui, les deux, et vous gardez vos adresses habituelles."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment partager une boîte mail avec son équipe ?",
+    "Connectez l’adresse une fois : chaque collègue la traite depuis son compte, sans se passer le mot de passe."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Mes e-mails restent-ils dans Gmail ou Outlook ?",
+    "[À CONFIRMER] Synchronisation dans les deux sens."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Regroupez vos boîtes mail aujourd’hui, gratuitement."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

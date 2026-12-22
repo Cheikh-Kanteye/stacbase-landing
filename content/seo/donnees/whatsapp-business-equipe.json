@@ -1,0 +1,502 @@
+{
+ "name": "WhatsApp",
+ "url": "/fr/fonctionnalites/whatsapp-business-equipe",
+ "title": "WhatsApp Business partagé pour toute l’équipe | Stacbase",
+ "meta": "Toute l’équipe répond aux clients depuis un seul numéro WhatsApp : boîte partagée, assignation, historique relié au CRM. Dès 5 $ par mois avec Solo.",
+ "kw": [
+  {
+   "q": "WhatsApp Business plusieurs utilisateurs",
+   "r": "Principal",
+   "w": "URL, title, H1, H3 FAQ"
+  },
+  {
+   "q": "boîte WhatsApp partagée",
+   "r": "Secondaire",
+   "w": "H2 définition"
+  },
+  {
+   "q": "WhatsApp CRM",
+   "r": "Secondaire",
+   "w": "Modules, H3 FAQ"
+  },
+  {
+   "q": "WhatsApp Business API",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "service client WhatsApp",
+   "r": "Secondaire",
+   "w": "Rôles, définition"
+  }
+ ],
+ "lex": [
+  "WhatsApp Business",
+  "numéro professionnel",
+  "boîte partagée",
+  "plusieurs utilisateurs",
+  "assignation",
+  "service client",
+  "conversation",
+  "historique",
+  "fiche contact",
+  "CRM",
+  "API WhatsApp",
+  "temps de réponse",
+  "commande",
+  "devis"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "WhatsApp Business partagé : toute l’équipe répond depuis un seul numéro"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’une boîte WhatsApp partagée ?"
+  ],
+  [
+   "h2",
+   "Répondez. Toute l’équipe sur le même numéro"
+  ],
+  [
+   "h2",
+   "Assignez. Un responsable pour chaque conversation"
+  ],
+  [
+   "h2",
+   "Retrouvez. L’historique sur la fiche du contact"
+  ],
+  [
+   "h2",
+   "Conversations, assignations et fiches clients sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment partager un numéro WhatsApp avec son équipe en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Connectez votre numéro"
+  ],
+  [
+   "h3",
+   "2. Invitez l’équipe"
+  ],
+  [
+   "h3",
+   "3. Assignez les conversations"
+  ],
+  [
+   "h2",
+   "Pensé pour le service client, les commerciaux et les agences"
+  ],
+  [
+   "h3",
+   "Service client"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Commerçant"
+  ],
+  [
+   "h2",
+   "Ce que deviennent vos conversations"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h2",
+   "WhatsApp partagé, dès 5 $ par mois"
+  ],
+  [
+   "h2",
+   "WhatsApp pour les entreprises : vos questions"
+  ],
+  [
+   "h3",
+   "Peut-on utiliser WhatsApp Business à plusieurs ?"
+  ],
+  [
+   "h3",
+   "Quelle différence entre l’application WhatsApp Business et l’API ?"
+  ],
+  [
+   "h3",
+   "Peut-on garder son numéro WhatsApp actuel ?"
+  ],
+  [
+   "h3",
+   "Les conversations sont-elles reliées au CRM ?"
+  ],
+  [
+   "h3",
+   "Combien de numéros WhatsApp peut-on connecter ?"
+  ],
+  [
+   "h2",
+   "Connectez votre numéro WhatsApp aujourd’hui."
+  ]
+ ],
+ "tbc": [
+  "[À VÉRIFIER : limite d’appareils de l’application]",
+  "[À CONFIRMER] Conditions de migration d’un numéro WhatsApp existant"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › CollabHub › WhatsApp"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "WhatsApp Business partagé : toute l’équipe répond depuis un seul numéro"
+  ],
+  [
+   "p",
+   "Les conversations WhatsApp de vos clients arrivent dans une boîte commune : chacun répond, assigne et retrouve l’historique sur la fiche du contact."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Dès 5 $/mois avec Solo · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/whatsapp), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Un téléphone partagé au bureau",
+    "WhatsApp Web sur un seul poste",
+    "Captures d’écran transférées"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos conversations WhatsApp, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’une boîte WhatsApp partagée ?"
+  ],
+  [
+   "p",
+   "Une boîte WhatsApp partagée permet à plusieurs personnes de répondre aux clients depuis le même numéro professionnel, chacune sur son ordinateur, sans se passer un téléphone."
+  ],
+  [
+   "p",
+   "Pour un commerce ou une agence, c’est la fin des messages oubliés : chaque conversation a un responsable, un statut et un historique. En Afrique de l’Ouest, où WhatsApp porte une grande partie des échanges commerciaux, c’est souvent le premier outil du service client."
+  ],
+  [
+   "p",
+   "Dans Stacbase, chaque conversation se rattache à la fiche du contact dans le CRM, à côté de ses devis, de ses factures et des campagnes qui l’ont amené."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Répondez. Toute l’équipe sur le même numéro"
+  ],
+  [
+   "p",
+   "Chacun répond depuis son poste, sans téléphone partagé."
+  ],
+  [
+   "h2",
+   "Assignez. Un responsable pour chaque conversation"
+  ],
+  [
+   "p",
+   "Plus de client oublié ni de double réponse."
+  ],
+  [
+   "h2",
+   "Retrouvez. L’historique sur la fiche du contact"
+  ],
+  [
+   "p",
+   "Messages, devis et factures au même endroit."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Conversations, assignations et fiches clients sur un même écran"
+  ],
+  [
+   "p",
+   "Une conversation peut devenir un deal dans le CRM, puis une facture, sans quitter Stacbase."
+  ],
+  [
+   "small",
+   "Onglets : Conversations · Assignées à moi · Résolues — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment partager un numéro WhatsApp avec son équipe en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Connectez votre numéro"
+  ],
+  [
+   "p",
+   "Le numéro WhatsApp Business de l’entreprise. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Invitez l’équipe"
+  ],
+  [
+   "p",
+   "Chaque collègue répond depuis son compte Stacbase. (environ 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Assignez les conversations"
+  ],
+  [
+   "p",
+   "Un responsable par client, visible par tous. (quelques secondes)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour le service client, les commerciaux et les agences"
+  ],
+  [
+   "h3",
+   "Service client"
+  ],
+  [
+   "p",
+   "Toutes les demandes au même endroit, sans oubli."
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "p",
+   "Les prospects WhatsApp suivis jusqu’au devis."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Le numéro de chaque client, géré par l’équipe."
+  ],
+  [
+   "h3",
+   "Commerçant"
+  ],
+  [
+   "p",
+   "Les commandes reçues pendant que vous êtes en boutique."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Ce que deviennent vos conversations"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Chaque conversation se rattache à la fiche du contact. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "p",
+   "Écrivez à toute votre liste avec un modèle validé. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-en-masse"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Le devis accepté devient une facture. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "WhatsApp partagé, dès 5 $ par mois"
+  ],
+  [
+   "p",
+   "Le numéro WhatsApp est inclus dans les plans payants. En Pro, jusqu’à 5 personnes répondent sur 3 numéros."
+  ],
+  [
+   "card",
+   "Solo — 5 $ /mois · 1 numéro WhatsApp, 2 500 messages · Conversations et historique · Lien avec le CRM · Bouton : Choisir Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes, 3 numéros WhatsApp · Des parts de Stacbase : vous devenez copropriétaire · 10 000 messages WhatsApp · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Large à 150 $/mois avec 10 numéros WhatsApp. Le CRM reste gratuit dans tous les plans. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec WhatsApp, 24 autres outils inclus",
+    "current": "whatsapp",
+    "hub": "collab",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "WhatsApp pour les entreprises : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Peut-on utiliser WhatsApp Business à plusieurs ?",
+    "L’application seule se limite à quelques appareils. Avec Stacbase, toute l’équipe répond depuis le même numéro, chacun sur son ordinateur. [À VÉRIFIER : limite d’appareils de l’application]"
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle différence entre l’application WhatsApp Business et l’API ?",
+    "L’application convient à un petit commerce. La plateforme API, utilisée par Stacbase, permet les boîtes partagées, les diffusions et le lien avec un CRM."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on garder son numéro WhatsApp actuel ?",
+    "[À CONFIRMER] Conditions de migration d’un numéro WhatsApp existant."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Les conversations sont-elles reliées au CRM ?",
+    "Oui. Chaque conversation s’ajoute à la fiche du contact, avec ses devis et ses factures."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien de numéros WhatsApp peut-on connecter ?",
+    "1 numéro en Solo, 3 en Pro et 10 en Large."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Connectez votre numéro WhatsApp aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

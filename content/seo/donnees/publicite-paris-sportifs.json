@@ -1,0 +1,505 @@
+{
+ "name": "Paris sportifs",
+ "url": "/fr/fonctionnalites/publicite-paris-sportifs",
+ "title": "Publicité paris sportifs sans exclusion | Stacbase",
+ "meta": "Opérateur de paris agréé ? Diffusez votre publicité display sans exclusion : transmettez votre agrément, lancez vos campagnes et suivez-les dans Stacbase.",
+ "kw": [
+  {
+   "q": "publicité paris sportifs",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "régie publicitaire bookmaker",
+   "r": "Secondaire",
+   "w": "Lead, rôles"
+  },
+  {
+   "q": "publicité jeux d’argent",
+   "r": "Secondaire",
+   "w": "Définition, H3 FAQ"
+  },
+  {
+   "q": "annonce paris sportifs refusée",
+   "r": "Question",
+   "w": "H3 FAQ, remplace"
+  },
+  {
+   "q": "sports betting advertising",
+   "r": "Variante EN",
+   "w": "Page anglaise existante (hreflang)"
+  }
+ ],
+ "lex": [
+  "paris sportifs",
+  "opérateur agréé",
+  "bookmaker",
+  "agrément",
+  "licence",
+  "autorité des jeux",
+  "publicité display",
+  "bannière",
+  "régie publicitaire",
+  "exclusion",
+  "jeux d’argent",
+  "jeu responsable",
+  "impressions",
+  "calendrier sportif",
+  "conformité"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Diffusez la publicité de vos paris sportifs, sans exclusion"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la publicité display pour les paris sportifs ?"
+  ],
+  [
+   "h2",
+   "Transmettez. Votre agrément, une seule fois"
+  ],
+  [
+   "h2",
+   "Diffusez. Vos bannières display, sans exclusion de catégorie"
+  ],
+  [
+   "h2",
+   "Mesurez. Impressions et budget, match par match"
+  ],
+  [
+   "h2",
+   "Agrément, campagnes et résultats sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment lancer une publicité de paris sportifs en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Transmettez votre agrément"
+  ],
+  [
+   "h3",
+   "2. Créez la campagne"
+  ],
+  [
+   "h3",
+   "3. Fixez un budget"
+  ],
+  [
+   "h2",
+   "Pensé pour les opérateurs de paris agréés et leurs agences"
+  ],
+  [
+   "h3",
+   "Bookmaker agréé"
+  ],
+  [
+   "h3",
+   "Plateforme de paris en ligne"
+  ],
+  [
+   "h3",
+   "Responsable acquisition"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h2",
+   "Avec vos autres canaux d’acquisition"
+  ],
+  [
+   "h3",
+   "Google Display"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "h3",
+   "Calendrier éditorial"
+  ],
+  [
+   "h2",
+   "La publicité paris sportifs, sur simple agrément"
+  ],
+  [
+   "h2",
+   "Publicité paris sportifs : vos questions"
+  ],
+  [
+   "h3",
+   "Peut-on faire de la publicité pour des paris sportifs ?"
+  ],
+  [
+   "h3",
+   "Pourquoi mes annonces de paris sont-elles refusées ?"
+  ],
+  [
+   "h3",
+   "Quel agrément faut-il fournir ?"
+  ],
+  [
+   "h3",
+   "Combien coûte une campagne de publicité de paris ?"
+  ],
+  [
+   "h3",
+   "Dans quels pays peut-on diffuser ?"
+  ],
+  [
+   "h2",
+   "Transmettez votre agrément, diffusez au prochain grand match."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Plan requis",
+  "[À CONFIRMER] Autorités acceptées et délai de validation",
+  "[À CONFIRMER] Mode de facturation de la régie",
+  "[À VÉRIFIER] Pays couverts et règles locales sur la publicité des jeux"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Publicité › Paris sportifs"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Diffusez la publicité de vos paris sportifs, sans exclusion"
+  ],
+  [
+   "p",
+   "Opérateur ou bookmaker agréé ? Les grandes régies restreignent souvent vos annonces. Avec Stacbase, transmettez votre agrément et diffusez vos campagnes display sans exclusion."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Sur présentation de votre agrément · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/ads/paris-sportifs), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Annonces refusées par les régies",
+    "Exclusions de catégorie",
+    "Négociation site par site"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos campagnes de paris sportifs, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la publicité display pour les paris sportifs ?"
+  ],
+  [
+   "p",
+   "La publicité display pour les paris sportifs regroupe les bannières et visuels qu’un opérateur de paris diffuse sur des sites, des applications et des médias pour faire connaître sa marque, ses cotes et ses offres."
+  ],
+  [
+   "p",
+   "Les jeux d’argent font partie des catégories les plus encadrées : beaucoup de régies les excluent ou les limitent fortement, même pour des opérateurs en règle. Résultat, les bookmakers agréés peinent à diffuser à grande échelle."
+  ],
+  [
+   "p",
+   "Avec Stacbase, la diffusion display est possible sans exclusion, à une seule condition : transmettre votre agrément. Une fois validé, vous lancez vos campagnes et les suivez à côté de vos campagnes Meta et Google, dans le respect des règles locales sur la publicité des jeux."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Transmettez. Votre agrément, une seule fois"
+  ],
+  [
+   "p",
+   "C’est la seule condition pour diffuser sans exclusion."
+  ],
+  [
+   "h2",
+   "Diffusez. Vos bannières display, sans exclusion de catégorie"
+  ],
+  [
+   "p",
+   "Autour des grands matchs, quand vos parieurs sont là."
+  ],
+  [
+   "h2",
+   "Mesurez. Impressions et budget, match par match"
+  ],
+  [
+   "p",
+   "Comparez avec vos autres canaux d’acquisition."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Agrément, campagnes et résultats sur un même écran"
+  ],
+  [
+   "p",
+   "Votre agrément validé, vos campagnes calées sur le calendrier sportif et vos résultats suivis au même endroit."
+  ],
+  [
+   "small",
+   "Onglets : Campagnes · Calendrier sportif · Agrément — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment lancer une publicité de paris sportifs en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Transmettez votre agrément"
+  ],
+  [
+   "p",
+   "La licence délivrée par l’autorité des jeux de votre pays. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Créez la campagne"
+  ],
+  [
+   "p",
+   "Bannières, message et dates des matchs visés. (environ 10 minutes)"
+  ],
+  [
+   "h3",
+   "3. Fixez un budget"
+  ],
+  [
+   "p",
+   "Par jour ou pour toute la campagne. (environ 1 minute)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les opérateurs de paris agréés et leurs agences"
+  ],
+  [
+   "h3",
+   "Bookmaker agréé"
+  ],
+  [
+   "p",
+   "Une diffusion display sans exclusion."
+  ],
+  [
+   "h3",
+   "Plateforme de paris en ligne"
+  ],
+  [
+   "p",
+   "Des inscriptions autour de chaque grand match."
+  ],
+  [
+   "h3",
+   "Responsable acquisition"
+  ],
+  [
+   "p",
+   "Le coût de chaque campagne suivi match par match."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Les campagnes de ses clients opérateurs au même endroit."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Avec vos autres canaux d’acquisition"
+  ],
+  [
+   "h3",
+   "Google Display"
+  ],
+  [
+   "p",
+   "Comparez avec vos campagnes display Google. → lien « Découvrir » vers /fr/fonctionnalites/publicite-google-display"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "p",
+   "Vos autres campagnes, au même endroit. → lien « Découvrir » vers /fr/fonctionnalites/publicite-facebook-instagram"
+  ],
+  [
+   "h3",
+   "Calendrier éditorial"
+  ],
+  [
+   "p",
+   "Vos campagnes calées sur le calendrier sportif. → lien « Découvrir » vers /fr/fonctionnalites/calendrier-editorial"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "La publicité paris sportifs, sur simple agrément"
+  ],
+  [
+   "p",
+   "Créez votre compte, transmettez votre agrément et activez la régie depuis Stacbase. [À CONFIRMER] Plan requis. Le budget publicitaire s’ajoute à l’abonnement."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · Compte créé, agrément transmis · CRM gratuit · Campagnes Google et Meta · Bouton : Transmettre mon agrément"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes, 15 comptes connectés · Des parts de Stacbase : vous devenez copropriétaire · Toutes les régies réunies · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec la publicité paris sportifs, 24 autres outils inclus",
+    "current": "paris",
+    "hub": "pub",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Publicité paris sportifs : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Peut-on faire de la publicité pour des paris sportifs ?",
+    "Oui, si vous êtes un opérateur agréé. Avec Stacbase, la publicité display est possible sans exclusion, dès que vous avez transmis votre agrément."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Pourquoi mes annonces de paris sont-elles refusées ?",
+    "Les jeux d’argent sont une catégorie très encadrée : de nombreuses régies les excluent ou exigent des autorisations difficiles à obtenir. Stacbase ne vous demande qu’une chose, votre agrément."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quel agrément faut-il fournir ?",
+    "La licence ou l’autorisation délivrée par l’autorité des jeux de votre pays. [À CONFIRMER] Autorités acceptées et délai de validation."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte une campagne de publicité de paris ?",
+    "Vous fixez votre budget, par jour ou pour toute la campagne. [À CONFIRMER] Mode de facturation de la régie."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Dans quels pays peut-on diffuser ?",
+    "[À VÉRIFIER] Pays couverts et règles locales sur la publicité des jeux."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Transmettez votre agrément, diffusez au prochain grand match."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

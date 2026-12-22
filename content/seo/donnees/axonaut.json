@@ -1,0 +1,555 @@
+{
+ "name": "Alternative à Axonaut",
+ "url": "/fr/alternatives/axonaut",
+ "title": "Alternative à Axonaut avec CRM et marketing | Stacbase",
+ "meta": "Stacbase ou Axonaut : CRM gratuit, factures, pubs, WhatsApp et e-mailing pour 20 $ par mois et 5 personnes, au lieu de 94,95 € HT minimum chez Axonaut.",
+ "kw": [
+  {
+   "q": "alternative à Axonaut",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 contexte"
+  },
+  {
+   "q": "prix Axonaut",
+   "r": "Question",
+   "w": "H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "CRM et facturation",
+   "r": "Secondaire",
+   "w": "Lead, modules"
+  },
+  {
+   "q": "logiciel de gestion tout-en-un",
+   "r": "Secondaire",
+   "w": "H2 contexte"
+  },
+  {
+   "q": "Stacbase vs Axonaut",
+   "r": "Secondaire",
+   "w": "H2 comparatif"
+  }
+ ],
+ "lex": [
+  "alternative à Axonaut",
+  "CRM",
+  "devis",
+  "facture",
+  "signature électronique",
+  "facturation électronique",
+  "trésorerie",
+  "TPE",
+  "indépendant",
+  "prix par utilisateur",
+  "WhatsApp",
+  "publicité",
+  "tout-en-un",
+  "copropriété"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "L’alternative à Axonaut qui ajoute le marketing au CRM et aux factures"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "h2",
+   "Axonaut ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à Axonaut ?"
+  ],
+  [
+   "h2",
+   "Stacbase ou Axonaut : le comparatif besoin par besoin"
+  ],
+  [
+   "h2",
+   "Combien coûte Axonaut pour une équipe de 5 personnes ?"
+  ],
+  [
+   "h2",
+   "Ce que Axonaut fait mieux que nous"
+  ],
+  [
+   "h3",
+   "La gestion financière"
+  ],
+  [
+   "h3",
+   "La facturation électronique en France"
+  ],
+  [
+   "h3",
+   "Les stocks"
+  ],
+  [
+   "h2",
+   "Passer de Axonaut à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts et clients"
+  ],
+  [
+   "h3",
+   "2. Importez-les dans Stacbase"
+  ],
+  [
+   "h3",
+   "3. Invitez votre équipe"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent Axonaut"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h3",
+   "E-Sign"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "h2",
+   "Axonaut et ses alternatives : vos questions"
+  ],
+  [
+   "h3",
+   "Combien coûte Axonaut ?"
+  ],
+  [
+   "h3",
+   "Quelle est la meilleure alternative à Axonaut ?"
+  ],
+  [
+   "h3",
+   "Stacbase fait-il la comptabilité ?"
+  ],
+  [
+   "h3",
+   "Peut-on importer ses clients Axonaut ?"
+  ],
+  [
+   "h3",
+   "Qu’est-ce que la copropriété Stacbase ?"
+  ],
+  [
+   "h2",
+   "Faites votre prochaine facture, et trouvez le client suivant, avec Stacbase."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Comparatifs › Axonaut"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "L’alternative à Axonaut qui ajoute le marketing au CRM et aux factures"
+  ],
+  [
+   "p",
+   "Axonaut réunit CRM, devis et factures. Stacbase garde le CRM gratuit, fait les factures et la signature, et y ajoute les pubs, WhatsApp et les réseaux sociaux, pour 20 $ par mois et 5 personnes."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir le comparatif"
+  ],
+  [
+   "small",
+   "Copropriétaire de Stacbase dès Pro · Comparatif mis à jour le 9 décembre 2026"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "small",
+   "Choisissez Stacbase si…"
+  ],
+  [
+   "list",
+   [
+    "vous voulez trouver des clients, pas seulement les facturer ;",
+    "vous voulez WhatsApp et les pubs au même endroit que vos factures ;",
+    "vous travaillez à 5 personnes pour 20 $ ;",
+    "vous voulez posséder une part de votre outil."
+   ]
+  ],
+  [
+   "small",
+   "Choisissez Axonaut si…"
+  ],
+  [
+   "list",
+   [
+    "vous avez besoin de la comptabilité et de la trésorerie ;",
+    "vous êtes en France et voulez une plateforme de facturation électronique agréée ;",
+    "vous gérez des stocks et des dépenses."
+   ]
+  ],
+  [
+   "section",
+   "Trois différences"
+  ],
+  [
+   "h2",
+   "Axonaut ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "list",
+   [
+    "Use. 25 outils — Axonaut couvre 5 de nos 10 besoins. Axonaut est fort sur la gestion. Les réseaux sociaux, les pubs et WhatsApp n’en font pas partie.",
+    "Pay. 5× plus cher au minimum pour une équipe de 5 — Axonaut, au prix le plus bas : 34,99 € HT par mois avec un engagement de 3 ans, puis 14,99 € HT par utilisateur, soit 94,95 € HT pour 5 personnes. Stacbase Pro : 20 $, sans engagement.",
+    "Co-own. 0 part chez Axonaut, des parts chez Stacbase — Vos abonnements font grandir la valeur d’Axonaut, sans que vous n’en déteniez rien. Chez Stacbase, les membres Pro et Large reçoivent des parts : la plateforme grandit avec ses utilisateurs."
+   ]
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Le CRM, les factures, les pubs et WhatsApp dans un seul espace.",
+    "Pay. 25 outils pour 20 $ par mois et pour 5 personnes, soit 0,80 $ par outil.",
+    "Co-own. Axonaut vous loue un logiciel. Stacbase vous en donne une part : ses membres Pro et Large en sont copropriétaires."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Contexte"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à Axonaut ?"
+  ],
+  [
+   "p",
+   "Axonaut est un logiciel de gestion français tout-en-un : CRM, devis, factures, dépenses et trésorerie, apprécié des TPE et des indépendants."
+  ],
+  [
+   "p",
+   "Les entreprises cherchent une alternative quand elles veulent aussi trouver des clients : publier sur les réseaux, lancer des pubs, écrire sur WhatsApp. Et quand le prix grimpe avec chaque utilisateur."
+  ],
+  [
+   "p",
+   "Stacbase garde le CRM gratuit, fait les devis, les factures et la signature, et y ajoute les pubs, WhatsApp et la publication de posts, pour 20 $ par mois et 5 personnes. Et ses membres Pro et Large en deviennent copropriétaires."
+  ],
+  [
+   "section",
+   "Comparatif"
+  ],
+  [
+   "h2",
+   "Stacbase ou Axonaut : le comparatif besoin par besoin"
+  ],
+  [
+   "table",
+   [
+    [
+     "Besoin",
+     "Stacbase",
+     "Axonaut"
+    ],
+    [
+     "CRM",
+     "✓ Gratuit dans tous les plans",
+     "✓ CRM inclus"
+    ],
+    [
+     "Publication de posts sur les réseaux",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "Publicités Facebook, Instagram et Google",
+     "✓ Inclus, sans compte Google Ads",
+     "✕ Absent"
+    ],
+    [
+     "E-mailing et newsletters",
+     "✓ Inclus",
+     "✓ Campagnes e-mail"
+    ],
+    [
+     "WhatsApp pour l’équipe",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "WhatsApp en masse",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "Devis et factures",
+     "✓ Inclus",
+     "✓ Son point fort"
+    ],
+    [
+     "Signature électronique",
+     "✓ Incluse, certifiée XDOCAUT",
+     "✓ Signature des devis"
+    ],
+    [
+     "Tâches et notes",
+     "✓ Gratuites",
+     "✓ Tâches et notes"
+    ],
+    [
+     "Chat d’équipe et messagerie unifiée",
+     "✓ Gratuits, utilisateurs illimités",
+     "✕ Absent"
+    ],
+    [
+     "Besoins couverts dans l’offre",
+     "10 / 10",
+     "5 / 10"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "✓ inclus · ± en option, dans une offre supérieure ou une autre application payante · ✕ absent. Axonaut est une marque de Axonaut SAS. Stacbase n’est pas affilié à Axonaut. Fonctions et prix relevés sur les pages publiques de l’éditeur le 9 décembre 2026."
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Combien coûte Axonaut pour une équipe de 5 personnes ?"
+  ],
+  [
+   "p",
+   "Même à son prix le plus bas, avec 3 ans d’engagement, Axonaut coûte près de 5 fois Stacbase Pro, qui inclut 25 outils sans engagement."
+  ],
+  [
+   "table",
+   [
+    [
+     "Offre",
+     "Prix public au 9 décembre 2026",
+     "Pour 5 personnes, par mois",
+     "Écart"
+    ],
+    [
+     "Stacbase Pro · 25 outils",
+     "20 $ par mois pour 5 personnes",
+     "20 $",
+     "Référence"
+    ],
+    [
+     "Axonaut, engagement 3 ans (prix le plus bas)",
+     "34,99 € HT par mois, puis 14,99 € HT par utilisateur",
+     "94,95 € HT",
+     "près de 5 fois plus cher, au minimum"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "Prix publics hors taxes, en paiement mensuel, relevés le 9 décembre 2026 sur les pages publiques des éditeurs. Promotions temporaires non prises en compte."
+  ],
+  [
+   "section",
+   "En toute honnêteté"
+  ],
+  [
+   "h2",
+   "Ce que Axonaut fait mieux que nous"
+  ],
+  [
+   "p",
+   "Un comparatif qui ne reconnaît rien à l’autre ne vaut rien. Voici où Axonaut garde l’avantage."
+  ],
+  [
+   "h3",
+   "La gestion financière"
+  ],
+  [
+   "p",
+   "Trésorerie, rapprochement bancaire et dépenses : Axonaut va plus loin que nous."
+  ],
+  [
+   "h3",
+   "La facturation électronique en France"
+  ],
+  [
+   "p",
+   "Axonaut est présenté comme plateforme agréée pour la réforme française de la facturation électronique."
+  ],
+  [
+   "h3",
+   "Les stocks"
+  ],
+  [
+   "p",
+   "La gestion des stocks et des achats."
+  ],
+  [
+   "section",
+   "Changer d’outil"
+  ],
+  [
+   "h2",
+   "Passer de Axonaut à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts et clients"
+  ],
+  [
+   "p",
+   "Depuis Axonaut, au format CSV. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Importez-les dans Stacbase"
+  ],
+  [
+   "p",
+   "Associez les colonnes une fois. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Invitez votre équipe"
+  ],
+  [
+   "p",
+   "Jusqu’à 5 personnes en Pro, sans payer chaque siège. (quelques secondes)"
+  ],
+  [
+   "section",
+   "À découvrir"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent Axonaut"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Devis et factures reliés au CRM. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "h3",
+   "E-Sign"
+  ],
+  [
+   "p",
+   "La signature électronique certifiée XDOCAUT. → lien « Découvrir » vers /fr/fonctionnalites/signature-electronique"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "p",
+   "Trouvez les prochains clients à facturer. → lien « Découvrir » vers /fr/fonctionnalites/publicite-facebook-instagram"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Les 25 outils qui remplacent Axonaut, pour 20 $",
+    "current": "",
+    "hub": "outils"
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Axonaut et ses alternatives : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte Axonaut ?",
+    "Au prix le plus bas relevé le 9 décembre 2026 : 34,99 € HT par mois avec un engagement de 3 ans, puis 14,99 € HT par utilisateur supplémentaire. Sans engagement, le prix est plus élevé."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle est la meilleure alternative à Axonaut ?",
+    "Si vous voulez aussi trouver des clients, Stacbase : CRM gratuit, factures, signature, pubs et WhatsApp pour 20 $ par mois."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Stacbase fait-il la comptabilité ?",
+    "Non : Stacbase fait les devis, les factures et la signature, pas la comptabilité ni la trésorerie."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on importer ses clients Axonaut ?",
+    "Oui : exportez-les en CSV depuis Axonaut, puis importez-les dans le CRM Stacbase."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Qu’est-ce que la copropriété Stacbase ?",
+    "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Faites votre prochaine facture, et trouvez le client suivant, avec Stacbase."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25 outils pour 20 $ · Parts de copropriété en Pro"
+  ]
+ ]
+}

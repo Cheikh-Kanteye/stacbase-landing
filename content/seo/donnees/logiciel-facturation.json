@@ -1,0 +1,504 @@
+{
+ "name": "Factures",
+ "url": "/fr/fonctionnalites/logiciel-facturation",
+ "title": "Logiciel de facturation gratuit relié au CRM | Stacbase",
+ "meta": "Créez une facture à partir d’un deal, envoyez-la par e-mail et suivez les paiements. 5 factures gratuites par mois, illimitées dès 5 $ avec Solo.",
+ "kw": [
+  {
+   "q": "logiciel de facturation gratuit",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 tarifs"
+  },
+  {
+   "q": "comment faire une facture",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "mentions obligatoires facture",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "suivi des factures impayées",
+   "r": "Question",
+   "w": "H3 FAQ, verbe « Encaissez »"
+  },
+  {
+   "q": "facturation freelance",
+   "r": "Secondaire",
+   "w": "Rôles"
+  }
+ ],
+ "lex": [
+  "logiciel de facturation",
+  "facture",
+  "devis",
+  "numéro de facture",
+  "mentions obligatoires",
+  "échéance",
+  "impayé",
+  "relance",
+  "paiement",
+  "client",
+  "deal",
+  "TVA",
+  "FCFA",
+  "freelance",
+  "PME",
+  "trésorerie"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Un logiciel de facturation relié à vos clients et à vos ventes"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un logiciel de facturation ?"
+  ],
+  [
+   "h2",
+   "Créez. Une facture à partir d’un deal gagné"
+  ],
+  [
+   "h2",
+   "Envoyez. Une facture par e-mail, en un clic"
+  ],
+  [
+   "h2",
+   "Encaissez. Le suivi des factures payées et en retard"
+  ],
+  [
+   "h2",
+   "Factures, clients et paiements sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment faire une facture en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Renseignez vos informations"
+  ],
+  [
+   "h3",
+   "2. Créez la facture"
+  ],
+  [
+   "h3",
+   "3. Envoyez-la au client"
+  ],
+  [
+   "h2",
+   "Pensé pour les freelances, les agences et les PME"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "PME"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "h2",
+   "Avant et après la facture"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "E-Sign"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h2",
+   "Un logiciel de facturation gratuit jusqu’à 5 factures par mois"
+  ],
+  [
+   "h2",
+   "Facturation : vos questions"
+  ],
+  [
+   "h3",
+   "Quel logiciel de facturation gratuit choisir ?"
+  ],
+  [
+   "h3",
+   "Comment faire une facture ?"
+  ],
+  [
+   "h3",
+   "Quelles sont les mentions obligatoires sur une facture ?"
+  ],
+  [
+   "h3",
+   "Peut-on facturer en FCFA ?"
+  ],
+  [
+   "h3",
+   "Comment suivre les factures impayées ?"
+  ],
+  [
+   "h2",
+   "Envoyez votre première facture aujourd’hui."
+  ]
+ ],
+ "tbc": [
+  "[À VÉRIFIER : mentions en France, au Sénégal et en Côte d’Ivoire]",
+  "[À CONFIRMER] Devises disponibles sur les factures"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Outils › Factures"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Un logiciel de facturation relié à vos clients et à vos ventes"
+  ],
+  [
+   "p",
+   "Créez une facture à partir d’un deal gagné, envoyez-la par e-mail et suivez ce qui est payé, sans ressaisir le client."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "5 factures gratuites par mois · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/invoices), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Modèle de facture Word",
+    "Tableur des paiements",
+    "Logiciel de facturation séparé"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos factures, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un logiciel de facturation ?"
+  ],
+  [
+   "p",
+   "Un logiciel de facturation sert à créer, numéroter, envoyer et suivre les factures d’une entreprise, et à voir ce qui reste à encaisser."
+  ],
+  [
+   "p",
+   "Pour une PME ou un freelance, il évite les erreurs de recopie, les numéros en double et les relances oubliées. Il donne aussi une vue claire de la trésorerie à venir."
+  ],
+  [
+   "p",
+   "Dans Stacbase, la facture part du CRM : un deal gagné devient une facture au nom du bon client, que vous envoyez par e-mail et suivez jusqu’au paiement."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Créez. Une facture à partir d’un deal gagné"
+  ],
+  [
+   "p",
+   "Le client et le montant sont déjà remplis."
+  ],
+  [
+   "h2",
+   "Envoyez. Une facture par e-mail, en un clic"
+  ],
+  [
+   "p",
+   "Le client la reçoit, vous voyez qu’elle est partie."
+  ],
+  [
+   "h2",
+   "Encaissez. Le suivi des factures payées et en retard"
+  ],
+  [
+   "p",
+   "Repérez en un coup d’œil ce qui reste à encaisser."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Factures, clients et paiements sur un même écran"
+  ],
+  [
+   "p",
+   "Chaque facture est rattachée au client et au deal dans le CRM. La signature électronique est juste à côté."
+  ],
+  [
+   "small",
+   "Onglets : Factures · Clients · Paiements — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment faire une facture en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Renseignez vos informations"
+  ],
+  [
+   "p",
+   "Nom, adresse et coordonnées de votre entreprise, une seule fois. (environ 3 minutes)"
+  ],
+  [
+   "h3",
+   "2. Créez la facture"
+  ],
+  [
+   "p",
+   "Partez d’un deal gagné ou d’un client du CRM. (environ 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Envoyez-la au client"
+  ],
+  [
+   "p",
+   "Par e-mail, puis suivez le paiement. (moins d’une minute)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les freelances, les agences et les PME"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Ses factures envoyées sans changer d’outil."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Une facture par client et par projet."
+  ],
+  [
+   "h3",
+   "PME"
+  ],
+  [
+   "p",
+   "Les impayés repérés avant qu’ils s’accumulent."
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "p",
+   "Le deal gagné transformé en facture tout de suite."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Avant et après la facture"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Le client et le deal remplissent la facture. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "E-Sign"
+  ],
+  [
+   "p",
+   "Faites signer le devis avant de facturer. → lien « Découvrir » vers /fr/fonctionnalites/signature-electronique"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "Relancez un client depuis la boîte partagée. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-business-equipe"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Un logiciel de facturation gratuit jusqu’à 5 factures par mois"
+  ],
+  [
+   "p",
+   "Le plan Free couvre vos premières factures. Dès Solo, les factures sont illimitées."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · 5 factures par mois · Factures reliées au CRM · Envoi par e-mail · Bouton : Commencer gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Factures illimitées, jusqu’à 5 personnes · Des parts de Stacbase : vous devenez copropriétaire · Signatures électroniques illimitées · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois avec des factures illimitées, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec les factures, 24 autres outils inclus",
+    "current": "invoices",
+    "hub": "outils",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Facturation : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Quel logiciel de facturation gratuit choisir ?",
+    "Regardez le nombre de factures gratuites et le lien avec vos clients. Stacbase offre 5 factures par mois en plan Free, reliées au CRM, et des factures illimitées dès Solo."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment faire une facture ?",
+    "Indiquez vos coordonnées, celles du client, la date, un numéro unique, le détail des prestations et le montant. Stacbase remplit le client et le montant à partir du deal."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelles sont les mentions obligatoires sur une facture ?",
+    "Elles dépendent du pays. [À VÉRIFIER : mentions en France, au Sénégal et en Côte d’Ivoire]"
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on facturer en FCFA ?",
+    "[À CONFIRMER] Devises disponibles sur les factures."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment suivre les factures impayées ?",
+    "Le statut de chaque facture indique si elle est payée, envoyée ou en retard. Relancez le client depuis sa fiche."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Envoyez votre première facture aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

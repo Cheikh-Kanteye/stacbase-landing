@@ -1,0 +1,561 @@
+{
+ "name": "Alternative à Brevo",
+ "url": "/fr/alternatives/brevo",
+ "title": "Alternative à Brevo avec WhatsApp inclus | Stacbase",
+ "meta": "Stacbase ou Brevo : e-mailing, WhatsApp en masse, CRM gratuit et 22 autres outils pour 20 $ par mois, quand WhatsApp démarre à 499 $ chez Brevo.",
+ "kw": [
+  {
+   "q": "alternative à Brevo",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 contexte"
+  },
+  {
+   "q": "Brevo WhatsApp",
+   "r": "Question",
+   "w": "H3 FAQ, tarifs"
+  },
+  {
+   "q": "prix Brevo",
+   "r": "Question",
+   "w": "H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "e-mailing et WhatsApp",
+   "r": "Secondaire",
+   "w": "Lead, modules"
+  },
+  {
+   "q": "Stacbase vs Brevo",
+   "r": "Secondaire",
+   "w": "H2 comparatif"
+  }
+ ],
+ "lex": [
+  "alternative à Brevo",
+  "Sendinblue",
+  "e-mailing",
+  "newsletter",
+  "WhatsApp en masse",
+  "campagne WhatsApp",
+  "CRM gratuit",
+  "délivrabilité",
+  "automatisation",
+  "SMS",
+  "contacts",
+  "tout-en-un",
+  "copropriété",
+  "Afrique francophone"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "L’alternative à Brevo, avec WhatsApp en masse inclus pour 20 $"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "h2",
+   "Brevo ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à Brevo ?"
+  ],
+  [
+   "h2",
+   "Stacbase ou Brevo : le comparatif besoin par besoin"
+  ],
+  [
+   "h2",
+   "Combien coûte Brevo pour une équipe de 5 personnes ?"
+  ],
+  [
+   "h2",
+   "Ce que Brevo fait mieux que nous"
+  ],
+  [
+   "h3",
+   "Les gros volumes d’e-mails"
+  ],
+  [
+   "h3",
+   "Les automatisations marketing"
+  ],
+  [
+   "h3",
+   "Les SMS"
+  ],
+  [
+   "h2",
+   "Passer de Brevo à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts"
+  ],
+  [
+   "h3",
+   "2. Importez-les dans Stacbase"
+  ],
+  [
+   "h3",
+   "3. Invitez votre équipe"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent Brevo"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h2",
+   "Brevo et ses alternatives : vos questions"
+  ],
+  [
+   "h3",
+   "Brevo propose-t-il WhatsApp ?"
+  ],
+  [
+   "h3",
+   "Quelle est la meilleure alternative à Brevo ?"
+  ],
+  [
+   "h3",
+   "Combien coûte Brevo ?"
+  ],
+  [
+   "h3",
+   "Peut-on importer ses contacts Brevo dans Stacbase ?"
+  ],
+  [
+   "h3",
+   "Qu’est-ce que la copropriété Stacbase ?"
+  ],
+  [
+   "h2",
+   "Envoyez votre première campagne WhatsApp avec Stacbase."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Comparatifs › Brevo"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "L’alternative à Brevo, avec WhatsApp en masse inclus pour 20 $"
+  ],
+  [
+   "p",
+   "Chez Brevo, l’e-mailing démarre petit, mais WhatsApp demande l’offre Professional. Stacbase inclut l’e-mailing, WhatsApp en masse, un CRM gratuit et 22 autres outils pour 20 $ par mois."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir le comparatif"
+  ],
+  [
+   "small",
+   "Copropriétaire de Stacbase dès Pro · Comparatif mis à jour le 9 décembre 2026"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "small",
+   "Choisissez Stacbase si…"
+  ],
+  [
+   "list",
+   [
+    "vous voulez l’e-mailing et WhatsApp en masse sans changer d’offre ;",
+    "vous voulez aussi publier sur les réseaux et faire de la pub ;",
+    "vous travaillez à 5 personnes pour 20 $ ;",
+    "vous voulez posséder une part de votre outil."
+   ]
+  ],
+  [
+   "small",
+   "Choisissez Brevo si…"
+  ],
+  [
+   "list",
+   [
+    "vous envoyez de très gros volumes d’e-mails ;",
+    "vous avez besoin d’automatisations marketing avancées ;",
+    "vous utilisez beaucoup les SMS."
+   ]
+  ],
+  [
+   "section",
+   "Trois différences"
+  ],
+  [
+   "h2",
+   "Brevo ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "list",
+   [
+    "Use. 25 outils — Brevo couvre 3 de nos 10 besoins. Les réseaux sociaux, les factures et la signature n’en font pas partie, et WhatsApp demande une offre bien plus chère.",
+    "Pay. 25× plus cher dès que vous voulez WhatsApp — Chez Brevo, WhatsApp demande l’offre Professional, à partir de 499 $ par mois. Stacbase Pro : 20 $, avec WhatsApp en masse et 24 autres outils.",
+    "Co-own. 0 part chez Brevo, des parts chez Stacbase — Vos abonnements font grandir la valeur de Brevo, sans que vous n’en déteniez rien. Chez Stacbase, les membres Pro et Large reçoivent des parts : la plateforme grandit avec ses utilisateurs."
+   ]
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. L’e-mailing, WhatsApp en masse et le CRM dans un seul espace.",
+    "Pay. 25 outils pour 20 $ par mois et pour 5 personnes, soit 0,80 $ par outil.",
+    "Co-own. Brevo vous loue un logiciel. Stacbase vous en donne une part : ses membres Pro et Large en sont copropriétaires."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Contexte"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à Brevo ?"
+  ],
+  [
+   "p",
+   "Brevo, anciennement Sendinblue, est une référence française de l’e-mailing, avec un CRM de vente gratuit et des automatisations solides."
+  ],
+  [
+   "p",
+   "Les entreprises qui visent l’Afrique francophone se heurtent vite à une limite : WhatsApp, le canal qui y compte le plus, n’arrive qu’avec l’offre Professional. Et les réseaux sociaux, les pubs Google ou les factures restent ailleurs."
+  ],
+  [
+   "p",
+   "Stacbase inclut l’e-mailing, WhatsApp en masse, un CRM gratuit et 22 autres outils pour 20 $ par mois et 5 personnes. Et ses membres Pro et Large en deviennent copropriétaires."
+  ],
+  [
+   "section",
+   "Comparatif"
+  ],
+  [
+   "h2",
+   "Stacbase ou Brevo : le comparatif besoin par besoin"
+  ],
+  [
+   "table",
+   [
+    [
+     "Besoin",
+     "Stacbase",
+     "Brevo"
+    ],
+    [
+     "CRM",
+     "✓ Gratuit dans tous les plans",
+     "✓ CRM de vente gratuit"
+    ],
+    [
+     "Publication de posts sur les réseaux",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "Publicités Facebook, Instagram et Google",
+     "✓ Inclus, sans compte Google Ads",
+     "± Quelques formats, selon l’offre"
+    ],
+    [
+     "E-mailing et newsletters",
+     "✓ Inclus",
+     "✓ Son cœur de métier"
+    ],
+    [
+     "WhatsApp pour l’équipe",
+     "✓ Inclus",
+     "± Offre Professional"
+    ],
+    [
+     "WhatsApp en masse",
+     "✓ Inclus",
+     "± Offre Professional, messages en plus"
+    ],
+    [
+     "Devis et factures",
+     "✓ Inclus",
+     "✕ Absent"
+    ],
+    [
+     "Signature électronique",
+     "✓ Incluse, certifiée XDOCAUT",
+     "✕ Absent"
+    ],
+    [
+     "Tâches et notes",
+     "✓ Gratuites",
+     "✓ Tâches dans le CRM"
+    ],
+    [
+     "Chat d’équipe et messagerie unifiée",
+     "✓ Gratuits, utilisateurs illimités",
+     "± Chat client, pas de chat d’équipe"
+    ],
+    [
+     "Besoins couverts dans l’offre",
+     "10 / 10",
+     "3 / 10"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "✓ inclus · ± en option, dans une offre supérieure ou une autre application payante · ✕ absent. Brevo est une marque de Sendinblue SAS. Stacbase n’est pas affilié à Brevo. Fonctions et prix relevés sur les pages publiques de l’éditeur le 9 décembre 2026."
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Combien coûte Brevo pour une équipe de 5 personnes ?"
+  ],
+  [
+   "p",
+   "Brevo est très abordable pour l’e-mail seul. L’écart se creuse dès que vous ajoutez WhatsApp."
+  ],
+  [
+   "table",
+   [
+    [
+     "Offre",
+     "Prix public au 9 décembre 2026",
+     "Pour 5 personnes, par mois",
+     "Écart"
+    ],
+    [
+     "Stacbase Pro · 25 outils",
+     "20 $ par mois pour 5 personnes",
+     "20 $",
+     "Référence"
+    ],
+    [
+     "Brevo Starter",
+     "à partir de 9 $ par mois",
+     "9 $",
+     "Moins cher, mais e-mail seul"
+    ],
+    [
+     "Brevo Professional (avec WhatsApp)",
+     "à partir de 499 $ par mois",
+     "499 $",
+     "près de 25 fois plus cher"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "Prix publics hors taxes, en paiement mensuel, relevés le 9 décembre 2026 sur les pages publiques des éditeurs. Promotions temporaires non prises en compte."
+  ],
+  [
+   "section",
+   "En toute honnêteté"
+  ],
+  [
+   "h2",
+   "Ce que Brevo fait mieux que nous"
+  ],
+  [
+   "p",
+   "Un comparatif qui ne reconnaît rien à l’autre ne vaut rien. Voici où Brevo garde l’avantage."
+  ],
+  [
+   "h3",
+   "Les gros volumes d’e-mails"
+  ],
+  [
+   "p",
+   "Brevo est taillé pour envoyer des centaines de milliers d’e-mails, avec une délivrabilité éprouvée."
+  ],
+  [
+   "h3",
+   "Les automatisations marketing"
+  ],
+  [
+   "p",
+   "Des scénarios avancés de relance et de segmentation."
+  ],
+  [
+   "h3",
+   "Les SMS"
+  ],
+  [
+   "p",
+   "L’envoi de SMS en masse, bien intégré."
+  ],
+  [
+   "section",
+   "Changer d’outil"
+  ],
+  [
+   "h2",
+   "Passer de Brevo à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts"
+  ],
+  [
+   "p",
+   "Depuis Brevo, au format CSV. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Importez-les dans Stacbase"
+  ],
+  [
+   "p",
+   "Associez les colonnes une fois. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Invitez votre équipe"
+  ],
+  [
+   "p",
+   "Jusqu’à 5 personnes en Pro, sans payer chaque siège. (quelques secondes)"
+  ],
+  [
+   "section",
+   "À découvrir"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent Brevo"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "p",
+   "Newsletters et campagnes, reliées au CRM. → lien « Découvrir » vers /fr/fonctionnalites/emailing-newsletter"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "p",
+   "Une promotion envoyée à toute votre liste. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-en-masse"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Le CRM ne s’achète plus : il est gratuit. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Les 25 outils qui remplacent Brevo, pour 20 $",
+    "current": "",
+    "hub": "pub"
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Brevo et ses alternatives : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Brevo propose-t-il WhatsApp ?",
+    "Oui, mais les campagnes WhatsApp demandent l’offre Professional, à partir de 499 $ par mois, plus le coût des messages. Chez Stacbase, WhatsApp en masse est inclus dès Pro à 20 $."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle est la meilleure alternative à Brevo ?",
+    "Si vous voulez l’e-mailing et WhatsApp ensemble, Stacbase : les deux, plus un CRM gratuit et 22 autres outils, pour 20 $ par mois."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte Brevo ?",
+    "À partir de 9 $ par mois pour l’e-mail seul ; l’offre avec WhatsApp démarre autour de 499 $ par mois."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on importer ses contacts Brevo dans Stacbase ?",
+    "Oui : exportez-les en CSV depuis Brevo, puis importez le fichier dans le CRM Stacbase."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Qu’est-ce que la copropriété Stacbase ?",
+    "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Envoyez votre première campagne WhatsApp avec Stacbase."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25 outils pour 20 $ · Parts de copropriété en Pro"
+  ]
+ ]
+}

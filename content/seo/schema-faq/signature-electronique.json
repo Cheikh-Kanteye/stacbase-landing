@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment signer un document électroniquement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Importez le PDF, placez les champs de signature, puis envoyez le lien au signataire. Il signe depuis son ordinateur ou son téléphone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La signature électronique a-t-elle une valeur légale ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Stacbase s’appuie sur XDOCAUT, une solution de signature électronique reconnue et certifiée dans le monde entier : vos devis et contrats signés en ligne ont valeur d’engagement, pour vous comme pour vos clients."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte une signature électronique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chez Stacbase, 20 signatures par mois sont incluses en Solo à 5 $, et elles sont illimitées en Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le client doit-il créer un compte pour signer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, une inscription rapide est demandée au signataire : elle l’identifie et sécurise la valeur de sa signature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on faire signer plusieurs personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Ajoutez autant de signataires que nécessaire sur un même document : associés, client, fournisseur. Chacun signe de son côté, et vous suivez qui a signé."
+      }
+    }
+  ]
+}

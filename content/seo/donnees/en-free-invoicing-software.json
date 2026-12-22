@@ -1,0 +1,502 @@
+{
+ "name": "Invoices (EN)",
+ "url": "/en/features/free-invoicing-software",
+ "title": "Free Invoicing Software Linked to Your CRM | Stacbase",
+ "meta": "Create invoices from won deals, send them by email in one click and track what is paid or late, next to your customer records. 5 free invoices a month.",
+ "kw": [
+  {
+   "q": "free invoicing software",
+   "r": "Principal",
+   "w": "URL, title, H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "invoice software for small business",
+   "r": "Secondaire",
+   "w": "H1, rôles"
+  },
+  {
+   "q": "how to make an invoice",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "track unpaid invoices",
+   "r": "Question",
+   "w": "H3 FAQ, verbes"
+  },
+  {
+   "q": "invoice generator",
+   "r": "Variante",
+   "w": "Définition"
+  }
+ ],
+ "lex": [
+  "invoicing software",
+  "invoice",
+  "quote",
+  "line items",
+  "invoice number",
+  "payment status",
+  "overdue",
+  "follow-up",
+  "PDF",
+  "CRM",
+  "deal",
+  "freelancer",
+  "retainer",
+  "currency"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Invoicing software linked to your customers and your sales"
+  ],
+  [
+   "h2",
+   "What is invoicing software?"
+  ],
+  [
+   "h2",
+   "Create. An invoice from a won deal"
+  ],
+  [
+   "h2",
+   "Send. An invoice by email, in one click"
+  ],
+  [
+   "h2",
+   "Get paid. Paid and overdue invoices tracked"
+  ],
+  [
+   "h2",
+   "Quotes, invoices and payments on one screen"
+  ],
+  [
+   "h2",
+   "How to create an invoice in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Open a won deal"
+  ],
+  [
+   "h3",
+   "2. Check the line items"
+  ],
+  [
+   "h3",
+   "3. Send the invoice"
+  ],
+  [
+   "h2",
+   "Built for freelancers, agencies and small businesses"
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "h3",
+   "Accountant"
+  ],
+  [
+   "h2",
+   "Where your invoices come from"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "E-Sign"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h2",
+   "Free invoicing software up to 5 invoices a month"
+  ],
+  [
+   "h2",
+   "Invoicing: your questions"
+  ],
+  [
+   "h3",
+   "What is the best free invoicing software?"
+  ],
+  [
+   "h3",
+   "How do I make an invoice?"
+  ],
+  [
+   "h3",
+   "What must appear on an invoice?"
+  ],
+  [
+   "h3",
+   "Which currencies can I invoice in?"
+  ],
+  [
+   "h3",
+   "How do I track unpaid invoices?"
+  ],
+  [
+   "h2",
+   "Send your next invoice today."
+  ]
+ ],
+ "tbc": [
+  "[À VÉRIFIER : mentions obligatoires selon les pays]",
+  "[À CONFIRMER] Currencies available on invoices"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Tools › Invoices"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Invoicing software linked to your customers and your sales"
+  ],
+  [
+   "p",
+   "Create an invoice from a won deal, send it by email in one click, and track what is paid and what is late, next to the customer record."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "5 free invoices a month · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/invoices), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Word invoice template",
+    "Payments spreadsheet",
+    "Separate invoicing software"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your invoices, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is invoicing software?"
+  ],
+  [
+   "p",
+   "Invoicing software creates, sends and tracks invoices: numbering, customer details, line items, totals and payment status."
+  ],
+  [
+   "p",
+   "For a freelancer or an agency, the time saved is in what is already known: the customer and the amount come from the deal, and you see straight away who has not paid."
+  ],
+  [
+   "p",
+   "In Stacbase, invoices are linked to the CRM and to e-signature: the signed quote becomes the invoice, with 5 free invoices a month on Free."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Create. An invoice from a won deal"
+  ],
+  [
+   "p",
+   "Customer and amount filled in for you."
+  ],
+  [
+   "h2",
+   "Send. An invoice by email, in one click"
+  ],
+  [
+   "p",
+   "From the customer record or the conversation."
+  ],
+  [
+   "h2",
+   "Get paid. Paid and overdue invoices tracked"
+  ],
+  [
+   "p",
+   "Follow up late payers from their record."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Quotes, invoices and payments on one screen"
+  ],
+  [
+   "p",
+   "See what is paid, what is pending and what is late, and follow up without leaving the customer record."
+  ],
+  [
+   "small",
+   "Onglets : Invoices · Quotes · Late — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to create an invoice in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Open a won deal"
+  ],
+  [
+   "p",
+   "Or start from a customer record. (a few seconds)"
+  ],
+  [
+   "h3",
+   "2. Check the line items"
+  ],
+  [
+   "p",
+   "Services, quantities, amounts. (about 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Send the invoice"
+  ],
+  [
+   "p",
+   "By email, with a PDF. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for freelancers, agencies and small businesses"
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "p",
+   "Invoices out in minutes, not hours."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Monthly retainers billed without a spreadsheet."
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "p",
+   "Who has paid, at a glance."
+  ],
+  [
+   "h3",
+   "Accountant"
+  ],
+  [
+   "p",
+   "Clean, numbered invoices to export."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Where your invoices come from"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "The won deal becomes an invoice. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "E-Sign"
+  ],
+  [
+   "p",
+   "The signed quote, then the invoice. → lien « Découvrir » vers /en/features/electronic-signature"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "The invoice sent from the conversation. → lien « Découvrir » vers /en/features/shared-whatsapp-inbox"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Free invoicing software up to 5 invoices a month"
+  ],
+  [
+   "p",
+   "The Free plan covers your first invoices. From Solo, invoices are unlimited."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · 5 invoices a month · Invoices linked to the CRM · Sent by email · Bouton : Start for free"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Unlimited invoices, up to 5 people · Shares in Stacbase: you become a co-owner · Unlimited e-signatures · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month with unlimited invoices, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With invoicing, 24 other tools included",
+    "current": "invoices",
+    "hub": "outils",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Invoicing: your questions"
+  ],
+  [
+   "faq",
+   [
+    "What is the best free invoicing software?",
+    "Look at the number of free invoices and the link with your customers. Stacbase offers 5 invoices a month on Free, linked to the CRM, and unlimited invoices from Solo."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How do I make an invoice?",
+    "Add your details, the customer’s, the date, a unique number, the line items and the total. Stacbase fills in the customer and amount from the deal."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "What must appear on an invoice?",
+    "It depends on the country. [À VÉRIFIER : mentions obligatoires selon les pays]"
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Which currencies can I invoice in?",
+    "[À CONFIRMER] Currencies available on invoices."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How do I track unpaid invoices?",
+    "Each invoice’s status shows whether it is paid, sent or late. Follow up the customer from their record."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Send your next invoice today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "name": "Meta ads (EN)",
+ "url": "/en/features/facebook-instagram-ads-manager",
+ "title": "Facebook & Instagram Ads Manager, Free to Start | Stacbase",
+ "meta": "Run Facebook and Instagram ads next to your posts and CRM: targeting, daily budget, cost per result, client reports. Included from the Free plan.",
+ "kw": [
+  {
+   "q": "Facebook ads manager",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "Instagram ads",
+   "r": "Secondaire",
+   "w": "Title, H1"
+  },
+  {
+   "q": "how to advertise on Facebook",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "Facebook ad budget",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "click to WhatsApp ads",
+   "r": "Longue traîne",
+   "w": "Verbes, H3 FAQ"
+  }
+ ],
+ "lex": [
+  "Facebook ads",
+  "Instagram ads",
+  "Meta Ads Manager",
+  "ad account",
+  "audience",
+  "targeting",
+  "daily budget",
+  "cost per result",
+  "reach",
+  "campaign objective",
+  "WhatsApp conversation",
+  "media buyer",
+  "agency",
+  "client report"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Manage your Facebook and Instagram ads next to your posts"
+  ],
+  [
+   "h2",
+   "What is a Meta ads management tool?"
+  ],
+  [
+   "h2",
+   "Target. An audience by city, age and interests"
+  ],
+  [
+   "h2",
+   "Launch. One objective, a daily budget, an end date"
+  ],
+  [
+   "h2",
+   "Measure. Spend, reach and cost per result, ad by ad"
+  ],
+  [
+   "h2",
+   "Campaigns, audiences and client reports on one screen"
+  ],
+  [
+   "h2",
+   "How to launch a Meta ad campaign in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your ad account"
+  ],
+  [
+   "h3",
+   "2. Start from a post or a new ad"
+  ],
+  [
+   "h3",
+   "3. Set budget and duration"
+  ],
+  [
+   "h2",
+   "Built for media buyers, agencies and freelancers"
+  ],
+  [
+   "h3",
+   "Media buyer"
+  ],
+  [
+   "h3",
+   "Performance marketer"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "h2",
+   "After the ad: posts, Google ads and CRM"
+  ],
+  [
+   "h3",
+   "Social media scheduler"
+  ],
+  [
+   "h3",
+   "Google Search ads"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h2",
+   "Your Meta campaigns, managed for free from the Free plan"
+  ],
+  [
+   "h2",
+   "Facebook and Instagram ads: your questions"
+  ],
+  [
+   "h3",
+   "How do I advertise on Facebook and Instagram?"
+  ],
+  [
+   "h3",
+   "How much should I spend on a Facebook ad?"
+  ],
+  [
+   "h3",
+   "Can a Facebook ad open a WhatsApp chat?"
+  ],
+  [
+   "h3",
+   "Does Stacbase take a commission on ad spend?"
+  ],
+  [
+   "h3",
+   "Can I manage ads for several clients?"
+  ],
+  [
+   "h2",
+   "Launch your first campaign today."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Ads › Meta ads"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Manage your Facebook and Instagram ads next to your posts"
+  ],
+  [
+   "p",
+   "Target by city, age and interests, launch with a daily budget and track spend and cost per result, ad by ad, in the same workspace as your posts and contacts."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "Google and Meta campaigns included from Free · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/ads/meta), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Ads Manager on its own",
+    "Client reports built by hand",
+    "Spreadsheet of ad spend"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your Facebook and Instagram ads, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a Meta ads management tool?"
+  ],
+  [
+   "p",
+   "A Meta ads tool lets you create, run and track Facebook and Instagram ads: audience, budget, creatives and results."
+  ],
+  [
+   "p",
+   "For a media buyer or an agency, the value is in having ads next to the rest of the work: the post that inspired the ad, the WhatsApp conversations it starts, and the client who signs at the end."
+  ],
+  [
+   "p",
+   "In Stacbase, Meta campaigns are included from the Free plan, with no commission on your ad budget."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Target. An audience by city, age and interests"
+  ],
+  [
+   "p",
+   "Reach the people who can actually buy."
+  ],
+  [
+   "h2",
+   "Launch. One objective, a daily budget, an end date"
+  ],
+  [
+   "p",
+   "Including the “WhatsApp conversation” objective."
+  ],
+  [
+   "h2",
+   "Measure. Spend, reach and cost per result, ad by ad"
+  ],
+  [
+   "p",
+   "Keep what works, stop the rest."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Campaigns, audiences and client reports on one screen"
+  ],
+  [
+   "p",
+   "Compare Facebook, Instagram and Google results side by side, and share a clear report with the client."
+  ],
+  [
+   "small",
+   "Onglets : Campaigns · Audiences · Reports — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to launch a Meta ad campaign in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your ad account"
+  ],
+  [
+   "p",
+   "Your business account or your client’s. (about 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Start from a post or a new ad"
+  ],
+  [
+   "p",
+   "Reuse a post that already performs. (about 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Set budget and duration"
+  ],
+  [
+   "p",
+   "A daily budget and an end date. (about 1 minute)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for media buyers, agencies and freelancers"
+  ],
+  [
+   "h3",
+   "Media buyer"
+  ],
+  [
+   "p",
+   "Meta and Google compared on the same numbers."
+  ],
+  [
+   "h3",
+   "Performance marketer"
+  ],
+  [
+   "p",
+   "Cost per result tracked every day."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Every client’s ad accounts, without mixing them up."
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "p",
+   "Ads and reporting without extra software."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "After the ad: posts, Google ads and CRM"
+  ],
+  [
+   "h3",
+   "Social media scheduler"
+  ],
+  [
+   "p",
+   "The post that inspired the ad. → lien « Découvrir » vers /en/features/social-media-scheduler"
+  ],
+  [
+   "h3",
+   "Google Search ads"
+  ],
+  [
+   "p",
+   "Capture people searching after seeing your ad. → lien « Découvrir » vers /en/features/google-search-ads"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Every lead linked to the campaign that brought it. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Your Meta campaigns, managed for free from the Free plan"
+  ],
+  [
+   "p",
+   "Google and Meta campaigns are included in every plan. Your ad budget is paid to Meta, with no commission from Stacbase."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · Google and Meta campaigns included · Targeting, budget and reporting · 3 connected accounts · Bouton : Start for free"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people, 15 connected accounts · Shares in Stacbase: you become a co-owner · Meta and Google side by side · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With Meta ads, 24 other tools included",
+    "current": "meta",
+    "hub": "pub",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Facebook and Instagram ads: your questions"
+  ],
+  [
+   "faq",
+   [
+    "How do I advertise on Facebook and Instagram?",
+    "You need a Meta ad account. Connect it to Stacbase, start from a post or create an ad, choose the audience, budget and duration, then launch."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How much should I spend on a Facebook ad?",
+    "Start small with a daily budget, measure the cost per result for a week, then increase the budget on the ads that work."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can a Facebook ad open a WhatsApp chat?",
+    "Yes, with the “WhatsApp conversation” objective. Each conversation can then be followed in Stacbase."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Does Stacbase take a commission on ad spend?",
+    "No. Your ad budget is paid to Meta; Stacbase takes no commission."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I manage ads for several clients?",
+    "Yes, by connecting each client’s ad account, up to 15 accounts on Pro."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Launch your first campaign today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

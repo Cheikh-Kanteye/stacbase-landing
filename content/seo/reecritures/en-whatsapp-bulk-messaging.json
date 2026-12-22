@@ -1,0 +1,480 @@
+{
+ "name": "WhatsApp bulk messaging (EN)",
+ "url": "/en/features/whatsapp-bulk-messaging",
+ "title": "WhatsApp Bulk Messaging From Your Number | Stacbase",
+ "meta": "Send WhatsApp messages to your whole CRM list from your own number, with paced sending, opt-out handling and read tracking. From $5 a month.",
+ "kw": [
+  {
+   "q": "WhatsApp bulk messaging",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "send bulk WhatsApp messages",
+   "r": "Secondaire",
+   "w": "H1, H2 étapes"
+  },
+  {
+   "q": "WhatsApp broadcast",
+   "r": "Variante",
+   "w": "Frame, verbes"
+  },
+  {
+   "q": "WhatsApp marketing",
+   "r": "Secondaire",
+   "w": "Lead, rôles"
+  },
+  {
+   "q": "bulk WhatsApp without getting banned",
+   "r": "Question",
+   "w": "H3 FAQ"
+  }
+ ],
+ "lex": [
+  "WhatsApp Business API",
+  "bulk messaging",
+  "broadcast",
+  "message template",
+  "opt-in",
+  "read rate",
+  "replies",
+  "contact list",
+  "CRM",
+  "Meta approval",
+  "conversation fees",
+  "shared inbox",
+  "retail",
+  "marketing campaign"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Send WhatsApp messages in bulk to your whole contact list"
+  ],
+  [
+   "h2",
+   "What is WhatsApp bulk messaging?"
+  ],
+  [
+   "h2",
+   "Write. One message, with an image or attachment"
+  ],
+  [
+   "h2",
+   "Broadcast. A contact list straight from the CRM"
+  ],
+  [
+   "h2",
+   "Track. Sends and reads, broadcast by broadcast"
+  ],
+  [
+   "h2",
+   "Broadcasts, lists and reads on one screen"
+  ],
+  [
+   "h2",
+   "How to send WhatsApp messages in bulk in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your business number"
+  ],
+  [
+   "h3",
+   "2. Write the message"
+  ],
+  [
+   "h3",
+   "3. Send to a list"
+  ],
+  [
+   "h2",
+   "Built for retailers, restaurants and agencies"
+  ],
+  [
+   "h3",
+   "Retailer"
+  ],
+  [
+   "h3",
+   "Restaurant"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Service business"
+  ],
+  [
+   "h2",
+   "Where your broadcasts go further"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h3",
+   "Email marketing"
+  ],
+  [
+   "h2",
+   "WhatsApp bulk messaging from $5 a month"
+  ],
+  [
+   "h2",
+   "WhatsApp bulk messaging: your questions"
+  ],
+  [
+   "h2",
+   "Send your first WhatsApp broadcast this week."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Ads › WhatsApp bulk messaging"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Send WhatsApp messages in bulk to your whole contact list"
+  ],
+  [
+   "p",
+   "Send one message to a whole CRM list from your own WhatsApp number, with paced sending and read tracking."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "From $5/month with Solo · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/whatsapp-bulk), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Phone broadcast lists",
+    "Sending messages one by one",
+    "Copy-pasting for every customer"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your WhatsApp broadcasts, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is WhatsApp bulk messaging?"
+  ],
+  [
+   "p",
+   "WhatsApp bulk messaging means sending one message to a large list of customers who agreed to hear from you: an offer, a reminder or an invitation."
+  ],
+  [
+   "p",
+   "Phone broadcast lists are limited and managed by hand. To message many customers without getting your number blocked, sends must be paced and opt-outs respected."
+  ],
+  [
+   "p",
+   "In Stacbase, broadcasts go out from your linked number to your CRM lists, at a paced rhythm. Contacts who reply STOP stop receiving them, and you track reads, from $5 a month."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Write. One message, with an image or attachment"
+  ],
+  [
+   "p",
+   "Write your offer or reminder once."
+  ],
+  [
+   "h2",
+   "Broadcast. A contact list straight from the CRM"
+  ],
+  [
+   "p",
+   "The right offer to the right customers."
+  ],
+  [
+   "h2",
+   "Track. Sends and reads, broadcast by broadcast"
+  ],
+  [
+   "p",
+   "Pause or resume a broadcast at any time."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Broadcasts, lists and reads on one screen"
+  ],
+  [
+   "p",
+   "Each broadcast shows its messages sent, delivered and read. Replies come to your number, and you read them in Stacbase."
+  ],
+  [
+   "small",
+   "Onglets : Broadcasts · Templates · Replies — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to send WhatsApp messages in bulk in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your business number"
+  ],
+  [
+   "p",
+   "By QR code, from your phone. (about 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Write the message"
+  ],
+  [
+   "p",
+   "Text, image or attachment. (a few minutes)"
+  ],
+  [
+   "h3",
+   "3. Send to a list"
+  ],
+  [
+   "p",
+   "A CRM segment, now or scheduled. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for retailers, restaurants and agencies"
+  ],
+  [
+   "h3",
+   "Retailer"
+  ],
+  [
+   "p",
+   "Offers sent to every loyal customer."
+  ],
+  [
+   "h3",
+   "Restaurant"
+  ],
+  [
+   "p",
+   "Menus and reminders that actually get read."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Broadcasts for each client, from their own lists."
+  ],
+  [
+   "h3",
+   "Service business"
+  ],
+  [
+   "p",
+   "Appointment reminders without phone calls."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Where your broadcasts go further"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Lists that update themselves. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "Replies come to your number, readable in Stacbase. → lien « Découvrir » vers /en/features/shared-whatsapp-inbox"
+  ],
+  [
+   "h3",
+   "Email marketing"
+  ],
+  [
+   "p",
+   "The same offer by email. → lien « Découvrir » vers /en/features/email-marketing"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "WhatsApp bulk messaging from $5 a month"
+  ],
+  [
+   "p",
+   "Broadcasting is included in paid plans, with a message volume per plan."
+  ],
+  [
+   "card",
+   "Solo — $5 /month · 1 WhatsApp number, 2,500 messages · CRM lists · Read tracking · Bouton : Choose Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people, 3 WhatsApp numbers · Shares in Stacbase: you become a co-owner · 10,000 WhatsApp messages · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Large at $150/month with 10 WhatsApp numbers. The CRM stays free on every plan. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With WhatsApp bulk messaging, 24 other tools included",
+    "current": "wamass",
+    "hub": "pub",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "WhatsApp bulk messaging: your questions"
+  ],
+  [
+   "faq",
+   [
+    "How do I send a WhatsApp message to many people?",
+    "For a few contacts, a phone broadcast list works. Beyond that, Stacbase sends your message to a whole list from your number, at a paced rhythm, and tracks reads."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can my number get blocked for bulk messaging?",
+    "Yes, if recipients report your messages or never agreed to be contacted. Only message customers who opted in. Stacbase paces sends and removes contacts who reply STOP from your broadcasts."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How much does WhatsApp bulk messaging cost?",
+    "With Stacbase, broadcasting is included from Solo at $5 a month with 2,500 messages, 10,000 on Pro and 25,000 on Large."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Do I need WhatsApp Business to send in bulk?",
+    "No. You link the WhatsApp number you already use with a QR code."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Do customer replies arrive in Stacbase?",
+    "Yes. They come to your number, and you read and answer them from WhatsApp in Stacbase."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Send your first WhatsApp broadcast this week."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ],
+ "_reecriture": "Réécrite le 2026-12-22 pour coller au produit : voir docs/seo-integration-a-confirmer.md"
+}

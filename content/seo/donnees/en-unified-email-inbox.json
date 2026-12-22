@@ -1,0 +1,501 @@
+{
+ "name": "Unified inbox (EN)",
+ "url": "/en/features/unified-email-inbox",
+ "title": "Free Unified Inbox for Gmail and Outlook | Stacbase",
+ "meta": "Gmail, Outlook, work addresses: bring every email account into one inbox, with no extra tabs. A 100% free inbox, linked to your free CRM.",
+ "kw": [
+  {
+   "q": "unified inbox",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "combine email accounts",
+   "r": "Secondaire",
+   "w": "H1, H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "Gmail and Outlook in one inbox",
+   "r": "Question",
+   "w": "H3 FAQ, lead"
+  },
+  {
+   "q": "shared inbox",
+   "r": "Secondaire",
+   "w": "H3 FAQ, rôles"
+  },
+  {
+   "q": "free email client",
+   "r": "Longue traîne",
+   "w": "Title, H2 tarifs"
+  }
+ ],
+ "lex": [
+  "unified inbox",
+  "email accounts",
+  "Gmail",
+  "Outlook",
+  "work email",
+  "shared inbox",
+  "tabs",
+  "reply",
+  "filing",
+  "CRM",
+  "contact record",
+  "team",
+  "sync",
+  "free"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Bring all your email accounts into one inbox, for free"
+  ],
+  [
+   "h2",
+   "What is a unified inbox?"
+  ],
+  [
+   "h2",
+   "Combine. Gmail, Outlook and work addresses in one place"
+  ],
+  [
+   "h2",
+   "Reply. Without switching tabs or accounts"
+  ],
+  [
+   "h2",
+   "File. Every email linked to the contact record"
+  ],
+  [
+   "h2",
+   "All your inboxes, contacts and deals on one screen"
+  ],
+  [
+   "h2",
+   "How to combine your email accounts in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect a first mailbox"
+  ],
+  [
+   "h3",
+   "2. Add your other addresses"
+  ],
+  [
+   "h3",
+   "3. Handle everything from one screen"
+  ],
+  [
+   "h2",
+   "Built for community managers, agencies and sales teams"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "h3",
+   "Small business owner"
+  ],
+  [
+   "h2",
+   "What happens to your emails"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "h2",
+   "A 100% free inbox, whatever your plan"
+  ],
+  [
+   "h2",
+   "Combining email accounts: your questions"
+  ],
+  [
+   "h3",
+   "How do I combine several email accounts into one?"
+  ],
+  [
+   "h3",
+   "Is the Stacbase inbox really free?"
+  ],
+  [
+   "h3",
+   "Can I combine Gmail and Outlook?"
+  ],
+  [
+   "h3",
+   "How do I share an inbox with my team?"
+  ],
+  [
+   "h3",
+   "Do my emails stay in Gmail or Outlook?"
+  ],
+  [
+   "h2",
+   "Combine your inboxes today, for free."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Two-way sync"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › CollabHub › Unified inbox"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Bring all your email accounts into one inbox, for free"
+  ],
+  [
+   "p",
+   "Gmail, Outlook, work addresses: connect every mailbox and handle them from one screen. No more one tab per account, and every sender joins your CRM."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "100% free, on every plan · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/inbox), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "One tab per mailbox",
+    "Juggling between accounts",
+    "Copy-pasting into the CRM"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. All your mailboxes, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a unified inbox?"
+  ],
+  [
+   "p",
+   "A unified inbox brings several email accounts, Gmail, Outlook or work addresses, into a single inbox. You read, reply and file every email without switching accounts."
+  ],
+  [
+   "p",
+   "For a community manager, a freelancer or an agency juggling several addresses, it is the end of ten open tabs and messages lost in a mailbox nobody checks. The whole team sees who replied and what is waiting."
+  ],
+  [
+   "p",
+   "At Stacbase, the inbox is 100% free on every plan: reading your own emails should not cost anything. Every sender joins the CRM automatically, and the CRM is free too."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Combine. Gmail, Outlook and work addresses in one place"
+  ],
+  [
+   "p",
+   "One inbox for all your accounts."
+  ],
+  [
+   "h2",
+   "Reply. Without switching tabs or accounts"
+  ],
+  [
+   "p",
+   "The whole team sees who replied and what is waiting."
+  ],
+  [
+   "h2",
+   "File. Every email linked to the contact record"
+  ],
+  [
+   "p",
+   "Your CRM fills itself from your conversations."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "All your inboxes, contacts and deals on one screen"
+  ],
+  [
+   "p",
+   "Switch from the sales inbox to your Gmail in one click, then turn a pricing request into a contact, a deal and an invoice."
+  ],
+  [
+   "small",
+   "Onglets : All inboxes · Unread · Filed — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to combine your email accounts in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect a first mailbox"
+  ],
+  [
+   "p",
+   "Gmail or Outlook, by signing in. (about 2 minutes)"
+  ],
+  [
+   "h3",
+   "2. Add your other addresses"
+  ],
+  [
+   "p",
+   "Personal, work or shared: all in one place. (about 2 minutes each)"
+  ],
+  [
+   "h3",
+   "3. Handle everything from one screen"
+  ],
+  [
+   "p",
+   "Reply, file, link to the CRM. (right away)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for community managers, agencies and sales teams"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "Every client mailbox without ten open tabs."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "All client addresses combined and shared."
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "p",
+   "Quote requests followed through to the sale."
+  ],
+  [
+   "h3",
+   "Small business owner"
+  ],
+  [
+   "p",
+   "A clear view of what is waiting for a reply."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "What happens to your emails"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Every sender becomes a contact. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "WhatsApp conversations next to your emails. → lien « Découvrir » vers /en/features/shared-whatsapp-inbox"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "p",
+   "The invoice sent from the client thread. → lien « Découvrir » vers /en/features/free-invoicing-software"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "A 100% free inbox, whatever your plan"
+  ],
+  [
+   "p",
+   "Combining your mailboxes will never cost you anything: the inbox is free on every plan, just like the CRM. The $20 bundle adds the team and the 24 other tools."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · Free inbox, forever · Gmail, Outlook and work addresses · Linked to the free CRM · Bouton : Combine my inboxes"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people on the same inboxes · Shares in Stacbase: you become a co-owner · Your inboxes shared with the whole team · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With the free inbox, 24 other tools included",
+    "current": "inbox",
+    "hub": "collab",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Combining email accounts: your questions"
+  ],
+  [
+   "faq",
+   [
+    "How do I combine several email accounts into one?",
+    "Connect each address to Stacbase, Gmail, Outlook or a work address: all your emails arrive in one inbox, with no extra tab."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Is the Stacbase inbox really free?",
+    "Yes, 100%, on every plan including Free. You only pay if you want the 25-tool bundle for your team."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I combine Gmail and Outlook?",
+    "Yes, both, and you keep your usual addresses."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How do I share an inbox with my team?",
+    "Connect the address once: each colleague handles it from their own account, without sharing the password."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Do my emails stay in Gmail or Outlook?",
+    "[À CONFIRMER] Two-way sync."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Combine your inboxes today, for free."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I advertise on Facebook and Instagram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You need a Meta ad account. Connect it to Stacbase, start from a post or create an ad, choose the audience, budget and duration, then launch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much should I spend on a Facebook ad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start small with a daily budget, measure the cost per result for a week, then increase the budget on the ads that work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a Facebook ad open a WhatsApp chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with the “WhatsApp conversation” objective. Each conversation can then be followed in Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Stacbase take a commission on ad spend?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your ad budget is paid to Meta; Stacbase takes no commission."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I manage ads for several clients?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, by connecting each client’s ad account, up to 15 accounts on Pro."
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Trello est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, jusqu’à 10 collaborateurs par espace de travail, avec des limites. Ensuite, 5 $ par utilisateur et par mois en annuel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative gratuite à Trello ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour une équipe marketing, Stacbase : tâches gratuites dans tous les plans, à côté des posts, des pubs et du CRM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte Trello pour 5 personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "30 $ par mois en Standard, 62,50 $ en Premium, en paiement mensuel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on importer ses tableaux Trello ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exportez-les depuis Trello, puis recréez vos projets dans Stacbase.  Import direct des fichiers Trello."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

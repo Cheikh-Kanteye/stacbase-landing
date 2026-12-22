@@ -1,0 +1,499 @@
+{
+ "name": "Team chat (EN)",
+ "url": "/en/features/free-slack-alternative",
+ "title": "Free Slack Alternative With Unlimited Users | Stacbase",
+ "meta": "Channels, mentions, direct messages and file sharing: the essentials of Slack for free, with unlimited users and guests, next to your CRM and tasks.",
+ "kw": [
+  {
+   "q": "free Slack alternative",
+   "r": "Principal",
+   "w": "URL, title, H1, H3 FAQ"
+  },
+  {
+   "q": "free team chat",
+   "r": "Secondaire",
+   "w": "H2 définition, H2 tarifs"
+  },
+  {
+   "q": "team chat app unlimited users",
+   "r": "Longue traîne",
+   "w": "H1, H3 FAQ"
+  },
+  {
+   "q": "Slack alternative for agencies",
+   "r": "Secondaire",
+   "w": "Rôles"
+  },
+  {
+   "q": "invite guests to team chat",
+   "r": "Question",
+   "w": "H3 FAQ, étapes"
+  }
+ ],
+ "lex": [
+  "Slack alternative",
+  "team chat",
+  "channels",
+  "mentions",
+  "direct messages",
+  "file sharing",
+  "guest access",
+  "unlimited users",
+  "internal communication",
+  "WhatsApp group",
+  "collaboration",
+  "agency",
+  "notifications",
+  "free"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "The free Slack alternative, with unlimited users"
+  ],
+  [
+   "h2",
+   "What is a team chat?"
+  ],
+  [
+   "h2",
+   "Organise. A channel per client, project or campaign"
+  ],
+  [
+   "h2",
+   "Mention. The right colleague at the right time"
+  ],
+  [
+   "h2",
+   "Find. Past decisions, files and conversations"
+  ],
+  [
+   "h2",
+   "Channels, mentions and client records on one screen"
+  ],
+  [
+   "h2",
+   "How to set up your team chat in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Create a channel"
+  ],
+  [
+   "h3",
+   "2. Invite a colleague or a client"
+  ],
+  [
+   "h3",
+   "3. Mention someone"
+  ],
+  [
+   "h2",
+   "Built for agencies, marketing teams and sales teams"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "h3",
+   "Founder"
+  ],
+  [
+   "h2",
+   "Chat, at the heart of your work"
+  ],
+  [
+   "h3",
+   "Tasks"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "h2",
+   "A free team chat with unlimited users"
+  ],
+  [
+   "h2",
+   "Team chat: your questions"
+  ],
+  [
+   "h3",
+   "What is the best free Slack alternative?"
+  ],
+  [
+   "h3",
+   "Is the Stacbase team chat really free and unlimited?"
+  ],
+  [
+   "h3",
+   "Why not just use a WhatsApp group?"
+  ],
+  [
+   "h3",
+   "Can I share files in the chat?"
+  ],
+  [
+   "h3",
+   "Can I invite a client into the chat?"
+  ],
+  [
+   "h2",
+   "Open your team chat today, for free."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › CollabHub › Team chat"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "The free Slack alternative, with unlimited users"
+  ],
+  [
+   "p",
+   "Channels by client or campaign, mentions, direct messages and file sharing: everything you expect from a team chat like Slack, without paying per user. And your chats sit next to your CRM and tasks."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "Free, unlimited users · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/chat), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Paying for Slack per user",
+    "Team WhatsApp groups",
+    "Internal email threads"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your team conversations, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a team chat?"
+  ],
+  [
+   "p",
+   "A team chat is internal messaging organised in channels: one channel per client, project or campaign, where the team talks without cluttering inboxes. Slack is the best-known example."
+  ],
+  [
+   "p",
+   "Many teams fall back on WhatsApp groups to avoid paying, mixing personal and work life, losing decisions and files. A team chat keeps each topic in its place."
+  ],
+  [
+   "p",
+   "Stacbase gives you the essentials of Slack, channels, mentions, direct messages and file sharing, for free and for unlimited users. You can even invite a client without them signing up."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Organise. A channel per client, project or campaign"
+  ],
+  [
+   "p",
+   "Every topic has its place and history."
+  ],
+  [
+   "h2",
+   "Mention. The right colleague at the right time"
+  ],
+  [
+   "p",
+   "One @mention and they are notified."
+  ],
+  [
+   "h2",
+   "Find. Past decisions, files and conversations"
+  ],
+  [
+   "p",
+   "No more threads lost in a WhatsApp group."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Channels, mentions and client records on one screen"
+  ],
+  [
+   "p",
+   "The chat sits next to the CRM and tasks: you discuss a client where their file lives."
+  ],
+  [
+   "small",
+   "Onglets : Channels · Mentions · Direct messages — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to set up your team chat in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Create a channel"
+  ],
+  [
+   "p",
+   "One per client or campaign. (about 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Invite a colleague or a client"
+  ],
+  [
+   "p",
+   "Even an outside guest, without sign-up. (a few seconds)"
+  ],
+  [
+   "h3",
+   "3. Mention someone"
+  ],
+  [
+   "p",
+   "An @mention to get their attention. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for agencies, marketing teams and sales teams"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "A channel per client, where the client is invited too."
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "p",
+   "A channel per campaign, from brief to results."
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "p",
+   "Internal questions settled before answering the client."
+  ],
+  [
+   "h3",
+   "Founder"
+  ],
+  [
+   "p",
+   "The whole team on chat, without paying per seat."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Chat, at the heart of your work"
+  ],
+  [
+   "h3",
+   "Tasks"
+  ],
+  [
+   "p",
+   "A request in chat becomes an assigned task. → lien « Découvrir » vers /en/features/free-task-management"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Talk about a client next to their record. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "p",
+   "Briefs shared in the right channel. → lien « Découvrir » vers /en/features/shared-notes-app"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "A free team chat with unlimited users"
+  ],
+  [
+   "p",
+   "Paying every month for each person who talks to the team? Not at Stacbase: team chat is free with unlimited users, on every plan. The Pro bundle at $20 adds the 24 other tools."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · Unlimited users, free forever · Channels and mentions · Direct messages and files · Bouton : Open my free chat"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · All 25 tools, up to 5 people · Shares in Stacbase: you become a co-owner · Chat stays unlimited for the whole team · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With the free team chat, 24 other tools included",
+    "current": "chat",
+    "hub": "collab",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Team chat: your questions"
+  ],
+  [
+   "faq",
+   [
+    "What is the best free Slack alternative?",
+    "Look for channels, mentions, direct messages and a link with your work tools. Stacbase brings all of that for free, with unlimited users, next to your CRM, campaigns and tasks."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Is the Stacbase team chat really free and unlimited?",
+    "Yes: free on every plan, including Free, with unlimited users. Invite the whole team without paying per seat."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Why not just use a WhatsApp group?",
+    "A group mixes every topic and personal numbers. A team chat puts each client and campaign in its own channel."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I share files in the chat?",
+    "Yes. Visuals, quotes, briefs: share files in each channel and find them next to the conversation."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I invite a client into the chat?",
+    "Yes, without them having to sign up. Invite a client, a freelancer or a partner into their channel: they join in one click."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Open your team chat today, for free."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

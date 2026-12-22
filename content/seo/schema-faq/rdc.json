@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel logiciel pour une agence de marketing digital en RDC ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un outil qui réunit les pubs Facebook et Google de vos clients, la publication de posts, WhatsApp et un CRM. Stacbase rassemble 25 outils pour 20 $ par mois et 5 personnes, avec un CRM gratuit, et fait de ses membres Pro et Large des copropriétaires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment faire de la publicité Google en RDC sans compte Google Ads ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avec Stacbase, collez l’URL du site de votre client : l’IA prépare les annonces et le ciblage, en recherche ou en display. Pas besoin de compte Google Ads, et le budget se règle avec une carte prépayée, sans plafond."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment gérer les réseaux sociaux de plusieurs clients à Kinshasa ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connectez les comptes de chaque client dans Stacbase, programmez leurs posts sur un calendrier commun et suivez les messages au même endroit : jusqu’à 15 comptes en Pro, plusieurs marques en Large."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment faire de la publicité Facebook à Kinshasa ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Créez une campagne Meta ciblée sur Kinshasa, avec l’objectif de conversation WhatsApp, puis suivez chaque conversation et chaque prospect dans Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les prix sont-ils en dollars en RDC ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : comme partout, les plans Stacbase sont en dollars. 0 $ pour commencer, 20 $ par mois pour les 25 outils et 5 personnes."
+      }
+    }
+  ]
+}

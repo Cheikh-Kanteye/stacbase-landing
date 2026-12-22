@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I create a content calendar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "List the key moments of the month, choose your channels, then place each piece of content on a date. In Stacbase, scheduled content adds itself to the calendar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a content calendar and a posting schedule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A posting schedule lists the posts for one network. A content calendar covers every channel: social, email, WhatsApp and ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free content calendar template?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A spreadsheet can work, but you copy everything by hand. Stacbase builds the calendar from what you actually schedule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share the calendar with my team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The whole team sees the same calendar, up to 5 people on Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calendar include ad campaigns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Meta campaigns scheduled in Stacbase appear with their dates."
+      }
+    }
+  ]
+}

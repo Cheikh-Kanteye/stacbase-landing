@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel logiciel d’e-mailing gratuit choisir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regardez le nombre d’e-mails gratuits, la langue de l’outil et le lien avec vos contacts. Stacbase est en français, offre 250 e-mails par mois en plan Free et utilise les listes de votre CRM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment créer une newsletter ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choisissez un modèle, rédigez un objet court, ajoutez un contenu utile et un lien d’action, puis envoyez à une liste de contacts qui a accepté de recevoir vos messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel est un bon taux d’ouverture pour un e-mailing ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il varie selon le secteur et la qualité de la liste. Comparez surtout vos campagnes entre elles, et testez l’objet et l’heure d’envoi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il l’accord des contacts pour envoyer une newsletter ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, dans la plupart des pays : il faut leur consentement et un lien de désinscription dans chaque envoi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on importer ses contacts depuis un autre outil d’e-mailing ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, en important un fichier CSV dans le CRM de Stacbase."
+      }
+    }
+  ]
+}

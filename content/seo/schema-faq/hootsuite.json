@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hootsuite est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Hootsuite propose un essai gratuit, puis des offres à partir de 99 $ par utilisateur et par mois. Chez Stacbase, le plan Free permet de publier sur 3 comptes sans payer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Hootsuite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour une PME ou une agence francophone, Stacbase : la publication de posts et 24 autres outils pour 20 $ par mois et 5 personnes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte Hootsuite pour une équipe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 495 $ par mois pour 5 personnes en Standard, soit près de 25 fois le prix de Stacbase Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on programmer des posts gratuitement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, avec le plan Free de Stacbase, sur 3 comptes de réseaux sociaux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel est le meilleur CRM gratuit pour une PME ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Celui dont l’offre gratuite couvre votre équipe et dont la suite reste abordable. Stacbase garde le CRM gratuit dans tous les plans et propose 25 outils pour 20 $ par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe-t-il un CRM 100 % gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : le CRM de Stacbase ne s’achète plus. HubSpot et Zoho proposent aussi des offres gratuites, avec des limites."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Zoho CRM est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, jusqu’à 3 utilisateurs, avec des fonctions limitées. Les offres payantes commencent autour de 14 $ par utilisateur et par mois en annuel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte un CRM pour 5 personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 100 $ par mois chez HubSpot Starter ou Zoho CRM Standard. Chez Stacbase, le CRM reste gratuit, et les 25 outils coûtent 20 $."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

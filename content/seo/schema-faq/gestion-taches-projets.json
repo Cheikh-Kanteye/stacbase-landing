@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel outil de gestion de tâches gratuit pour une petite équipe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cherchez des tableaux simples, des échéances et un lien avec vos outils de travail. Dans Stacbase, les tâches sont gratuites et à côté des posts, des campagnes et des factures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment organiser une campagne marketing ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Partez de la date de lancement, listez les livrables (textes, visuels, envois), assignez chaque tâche avec une échéance, puis suivez l’avancement chaque semaine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce qu’un jalon dans un projet ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C’est une date clé, comme une validation client ou un lancement, qui marque une étape du projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La gestion de tâches est-elle vraiment gratuite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, dans tous les plans, Free compris. Pas d’abonnement séparé pour gérer vos projets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on voir les tâches sous forme de tableau ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, en tableau par statut ou en liste.  Vue calendrier des échéances."
+      }
+    }
+  ]
+}

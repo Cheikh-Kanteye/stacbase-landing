@@ -1,0 +1,510 @@
+{
+ "name": "Chat d’équipe",
+ "url": "/fr/fonctionnalites/alternative-slack-gratuite",
+ "title": "Alternative gratuite à Slack pour votre équipe | Stacbase",
+ "meta": "Canaux par client, mentions et messages directs : l’essentiel de Slack, gratuit et en utilisateurs illimités, à côté de votre CRM et de vos tâches.",
+ "kw": [
+  {
+   "q": "alternative gratuite à Slack",
+   "r": "Principal",
+   "w": "URL, title, H1, H3 FAQ"
+  },
+  {
+   "q": "chat d’équipe gratuit",
+   "r": "Secondaire",
+   "w": "H2 définition, H2 tarifs"
+  },
+  {
+   "q": "messagerie interne entreprise",
+   "r": "Secondaire",
+   "w": "Définition, lead"
+  },
+  {
+   "q": "alternative groupe WhatsApp travail",
+   "r": "Question",
+   "w": "H3 FAQ, remplace"
+  },
+  {
+   "q": "chat d’équipe utilisateurs illimités",
+   "r": "Longue traîne",
+   "w": "H1, H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "inviter un client dans un chat",
+   "r": "Longue traîne",
+   "w": "H3 FAQ, étapes"
+  },
+  {
+   "q": "logiciel comme Slack",
+   "r": "Variante",
+   "w": "Définition, rôles"
+  }
+ ],
+ "lex": [
+  "chat d’équipe",
+  "Slack",
+  "alternative",
+  "messagerie interne",
+  "canal",
+  "mention",
+  "message direct",
+  "communication interne",
+  "collaboration",
+  "agence",
+  "historique",
+  "groupe WhatsApp",
+  "partage de fichiers",
+  "invité externe",
+  "gratuit"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "L’alternative gratuite à Slack, avec des utilisateurs illimités"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un chat d’équipe ?"
+  ],
+  [
+   "h2",
+   "Organisez. Un canal par client, par projet ou par campagne"
+  ],
+  [
+   "h2",
+   "Mentionnez. Le bon collègue, au bon moment"
+  ],
+  [
+   "h2",
+   "Retrouvez. Les décisions et les échanges passés"
+  ],
+  [
+   "h2",
+   "Canaux, mentions et dossiers clients sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment organiser le chat de son équipe en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Créez un canal"
+  ],
+  [
+   "h3",
+   "2. Invitez un collègue ou un client"
+  ],
+  [
+   "h3",
+   "3. Mentionnez quelqu’un"
+  ],
+  [
+   "h2",
+   "Pensé pour les agences, les équipes marketing et les commerciaux"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Équipe marketing"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "h3",
+   "Dirigeant"
+  ],
+  [
+   "h2",
+   "Le chat, au milieu de votre travail"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "h2",
+   "Un chat d’équipe gratuit, en utilisateurs illimités"
+  ],
+  [
+   "h2",
+   "Chat d’équipe : vos questions"
+  ],
+  [
+   "h3",
+   "Quelle est la meilleure alternative gratuite à Slack ?"
+  ],
+  [
+   "h3",
+   "Le chat d’équipe est-il vraiment gratuit et illimité ?"
+  ],
+  [
+   "h3",
+   "Pourquoi ne pas utiliser un groupe WhatsApp ?"
+  ],
+  [
+   "h3",
+   "Peut-on partager des fichiers dans le chat ?"
+  ],
+  [
+   "h3",
+   "Peut-on inviter un client dans le chat ?"
+  ],
+  [
+   "h2",
+   "Ouvrez le chat de votre équipe aujourd’hui, gratuitement."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › CollabHub › Chat d’équipe"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "L’alternative gratuite à Slack, avec des utilisateurs illimités"
+  ],
+  [
+   "p",
+   "Canaux par client ou par campagne, mentions, messages directs : l’essentiel d’un chat d’équipe comme Slack, sans le payer ni compter les utilisateurs. Et vos échanges restent à côté du CRM et des tâches."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Gratuit, utilisateurs illimités · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/chat), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Abonnement Slack",
+    "Groupes WhatsApp de l’équipe",
+    "Fils d’e-mails internes"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos échanges d’équipe, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un chat d’équipe ?"
+  ],
+  [
+   "p",
+   "Un chat d’équipe est une messagerie interne organisée en canaux : un canal par client, par projet ou par campagne, où l’équipe échange sans encombrer les boîtes mail. Slack est l’outil le plus connu du genre."
+  ],
+  [
+   "p",
+   "Beaucoup d’équipes se rabattent sur des groupes WhatsApp pour ne pas payer, au risque de mélanger vie privée et travail, de perdre les décisions et de ne plus retrouver un fichier. Un chat d’équipe garde chaque sujet à sa place."
+  ],
+  [
+   "p",
+   "Stacbase reprend l’essentiel de Slack, canaux, mentions et messages directs, mais gratuitement et pour un nombre illimité d’utilisateurs. Et le chat vit à côté du CRM, des campagnes et des tâches : on discute d’un client là où se trouve son dossier."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Organisez. Un canal par client, par projet ou par campagne"
+  ],
+  [
+   "p",
+   "Chaque sujet a sa place et son historique."
+  ],
+  [
+   "h2",
+   "Mentionnez. Le bon collègue, au bon moment"
+  ],
+  [
+   "p",
+   "Une @mention et il est prévenu."
+  ],
+  [
+   "h2",
+   "Retrouvez. Les décisions et les échanges passés"
+  ],
+  [
+   "p",
+   "Fini les fils perdus dans un groupe WhatsApp."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Canaux, mentions et dossiers clients sur un même écran"
+  ],
+  [
+   "p",
+   "Le chat se trouve à côté du CRM et des tâches : on parle d’un client là où se trouve son dossier."
+  ],
+  [
+   "small",
+   "Onglets : Canaux · Mentions · Messages directs — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment organiser le chat de son équipe en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Créez un canal"
+  ],
+  [
+   "p",
+   "Un canal par client ou par campagne en cours. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Invitez un collègue ou un client"
+  ],
+  [
+   "p",
+   "Même un externe, sans inscription. (quelques secondes)"
+  ],
+  [
+   "h3",
+   "3. Mentionnez quelqu’un"
+  ],
+  [
+   "p",
+   "Une @mention pour attirer son attention. (quelques secondes)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les agences, les équipes marketing et les commerciaux"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Un canal par client, où le client lui-même est invité."
+  ],
+  [
+   "h3",
+   "Équipe marketing"
+  ],
+  [
+   "p",
+   "Un canal par campagne, du brief au bilan."
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "p",
+   "Les questions internes réglées avant de répondre au client."
+  ],
+  [
+   "h3",
+   "Dirigeant"
+  ],
+  [
+   "p",
+   "Toute l’équipe sur le chat, sans payer par personne."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Le chat, au milieu de votre travail"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "p",
+   "Une demande du chat devient une tâche assignée. → lien « Découvrir » vers /fr/fonctionnalites/gestion-taches-projets"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Les échanges sur un client à côté de sa fiche. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "p",
+   "Les briefs partagés dans le bon canal. → lien « Découvrir » vers /fr/fonctionnalites/notes-partagees"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Un chat d’équipe gratuit, en utilisateurs illimités"
+  ],
+  [
+   "p",
+   "Payer chaque mois pour chaque personne qui parle à son équipe ? Pas chez Stacbase : le chat est gratuit et illimité en utilisateurs, dans tous les plans. Le bouquet Pro à 20 $ ajoute les 24 autres outils."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · Utilisateurs illimités, gratuit pour toujours · Canaux et mentions · Messages directs · Bouton : Ouvrir mon chat gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Les 25 outils, jusqu’à 5 personnes · Des parts de Stacbase : vous devenez copropriétaire · Le chat reste illimité pour toute l’équipe · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec le chat d’équipe gratuit, 24 autres outils inclus",
+    "current": "chat",
+    "hub": "collab",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Chat d’équipe : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Quelle est la meilleure alternative gratuite à Slack ?",
+    "Cherchez des canaux, des mentions, des messages directs et un lien avec vos outils de travail. Stacbase réunit tout cela gratuitement, à côté du CRM, des campagnes et des tâches."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Le chat d’équipe est-il vraiment gratuit et illimité ?",
+    "Oui : gratuit dans tous les plans, Free compris, avec un nombre illimité d’utilisateurs. Invitez toute l’équipe, sans payer par personne."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Pourquoi ne pas utiliser un groupe WhatsApp ?",
+    "Un groupe mélange tous les sujets et les numéros personnels. Un chat d’équipe range chaque client et chaque campagne dans son canal."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on partager des fichiers dans le chat ?",
+    "Oui. Visuels, devis, briefs : partagez vos fichiers dans chaque canal, et retrouvez-les au même endroit que la conversation."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on inviter un client dans le chat ?",
+    "Oui, sans qu’il ait à s’inscrire. Invitez un client, un freelance ou un partenaire dans le canal qui le concerne : il rejoint la conversation en un clic."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Ouvrez le chat de votre équipe aujourd’hui, gratuitement."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

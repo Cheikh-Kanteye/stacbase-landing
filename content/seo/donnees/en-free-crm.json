@@ -1,0 +1,499 @@
+{
+ "name": "CRM (EN)",
+ "url": "/en/features/free-crm",
+ "title": "Free CRM for Small Businesses and Agencies | Stacbase",
+ "meta": "A free CRM that fills itself from emails, WhatsApp and ads: contacts, sales pipeline, dated follow-ups and invoices. Free on every plan, for good.",
+ "kw": [
+  {
+   "q": "free CRM",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 tarifs"
+  },
+  {
+   "q": "CRM for small business",
+   "r": "Secondaire",
+   "w": "Title, H3 FAQ"
+  },
+  {
+   "q": "what is a CRM",
+   "r": "Question",
+   "w": "H2 définition"
+  },
+  {
+   "q": "WhatsApp CRM",
+   "r": "Secondaire",
+   "w": "H3 FAQ, modules"
+  },
+  {
+   "q": "sales pipeline",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  }
+ ],
+ "lex": [
+  "free CRM",
+  "customer relationship management",
+  "contacts",
+  "companies",
+  "sales pipeline",
+  "deal",
+  "follow-up",
+  "lead",
+  "CSV import",
+  "WhatsApp CRM",
+  "quote",
+  "invoice",
+  "small business",
+  "agency"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "A free CRM to track every contact and every deal"
+  ],
+  [
+   "h2",
+   "What is a CRM and what is it for?"
+  ],
+  [
+   "h2",
+   "Organise. A customer file that fills itself"
+  ],
+  [
+   "h2",
+   "Follow up. A dated next action for every prospect"
+  ],
+  [
+   "h2",
+   "Close. From won deal to signed invoice"
+  ],
+  [
+   "h2",
+   "Contact records, sales pipeline and invoices on one screen"
+  ],
+  [
+   "h2",
+   "How to build your sales pipeline in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Import your contacts"
+  ],
+  [
+   "h3",
+   "2. Name your sales stages"
+  ],
+  [
+   "h3",
+   "3. Add your first deal"
+  ],
+  [
+   "h2",
+   "Built for sales teams, agencies and freelancers"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "h3",
+   "Marketing lead"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "h2",
+   "Linked to your invoices, WhatsApp and ads"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h3",
+   "Meta ads"
+  ],
+  [
+   "h2",
+   "A CRM you no longer buy: it is free"
+  ],
+  [
+   "h2",
+   "CRM and customer tracking: your questions"
+  ],
+  [
+   "h3",
+   "What is the best free CRM for a small business?"
+  ],
+  [
+   "h3",
+   "How do I import contacts into a CRM?"
+  ],
+  [
+   "h3",
+   "Can I connect WhatsApp to a CRM?"
+  ],
+  [
+   "h3",
+   "What is a sales pipeline?"
+  ],
+  [
+   "h3",
+   "Is the Stacbase CRM really free?"
+  ],
+  [
+   "h2",
+   "Add your first contacts today."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Marketing › CRM"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "A free CRM to track every contact and every deal"
+  ],
+  [
+   "p",
+   "Contacts that fill themselves from your emails, WhatsApp chats and ads, a sales pipeline with dated follow-ups, and the invoice at the end. At Stacbase, you no longer buy a CRM: it is free."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "Free on every plan · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/crm), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Customer spreadsheet",
+    "Paid CRM subscription",
+    "Notes scattered across apps"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your contacts and deals, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a CRM and what is it for?"
+  ],
+  [
+   "p",
+   "A CRM (customer relationship management) keeps every contact, company and sales opportunity in one place, with the history of each conversation."
+  ],
+  [
+   "p",
+   "For a small business or an agency, it means no forgotten lead: every prospect has a next action with a date, and you can see what is about to close."
+  ],
+  [
+   "p",
+   "At Stacbase, a CRM is no longer something you buy: it is free on every plan, and it fills itself from your emails, WhatsApp chats and ad leads."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Organise. A customer file that fills itself"
+  ],
+  [
+   "p",
+   "Emails, WhatsApp and ad leads, all in one record."
+  ],
+  [
+   "h2",
+   "Follow up. A dated next action for every prospect"
+  ],
+  [
+   "p",
+   "Nothing slips through the cracks."
+  ],
+  [
+   "h2",
+   "Close. From won deal to signed invoice"
+  ],
+  [
+   "p",
+   "Quote, e-signature and invoice in the same flow."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Contact records, sales pipeline and invoices on one screen"
+  ],
+  [
+   "p",
+   "A lead from a Facebook ad becomes a contact, then a deal, then an invoice, without copy-pasting."
+  ],
+  [
+   "small",
+   "Onglets : Pipeline · Contacts · Companies — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to build your sales pipeline in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Import your contacts"
+  ],
+  [
+   "p",
+   "From a CSV file or your mailbox. (about 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Name your sales stages"
+  ],
+  [
+   "p",
+   "New, quote sent, won, for example. (about 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Add your first deal"
+  ],
+  [
+   "p",
+   "A contact, an amount, a next action. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for sales teams, agencies and freelancers"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "p",
+   "Every follow-up dated, every deal visible."
+  ],
+  [
+   "h3",
+   "Marketing lead"
+  ],
+  [
+   "p",
+   "Which campaign brings the customers who pay."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Its own prospects and its clients’ leads."
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "p",
+   "Quotes and invoices without extra software."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Linked to your invoices, WhatsApp and ads"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "p",
+   "The won deal becomes an invoice. → lien « Découvrir » vers /en/features/free-invoicing-software"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "Conversations on the contact record. → lien « Découvrir » vers /en/features/shared-whatsapp-inbox"
+  ],
+  [
+   "h3",
+   "Meta ads"
+  ],
+  [
+   "p",
+   "Every lead linked to its campaign. → lien « Découvrir » vers /en/features/facebook-instagram-ads-manager"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "A CRM you no longer buy: it is free"
+  ],
+  [
+   "p",
+   "The CRM is free on every plan, including Free. Pro adds 5 people and the 24 other tools for $20 a month."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · Free CRM, forever · Contacts, companies and pipeline · CSV import · Bouton : Start your free CRM"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people on the same CRM · Shares in Stacbase: you become a co-owner · CRM linked to WhatsApp, ads and invoices · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Around the free CRM, 24 other tools",
+    "current": "crm",
+    "hub": "marketing",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "CRM and customer tracking: your questions"
+  ],
+  [
+   "faq",
+   [
+    "What is the best free CRM for a small business?",
+    "One whose free plan covers your team and whose next step stays affordable. Stacbase keeps the CRM free on every plan, with 25 tools for $20 a month."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How do I import contacts into a CRM?",
+    "Export them as a CSV file from your current tool or phone, then import the file and match the columns once."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I connect WhatsApp to a CRM?",
+    "Yes. In Stacbase, every WhatsApp conversation is added to the contact record, next to quotes and invoices."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "What is a sales pipeline?",
+    "It is the list of your sales stages, from first contact to signature, with your deals placed in each stage."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Is the Stacbase CRM really free?",
+    "Yes, on every plan including Free. At Stacbase, a CRM is no longer something you buy."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Add your first contacts today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

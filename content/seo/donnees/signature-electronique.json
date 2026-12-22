@@ -1,0 +1,505 @@
+{
+ "name": "E-Sign",
+ "url": "/fr/fonctionnalites/signature-electronique",
+ "title": "Signature électronique de devis et contrats | Stacbase",
+ "meta": "Faites signer devis et contrats en ligne, depuis un simple téléphone, avec une signature électronique reconnue et certifiée dans le monde entier. Dès 5 $/mois.",
+ "kw": [
+  {
+   "q": "signature électronique",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "signer un devis en ligne",
+   "r": "Secondaire",
+   "w": "H1, lead"
+  },
+  {
+   "q": "comment signer un document électroniquement",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "signature électronique certifiée",
+   "r": "Secondaire",
+   "w": "Définition, H3 FAQ, mention sous les boutons"
+  },
+  {
+   "q": "valeur légale signature électronique",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "prix signature électronique",
+   "r": "Question",
+   "w": "H3 FAQ, H2 tarifs"
+  }
+ ],
+ "lex": [
+  "signature électronique",
+  "signer en ligne",
+  "devis",
+  "contrat",
+  "bon de commande",
+  "PDF",
+  "signataire",
+  "champ de signature",
+  "valeur légale",
+  "preuve",
+  "horodatage",
+  "XDOCAUT",
+  "eIDAS",
+  "CRM",
+  "facture"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Faites signer vos devis et contrats en ligne, sans imprimer"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la signature électronique ?"
+  ],
+  [
+   "h2",
+   "Importez. Votre devis ou votre contrat en PDF"
+  ],
+  [
+   "h2",
+   "Placez. Les champs de signature, de date et de nom"
+  ],
+  [
+   "h2",
+   "Envoyez. Une signature depuis le téléphone du client"
+  ],
+  [
+   "h2",
+   "Devis, signatures et deals sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment faire signer un document en ligne en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Importez un document"
+  ],
+  [
+   "h3",
+   "2. Placez les champs"
+  ],
+  [
+   "h3",
+   "3. Envoyez à signer"
+  ],
+  [
+   "h2",
+   "Pensé pour les commerciaux, les agences et les freelances"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h3",
+   "PME"
+  ],
+  [
+   "h2",
+   "Avant et après la signature"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "h2",
+   "La signature électronique, dès 5 $ par mois"
+  ],
+  [
+   "h2",
+   "Signature électronique : vos questions"
+  ],
+  [
+   "h3",
+   "Comment signer un document électroniquement ?"
+  ],
+  [
+   "h3",
+   "La signature électronique a-t-elle une valeur légale ?"
+  ],
+  [
+   "h3",
+   "Combien coûte une signature électronique ?"
+  ],
+  [
+   "h3",
+   "Le client doit-il créer un compte pour signer ?"
+  ],
+  [
+   "h3",
+   "Peut-on faire signer plusieurs personnes ?"
+  ],
+  [
+   "h2",
+   "Faites signer votre prochain devis aujourd’hui."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › DocHub › E-Sign"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Faites signer vos devis et contrats en ligne, sans imprimer"
+  ],
+  [
+   "p",
+   "Importez le document, placez les champs de signature et envoyez-le : votre client signe depuis son téléphone, et le deal avance dans le CRM."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Certifiée XDOCAUT, reconnue dans le monde entier · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/esign), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Impression, signature, scan",
+    "Outil de signature séparé",
+    "Relances par e-mail"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos signatures électroniques, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la signature électronique ?"
+  ],
+  [
+   "p",
+   "La signature électronique permet de signer un document à distance, depuis un ordinateur ou un téléphone, sans l’imprimer. Elle garde une trace de qui a signé, quand et sur quel document."
+  ],
+  [
+   "p",
+   "Pour un devis ou un contrat commercial, elle raccourcit le délai entre l’accord et le démarrage : le client signe le jour même, où qu’il soit. Celle de Stacbase repose sur XDOCAUT, une solution reconnue et certifiée dans le monde entier : vos devis et contrats signés en ligne engagent vos clients à Dakar, à Abidjan comme à Paris."
+  ],
+  [
+   "p",
+   "Dans Stacbase, la signature est reliée au CRM et aux factures : le devis signé fait avancer le deal, puis devient une facture."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Importez. Votre devis ou votre contrat en PDF"
+  ],
+  [
+   "p",
+   "Le document que vous utilisez déjà."
+  ],
+  [
+   "h2",
+   "Placez. Les champs de signature, de date et de nom"
+  ],
+  [
+   "p",
+   "Glissez chaque champ là où le client doit signer."
+  ],
+  [
+   "h2",
+   "Envoyez. Une signature depuis le téléphone du client"
+  ],
+  [
+   "p",
+   "Suivez l’ouverture et la signature en direct."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Devis, signatures et deals sur un même écran"
+  ],
+  [
+   "p",
+   "Un devis signé fait avancer le deal dans le CRM et prépare la facture."
+  ],
+  [
+   "small",
+   "Onglets : À signer · Signés · Modèles — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment faire signer un document en ligne en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Importez un document"
+  ],
+  [
+   "p",
+   "Un PDF de devis, de contrat ou de bon de commande. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Placez les champs"
+  ],
+  [
+   "p",
+   "Signature, date et nom, là où il faut. (environ 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Envoyez à signer"
+  ],
+  [
+   "p",
+   "Le client reçoit un lien et signe depuis son téléphone. (quelques secondes)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les commerciaux, les agences et les freelances"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "p",
+   "Le devis signé le jour même de l’accord."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Les contrats clients signés sans rendez-vous."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Ses propositions signées avant de commencer."
+  ],
+  [
+   "h3",
+   "PME"
+  ],
+  [
+   "p",
+   "Les bons de commande sans papier."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Avant et après la signature"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Le devis signé fait avancer le deal. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Le document signé devient une facture. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "p",
+   "Les conditions négociées gardées dans le dossier client. → lien « Découvrir » vers /fr/fonctionnalites/notes-partagees"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "La signature électronique, dès 5 $ par mois"
+  ],
+  [
+   "p",
+   "La signature électronique est incluse dans les plans payants : 20 signatures par mois en Solo, illimitées en Pro."
+  ],
+  [
+   "card",
+   "Solo — 5 $ /mois · 20 signatures électroniques par mois · Devis, contrats, bons de commande · Suivi des signatures · Bouton : Choisir Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Signatures illimitées, jusqu’à 5 personnes · Des parts de Stacbase : vous devenez copropriétaire · Signature reliée au CRM et aux factures · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Large à 150 $/mois pour plusieurs marques. Le CRM reste gratuit dans tous les plans. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec la signature électronique, 24 autres outils inclus",
+    "current": "esign",
+    "hub": "doc",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Signature électronique : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Comment signer un document électroniquement ?",
+    "Importez le PDF, placez les champs de signature, puis envoyez le lien au signataire. Il signe depuis son ordinateur ou son téléphone."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "La signature électronique a-t-elle une valeur légale ?",
+    "Oui. Stacbase s’appuie sur XDOCAUT, une solution de signature électronique reconnue et certifiée dans le monde entier : vos devis et contrats signés en ligne ont valeur d’engagement, pour vous comme pour vos clients."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte une signature électronique ?",
+    "Chez Stacbase, 20 signatures par mois sont incluses en Solo à 5 $, et elles sont illimitées en Pro."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Le client doit-il créer un compte pour signer ?",
+    "Oui, une inscription rapide est demandée au signataire : elle l’identifie et sécurise la valeur de sa signature."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on faire signer plusieurs personnes ?",
+    "Oui. Ajoutez autant de signataires que nécessaire sur un même document : associés, client, fournisseur. Chacun signe de son côté, et vous suivez qui a signé."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Faites signer votre prochain devis aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

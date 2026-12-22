@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment envoyer un message WhatsApp à plusieurs personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour quelques contacts, une liste de diffusion du téléphone suffit. Au-delà, passez par WhatsApp Business : Stacbase envoie votre modèle validé à toute une liste et suit les lectures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on être bloqué en envoyant des messages WhatsApp en masse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si les destinataires signalent vos messages ou n’ont pas accepté d’être contactés. Écrivez seulement à des clients qui ont donné leur accord, avec des modèles validés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte l’envoi de messages WhatsApp en masse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chez Stacbase, la diffusion est incluse dès Solo à 5 $ par mois avec 2 500 messages.  Frais de conversation de Meta selon le pays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il WhatsApp Business pour envoyer en masse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Stacbase s’appuie sur la plateforme WhatsApp Business : vous connectez le numéro de votre entreprise une fois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les réponses des clients arrivent-elles dans Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, dans la boîte WhatsApp partagée de l’équipe, rattachées à la fiche du contact."
+      }
+    }
+  ]
+}

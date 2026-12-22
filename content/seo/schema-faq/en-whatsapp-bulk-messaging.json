@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I send a WhatsApp message to many people?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a few contacts, a phone broadcast list works. Beyond that, use WhatsApp Business: Stacbase sends your approved template to a whole list and tracks reads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my number get blocked for bulk messaging?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if recipients report your messages or never agreed to be contacted. Only message customers who opted in, with approved templates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does WhatsApp bulk messaging cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Stacbase, broadcasting is included from Solo at $5 a month with 2,500 messages.  Meta conversation fees by country."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need WhatsApp Business to send in bulk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stacbase runs on the WhatsApp Business platform: you connect your business number once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do customer replies arrive in Stacbase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in the team’s shared WhatsApp inbox, linked to the contact record."
+      }
+    }
+  ]
+}

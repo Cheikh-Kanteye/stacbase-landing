@@ -1,0 +1,628 @@
+{
+ "name": "Publication de posts",
+ "url": "/fr/fonctionnalites/programmer-posts-reseaux-sociaux",
+ "title": "Programmer un post Instagram, Facebook, LinkedIn | Stacbase",
+ "meta": "Programmez vos publications Instagram, Facebook et LinkedIn à l’avance : aperçu par réseau, file d’attente, publication automatique. Gratuit sur 3 comptes.",
+ "kw": [
+  {
+   "q": "programmer un post (Instagram, Facebook, LinkedIn)",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 étapes"
+  },
+  {
+   "q": "programmation de posts réseaux sociaux",
+   "r": "Secondaire",
+   "w": "H2 définition, AllTools"
+  },
+  {
+   "q": "programmer une publication Facebook",
+   "r": "Question",
+   "w": "H3 FAQ, réponse en 2 phrases"
+  },
+  {
+   "q": "programmer un post Instagram gratuitement",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "meilleure heure pour publier",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "calendrier éditorial réseaux sociaux",
+   "r": "Exclu",
+   "w": "Réservé à la page Calendrier éditorial"
+  }
+ ],
+ "lex": [
+  "programmer un post",
+  "publication automatique",
+  "file d’attente",
+  "aperçu par réseau",
+  "brouillon",
+  "rythme de publication",
+  "carrousel",
+  "Reels",
+  "Stories",
+  "meilleure heure pour publier",
+  "statistiques de publication",
+  "community manager",
+  "algorithme",
+  "contenu à l’avance",
+  "Instagram",
+  "Facebook",
+  "LinkedIn",
+  "réseaux sociaux"
+ ],
+ "og": {
+  "title": "Programmez vos posts Instagram, Facebook et LinkedIn en une seule fois",
+  "description": "Un brouillon, un aperçu par réseau, une file d’attente partagée. Gratuit sur 3 comptes."
+ },
+ "outline": [
+  [
+   "h1",
+   "Programmez vos posts Instagram, Facebook et LinkedIn en une seule fois"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la programmation de posts sur les réseaux sociaux ?"
+  ],
+  [
+   "h2",
+   "Écrivez. Un brouillon unique, un aperçu par réseau social"
+  ],
+  [
+   "h2",
+   "Planifiez. Une file d’attente partagée avec toute l’équipe"
+  ],
+  [
+   "h2",
+   "Publiez. La publication automatique, à l’heure choisie"
+  ],
+  [
+   "h2",
+   "Rédaction, file d’attente et statistiques au même endroit"
+  ],
+  [
+   "h2",
+   "Comment programmer une publication en 3 étapes"
+  ],
+  [
+   "h3",
+   "Connectez vos réseaux sociaux"
+  ],
+  [
+   "h3",
+   "Écrivez votre post"
+  ],
+  [
+   "h3",
+   "Choisissez l’heure"
+  ],
+  [
+   "h2",
+   "Pensé pour les community managers, les freelances et les agences"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "h2",
+   "Après la publication : publicité, messages et briefs"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "h3",
+   "Boîte de réception"
+  ],
+  [
+   "h3",
+   "Notes et briefs"
+  ],
+  [
+   "h2",
+   "Gratuit jusqu’à 3 comptes de réseaux sociaux"
+  ],
+  [
+   "h2",
+   "Publier sur les réseaux sociaux : vos questions"
+  ],
+  [
+   "h3",
+   "Comment programmer une publication sur Facebook ?"
+  ],
+  [
+   "h3",
+   "Peut-on programmer un post Instagram gratuitement ?"
+  ],
+  [
+   "h3",
+   "Quelle est la meilleure heure pour publier sur les réseaux sociaux ?"
+  ],
+  [
+   "h3",
+   "Peut-on programmer un post LinkedIn ?"
+  ],
+  [
+   "h3",
+   "Que devient un post programmé si je change de plan ?"
+  ],
+  [
+   "h2",
+   "Programmez votre premier post aujourd’hui."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Marketing › Publication de posts"
+  ],
+  [
+   "h1",
+   "Programmez vos posts Instagram, Facebook et LinkedIn en une seule fois"
+  ],
+  [
+   "p",
+   "Rédigez une publication, ajustez-la pour chaque réseau et laissez Stacbase la diffuser à l’heure choisie, pendant que vous préparez la suite."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗"
+  ],
+  [
+   "cta",
+   "Voir la démo"
+  ],
+  [
+   "small",
+   "Plan Free à 0 $/mois · Inclus dès le plan Free · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : Écran Publication de posts, données d’exemple"
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Outil de planification",
+    "Calendrier partagé",
+    "Banque de brouillons"
+   ]
+  ],
+  [
+   "small",
+   "[X] $ · par mois, calculé avec le simulateur"
+  ],
+  [
+   "section",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "p",
+   "Use."
+  ],
+  [
+   "p",
+   "Programmez vos posts, et 24 autres outils, dans un seul espace."
+  ],
+  [
+   "p",
+   "Pay."
+  ],
+  [
+   "p",
+   "Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin."
+  ],
+  [
+   "p",
+   "Co-own."
+  ],
+  [
+   "p",
+   "Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+  ],
+  [
+   "p",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc."
+  ],
+  [
+   "cta",
+   "Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la programmation de posts sur les réseaux sociaux ?"
+  ],
+  [
+   "p",
+   "Programmer un post, c’est le rédiger à l’avance et fixer sa date de publication. L’outil le diffuse ensuite automatiquement sur Instagram, Facebook ou LinkedIn, même quand vous êtes hors ligne."
+  ],
+  [
+   "p",
+   "Pour un community manager, la programmation évite de publier dans l’urgence et garde un rythme de publication régulier, un signal que les algorithmes des réseaux sociaux récompensent. Elle permet aussi de préparer une semaine de contenus en une seule séance : carrousels, Reels, Stories ou simples publications."
+  ],
+  [
+   "p",
+   "Dans Stacbase, chaque post rejoint une file d’attente visible par toute l’équipe. Vous voyez l’aperçu propre à chaque réseau et le statut de chaque publication : brouillon, programmée ou publiée."
+  ],
+  [
+   "h2",
+   "Écrivez. Un brouillon unique, un aperçu par réseau social"
+  ],
+  [
+   "p",
+   "Un seul brouillon pour tous vos réseaux. Stacbase adapte le format et vous signale ce qui dépasse."
+  ],
+  [
+   "small",
+   "Instagram · Facebook · LinkedIn"
+  ],
+  [
+   "h2",
+   "Planifiez. Une file d’attente partagée avec toute l’équipe"
+  ],
+  [
+   "p",
+   "Choisissez le jour et l’heure de chaque post. Votre équipe voit la même file d’attente que vous, sans doublon ni oubli."
+  ],
+  [
+   "h2",
+   "Publiez. La publication automatique, à l’heure choisie"
+  ],
+  [
+   "p",
+   "Stacbase publie à l’heure dite et vous montre ce qui est parti, programmé ou encore en brouillon."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement"
+  ],
+  [
+   "h2",
+   "Rédaction, file d’attente et statistiques au même endroit"
+  ],
+  [
+   "p",
+   "La publication vit à côté de vos notes, de vos pubs et de votre boîte de réception d’équipe. Un clic pour passer de l’un à l’autre."
+  ],
+  [
+   "small",
+   "Onglets : Composer · Calendrier · Validation d’équipe · Statistiques"
+  ],
+  [
+   "note",
+   "Visuel : Écran Composer, données d’exemple"
+  ],
+  [
+   "small",
+   "Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment programmer une publication en 3 étapes"
+  ],
+  [
+   "small",
+   "1"
+  ],
+  [
+   "h3",
+   "Connectez vos réseaux sociaux"
+  ],
+  [
+   "p",
+   "Instagram, Facebook et LinkedIn, en un clic chacun."
+  ],
+  [
+   "small",
+   "Durée : environ 1 minute"
+  ],
+  [
+   "small",
+   "2"
+  ],
+  [
+   "h3",
+   "Écrivez votre post"
+  ],
+  [
+   "p",
+   "Texte, image ou vidéo, avec un aperçu par réseau."
+  ],
+  [
+   "small",
+   "Durée : environ 1 minute"
+  ],
+  [
+   "small",
+   "3"
+  ],
+  [
+   "h3",
+   "Choisissez l’heure"
+  ],
+  [
+   "p",
+   "Stacbase publie pour vous, même quand vous êtes hors ligne."
+  ],
+  [
+   "small",
+   "Durée : moins d’une minute"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les community managers, les freelances et les agences"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "Toute la semaine de contenu, sur un seul écran."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Plusieurs clients, un calendrier par marque."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Le client voit ce qui part et quand."
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "p",
+   "Ce qui est parti, ce qui attend, qui s’en charge."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Après la publication : publicité, messages et briefs"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "p",
+   "Transformez un post qui marche en publicité, sans quitter Stacbase."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/publicite-facebook-instagram"
+  ],
+  [
+   "h3",
+   "Boîte de réception"
+  ],
+  [
+   "p",
+   "Les commentaires et messages arrivent au même endroit."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/regrouper-boites-mail"
+  ],
+  [
+   "h3",
+   "Notes et briefs"
+  ],
+  [
+   "p",
+   "Partez du brief du client pour écrire vos posts."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/notes-partagees"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Gratuit jusqu’à 3 comptes de réseaux sociaux"
+  ],
+  [
+   "p",
+   "Le plan Free suffit pour lancer votre rythme de publication. Les plans payants n’achètent pas une fonction : ils ouvrent toute la plateforme."
+  ],
+  [
+   "small",
+   "Plan Free"
+  ],
+  [
+   "small",
+   "0 $ · /mois"
+  ],
+  [
+   "p",
+   "Gratuit jusqu’à 3 comptes connectés"
+  ],
+  [
+   "list",
+   [
+    "Instagram, Facebook et LinkedIn",
+    "Calendrier et publication automatique"
+   ]
+  ],
+  [
+   "cta",
+   "Commencer gratuitement"
+  ],
+  [
+   "small",
+   "Pro · Recommandé"
+  ],
+  [
+   "small",
+   "20 $ · /mois pour les 25 outils"
+  ],
+  [
+   "p",
+   "soit 0,80 $ par outil · 0,64 $ en paiement annuel"
+  ],
+  [
+   "p",
+   "15 comptes connectés, jusqu’à 5 personnes"
+  ],
+  [
+   "list",
+   [
+    "Publication, pubs, CRM, factures et tous les autres outils",
+    "Des parts de Stacbase : vous devenez copropriétaire"
+   ]
+  ],
+  [
+   "cta",
+   "Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Comparer les plans"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec la programmation de posts, 24 autres outils inclus",
+    "current": "posts",
+    "hub": "marketing"
+   }
+  ],
+  [
+   "h2",
+   "Publier sur les réseaux sociaux : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Comment programmer une publication sur Facebook ?",
+    "Connectez votre page Facebook à Stacbase, rédigez le post, choisissez la date et l’heure, puis cliquez sur Programmer. La publication part toute seule, même si votre ordinateur est éteint."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on programmer un post Instagram gratuitement ?",
+    "Oui. Le plan Free de Stacbase permet de programmer vos posts Instagram, Facebook et LinkedIn sur 3 comptes connectés, sans frais."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle est la meilleure heure pour publier sur les réseaux sociaux ?",
+    "Elle dépend de votre audience. Programmez vos posts sur plusieurs créneaux pendant deux semaines, puis comparez les statistiques de chaque publication pour garder les meilleurs horaires."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on programmer un post LinkedIn ?",
+    "Oui. LinkedIn est pris en charge avec Instagram et Facebook, et vous choisissez les réseaux post par post."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Que devient un post programmé si je change de plan ?",
+    "Il reste programmé. Vos brouillons, vos publications à venir et votre historique restent en place."
+   ]
+  ],
+  [
+   "small",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Programmez votre premier post aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗"
+  ],
+  [
+   "cta",
+   "Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ],
+  [
+   "small",
+   "stacbase"
+  ],
+  [
+   "small",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "small",
+   "Manifeste · Espace de travail · Abonnement · Confidentialité"
+  ]
+ ]
+}

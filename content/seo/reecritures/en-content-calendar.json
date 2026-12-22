@@ -1,0 +1,480 @@
+{
+ "name": "Content calendar (EN)",
+ "url": "/en/features/content-calendar",
+ "title": "Social Media Content Calendar, Free to Start | Stacbase",
+ "meta": "Plan your Instagram, Facebook, TikTok and LinkedIn posts on a shared calendar, with a mockup per post and client approval by link. Free to get started.",
+ "kw": [
+  {
+   "q": "content calendar",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "social media content calendar",
+   "r": "Secondaire",
+   "w": "Lead, verbes"
+  },
+  {
+   "q": "how to create a content calendar",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "content calendar template",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "editorial calendar",
+   "r": "Variante",
+   "w": "Définition"
+  }
+ ],
+ "lex": [
+  "content calendar",
+  "editorial calendar",
+  "content plan",
+  "posting schedule",
+  "social media",
+  "newsletter",
+  "WhatsApp",
+  "campaign",
+  "week view",
+  "month view",
+  "team",
+  "deadline",
+  "marketing plan",
+  "template"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "A content calendar to plan your social media posts"
+  ],
+  [
+   "h2",
+   "What is a content calendar?"
+  ],
+  [
+   "h2",
+   "Plan. A week and month view for every network"
+  ],
+  [
+   "h2",
+   "Coordinate. One plan the whole team can see"
+  ],
+  [
+   "h2",
+   "Get approval. The client approves or comments on each post"
+  ],
+  [
+   "h2",
+   "Mockups, approvals and PDF export on one screen"
+  ],
+  [
+   "h2",
+   "How to build a content calendar in 3 steps"
+  ],
+  [
+   "h3",
+   "1. List the key moments"
+  ],
+  [
+   "h3",
+   "2. Schedule your content"
+  ],
+  [
+   "h3",
+   "3. Share it with the client"
+  ],
+  [
+   "h2",
+   "Built for marketing teams, agencies and community managers"
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Founder"
+  ],
+  [
+   "h2",
+   "Next to your calendar"
+  ],
+  [
+   "h3",
+   "Social media scheduler"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "h3",
+   "Tasks"
+  ],
+  [
+   "h2",
+   "A free content calendar to get started"
+  ],
+  [
+   "h2",
+   "Content calendars: your questions"
+  ],
+  [
+   "h2",
+   "Plan next month today."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Marketing › Content calendar"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "A content calendar to plan your social media posts"
+  ],
+  [
+   "p",
+   "Your Instagram, Facebook, TikTok and LinkedIn posts on one shared calendar, with a mockup for each, so you plan the week without gaps and get it approved by the client."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "Free plan at $0/month · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/calendar), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Planning spreadsheet",
+    "Mockups sent one by one",
+    "Client approvals over chat"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your post calendar, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a content calendar?"
+  ],
+  [
+   "p",
+   "A content calendar is a shared plan of the posts your brand publishes on social media, each placed on a date and a network."
+  ],
+  [
+   "p",
+   "It keeps a team aligned. Everyone sees what goes out this week, gaps become obvious, and two campaigns never land on the same customer on the same day."
+  ],
+  [
+   "p",
+   "In Stacbase, the calendar holds your Instagram, Facebook, TikTok and LinkedIn posts in a week or month view. Each post has its mockup, and you share the calendar with your client to approve, reject or comment on each one."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Plan. A week and month view for every network"
+  ],
+  [
+   "p",
+   "Spot the empty days and place each post at the right moment."
+  ],
+  [
+   "h2",
+   "Coordinate. One plan the whole team can see"
+  ],
+  [
+   "p",
+   "No more “who is posting what today?”."
+  ],
+  [
+   "h2",
+   "Get approval. The client approves or comments on each post"
+  ],
+  [
+   "p",
+   "Send a link: the client approves, rejects or comments, without an account."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Mockups, approvals and PDF export on one screen"
+  ],
+  [
+   "p",
+   "Each post has a mockup per network. Export the mockups as a PDF, ordered by date, to present them to the client."
+  ],
+  [
+   "small",
+   "Onglets : Week · Month · Channels — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to build a content calendar in 3 steps"
+  ],
+  [
+   "h3",
+   "1. List the key moments"
+  ],
+  [
+   "p",
+   "Launches, holidays, events, offers. (about 10 minutes)"
+  ],
+  [
+   "h3",
+   "2. Schedule your content"
+  ],
+  [
+   "p",
+   "Pick the networks, the date and the visual. (about 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Share it with the client"
+  ],
+  [
+   "p",
+   "One link to approve, reject or comment. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for marketing teams, agencies and community managers"
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "p",
+   "Every post of the month planned in one place."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "One calendar per client, nothing forgotten."
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "The month planned before it starts."
+  ],
+  [
+   "h3",
+   "Founder"
+  ],
+  [
+   "p",
+   "A clear view of what the brand says, and when."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Next to your calendar"
+  ],
+  [
+   "h3",
+   "Social media scheduler"
+  ],
+  [
+   "p",
+   "Then schedule your posts for automatic publishing. → lien « Découvrir » vers /en/features/social-media-scheduler"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "p",
+   "Start from the client brief to write your posts. → lien « Découvrir » vers /en/features/shared-notes-app"
+  ],
+  [
+   "h3",
+   "Tasks"
+  ],
+  [
+   "p",
+   "Share out content production across the team. → lien « Découvrir » vers /en/features/free-task-management"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "A free content calendar to get started"
+  ],
+  [
+   "p",
+   "Included in the Free plan. Paid plans add accounts, people and all 25 tools."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · Content calendar included · Week and month views · Client approval · Bouton : Start for free"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people on the same calendars · Shares in Stacbase: you become a co-owner · Automatic publishing on 10 social accounts · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With the content calendar, 24 other tools included",
+    "current": "calendar",
+    "hub": "marketing",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Content calendars: your questions"
+  ],
+  [
+   "faq",
+   [
+    "How do I create a content calendar?",
+    "List the key moments of the month, pick your networks, then place each post on a date. In Stacbase, every post has its mockup, and the client approves it from a link."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "What is the difference between a content calendar and a posting schedule?",
+    "A posting schedule lists the posts to put online. A content calendar is where you prepare them: networks, dates, mockups and client approval."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Is there a free content calendar template?",
+    "A spreadsheet can work, but without mockups or approvals. The Stacbase content calendar is included in the Free plan."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I share the calendar with my team?",
+    "Yes. The whole team sees the same calendar, up to 5 people on Pro."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can a client approve the calendar?",
+    "Yes. Send them a link: they approve, reject or comment on each post, without creating an account."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Plan next month today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ],
+ "_reecriture": "Réécrite le 2026-12-22 pour coller au produit : voir docs/seo-integration-a-confirmer.md"
+}

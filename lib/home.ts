@@ -61,7 +61,7 @@ export const HOME = {
     faqTitle: 'Before you add another tool, read this.',
     footer: {
       nav: 'Footer',
-      links: [['#manifesto', 'Manifesto'], ['#workspace', 'Workspace'], ['#membership', 'Membership'], ['/adafri', 'About'], ['/careers', 'Careers'], ['/en/radar', 'Social radar'], ['/en/sports-betting-advertising', 'Betting advertising']],
+      links: [['#manifesto', 'Manifesto'], ['#workspace', 'Workspace'], ['#membership', 'Membership'], ['/en/features', 'Features'], ['/en/countries', 'Countries'], ['/adafri', 'About'], ['/careers', 'Careers'], ['/en/radar', 'Social radar'], ['/en/sports-betting-advertising', 'Betting advertising']],
       privacy: 'Privacy',
       terms: 'Terms',
     },
@@ -122,7 +122,7 @@ export const HOME = {
     faqTitle: 'Avant d’ajouter un outil de plus, lisez ceci.',
     footer: {
       nav: 'Pied de page',
-      links: [['#manifesto', 'Manifeste'], ['#workspace', 'Espace de travail'], ['#membership', 'Adhésion'], ['/adafri', 'À propos'], ['/careers', 'Carrières'], ['/radar', 'Radar social'], ['/publicite-paris-sportifs', 'Publicité paris sportifs']],
+      links: [['#manifesto', 'Manifeste'], ['#workspace', 'Espace de travail'], ['#membership', 'Adhésion'], ['/fr/fonctionnalites', 'Fonctionnalités'], ['/fr/alternatives', 'Comparatifs'], ['/fr/pays', 'Pays'], ['/adafri', 'À propos'], ['/careers', 'Carrières'], ['/radar', 'Radar social'], ['/publicite-paris-sportifs', 'Publicité paris sportifs']],
       privacy: 'Confidentialité',
       terms: 'Conditions',
     },

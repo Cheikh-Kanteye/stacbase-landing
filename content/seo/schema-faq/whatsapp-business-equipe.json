@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Peut-on utiliser WhatsApp Business à plusieurs ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L’application seule se limite à quelques appareils. Avec Stacbase, toute l’équipe répond depuis le même numéro, chacun sur son ordinateur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle différence entre l’application WhatsApp Business et l’API ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L’application convient à un petit commerce. La plateforme API, utilisée par Stacbase, permet les boîtes partagées, les diffusions et le lien avec un CRM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on garder son numéro WhatsApp actuel ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Conditions de migration d’un numéro WhatsApp existant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les conversations sont-elles reliées au CRM ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque conversation s’ajoute à la fiche du contact, avec ses devis et ses factures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de numéros WhatsApp peut-on connecter ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1 numéro en Solo, 3 en Pro et 10 en Large."
+      }
+    }
+  ]
+}

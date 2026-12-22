@@ -1,0 +1,504 @@
+{
+ "name": "Calendrier éditorial",
+ "url": "/fr/fonctionnalites/calendrier-editorial",
+ "title": "Calendrier éditorial réseaux sociaux et e-mails | Stacbase",
+ "meta": "Posts, e-mails, WhatsApp et publicités sur un seul calendrier éditorial partagé : planifiez le mois sans trous ni doublons. Gratuit pour commencer.",
+ "kw": [
+  {
+   "q": "calendrier éditorial",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "calendrier éditorial réseaux sociaux",
+   "r": "Secondaire",
+   "w": "Title, définition"
+  },
+  {
+   "q": "comment faire un calendrier éditorial",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "modèle calendrier éditorial gratuit",
+   "r": "Question",
+   "w": "H3 FAQ, H2 tarifs"
+  },
+  {
+   "q": "planning de publication",
+   "r": "Variante",
+   "w": "H3 FAQ"
+  }
+ ],
+ "lex": [
+  "calendrier éditorial",
+  "planning",
+  "ligne éditoriale",
+  "temps forts",
+  "vue semaine",
+  "vue mois",
+  "posts",
+  "newsletter",
+  "e-mailing",
+  "WhatsApp",
+  "campagne",
+  "date de publication",
+  "doublon",
+  "community manager",
+  "équipe marketing",
+  "Tabaski",
+  "fin d’année"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Un calendrier éditorial pour tous vos contenus marketing"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un calendrier éditorial ?"
+  ],
+  [
+   "h2",
+   "Planifiez. Une vue semaine et une vue mois pour tous les canaux"
+  ],
+  [
+   "h2",
+   "Coordonnez. Une seule planification, visible par toute l’équipe"
+  ],
+  [
+   "h2",
+   "Ajustez. Un contenu déplacé en un geste"
+  ],
+  [
+   "h2",
+   "Posts, e-mails, WhatsApp et publicités sur la même ligne de temps"
+  ],
+  [
+   "h2",
+   "Comment construire votre calendrier éditorial en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Ouvrez la vue mois"
+  ],
+  [
+   "h3",
+   "2. Planifiez un contenu"
+  ],
+  [
+   "h3",
+   "3. Déplacez si besoin"
+  ],
+  [
+   "h2",
+   "Pensé pour les responsables marketing, les community managers et les agences"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h2",
+   "Ce qui alimente votre calendrier"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "h2",
+   "Un calendrier éditorial gratuit pour commencer"
+  ],
+  [
+   "h2",
+   "Calendrier éditorial : vos questions"
+  ],
+  [
+   "h3",
+   "Comment faire un calendrier éditorial ?"
+  ],
+  [
+   "h3",
+   "Quelle différence entre un calendrier éditorial et un planning de publication ?"
+  ],
+  [
+   "h3",
+   "Existe-t-il un modèle de calendrier éditorial gratuit ?"
+  ],
+  [
+   "h3",
+   "Peut-on partager le calendrier avec son équipe ?"
+  ],
+  [
+   "h3",
+   "Le calendrier inclut-il les campagnes publicitaires ?"
+  ],
+  [
+   "h2",
+   "Planifiez votre mois de contenus aujourd’hui."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Inclus dans le plan Free"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Marketing › Calendrier éditorial"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Un calendrier éditorial pour tous vos contenus marketing"
+  ],
+  [
+   "p",
+   "Posts, e-mails, diffusions WhatsApp et publicités sur un seul calendrier partagé, pour planifier la semaine sans trous ni doublons."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Plan Free à 0 $/mois · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/calendar), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Tableur de planning",
+    "Calendrier partagé",
+    "Post-it de l’équipe"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Un calendrier pour tous vos contenus, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un calendrier éditorial ?"
+  ],
+  [
+   "p",
+   "Un calendrier éditorial est le planning de tous les contenus qu’une marque publie : posts, newsletters, campagnes publicitaires et messages. Il indique quoi publier, où, quand et sur quel canal."
+  ],
+  [
+   "p",
+   "Pour une équipe marketing, il évite les semaines vides, les doublons et les campagnes qui se chevauchent. Il aide aussi à tenir une ligne éditoriale cohérente autour des temps forts : soldes, fêtes, lancements, Tabaski ou fin d’année."
+  ],
+  [
+   "p",
+   "Dans Stacbase, le calendrier rassemble ce que vous programmez dans les autres outils : publications sur les réseaux sociaux, e-mailing, diffusions WhatsApp et campagnes Meta. Vous déplacez un contenu vers un autre jour en le faisant glisser."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Planifiez. Une vue semaine et une vue mois pour tous les canaux"
+  ],
+  [
+   "p",
+   "Ouvrez le mois, repérez les jours vides et placez chaque contenu au bon moment."
+  ],
+  [
+   "h2",
+   "Coordonnez. Une seule planification, visible par toute l’équipe"
+  ],
+  [
+   "p",
+   "Chacun voit ce qui part et quand, sans tableur à mettre à jour."
+  ],
+  [
+   "h2",
+   "Ajustez. Un contenu déplacé en un geste"
+  ],
+  [
+   "p",
+   "Un imprévu ? Faites glisser le contenu vers un autre jour, il garde ses réglages."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Posts, e-mails, WhatsApp et publicités sur la même ligne de temps"
+  ],
+  [
+   "p",
+   "Le calendrier lit ce que vous programmez dans chaque outil de Stacbase. Rien à recopier."
+  ],
+  [
+   "small",
+   "Onglets : Vue semaine · Vue mois · Par canal — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment construire votre calendrier éditorial en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Ouvrez la vue mois"
+  ],
+  [
+   "p",
+   "Repérez les temps forts du mois et les jours sans contenu. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Planifiez un contenu"
+  ],
+  [
+   "p",
+   "Choisissez le canal, la date et l’heure. (environ 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Déplacez si besoin"
+  ],
+  [
+   "p",
+   "Faites glisser un contenu vers un autre jour. (quelques secondes)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les responsables marketing, les community managers et les agences"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "p",
+   "Toute la communication du mois sur un écran."
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "Les posts calés autour des newsletters et des pubs."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Un calendrier par client, sans mélanger."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Ses semaines de contenu préparées d’avance."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Ce qui alimente votre calendrier"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "p",
+   "Chaque post programmé apparaît dans le calendrier. → lien « Découvrir » vers /fr/fonctionnalites/programmer-posts-reseaux-sociaux"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "p",
+   "Vos newsletters placées à côté de vos posts. → lien « Découvrir » vers /fr/fonctionnalites/emailing-newsletter"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "p",
+   "Vos campagnes visibles sur la même ligne de temps. → lien « Découvrir » vers /fr/fonctionnalites/publicite-facebook-instagram"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Un calendrier éditorial gratuit pour commencer"
+  ],
+  [
+   "p",
+   "[À CONFIRMER] Inclus dans le plan Free. Les plans payants ajoutent des comptes, des personnes et les 25 outils."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · 3 comptes connectés · Posts, e-mails et campagnes sur un calendrier · Vue semaine et vue mois · Bouton : Commencer gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes, 15 comptes connectés · Des parts de Stacbase : vous devenez copropriétaire · Tous les canaux du calendrier, sans limite d’outil · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec le calendrier éditorial, 24 autres outils inclus",
+    "current": "calendar",
+    "hub": "marketing",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Calendrier éditorial : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Comment faire un calendrier éditorial ?",
+    "Listez les temps forts du mois, choisissez vos canaux, puis placez chaque contenu à une date. Dans Stacbase, les contenus programmés dans chaque outil s’ajoutent seuls au calendrier."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle différence entre un calendrier éditorial et un planning de publication ?",
+    "Le planning de publication liste les posts d’un réseau. Le calendrier éditorial couvre tous les canaux : réseaux sociaux, e-mails, WhatsApp et publicités."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Existe-t-il un modèle de calendrier éditorial gratuit ?",
+    "Un tableur peut servir de modèle, mais il faut tout recopier à la main. Stacbase remplit le calendrier à partir de ce que vous programmez."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on partager le calendrier avec son équipe ?",
+    "Oui. Toute l’équipe voit le même calendrier, jusqu’à 5 personnes en plan Pro."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Le calendrier inclut-il les campagnes publicitaires ?",
+    "Oui. Les campagnes Meta programmées dans Stacbase apparaissent sur le calendrier avec leurs dates."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Planifiez votre mois de contenus aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

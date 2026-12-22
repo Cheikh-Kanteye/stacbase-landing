@@ -1,0 +1,502 @@
+{
+ "name": "Email marketing (EN)",
+ "url": "/en/features/email-marketing",
+ "title": "Free Email Marketing Software for Newsletters | Stacbase",
+ "meta": "Design newsletters, send them to your CRM lists and track opens, next to your WhatsApp campaigns and ads. 250 free emails a month on the Free plan.",
+ "kw": [
+  {
+   "q": "email marketing software",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "free email marketing",
+   "r": "Secondaire",
+   "w": "Title, H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "how to create a newsletter",
+   "r": "Question",
+   "w": "H3 FAQ, étapes"
+  },
+  {
+   "q": "good email open rate",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "newsletter software",
+   "r": "Variante",
+   "w": "Lead"
+  }
+ ],
+ "lex": [
+  "email marketing",
+  "newsletter",
+  "email campaign",
+  "mailing list",
+  "open rate",
+  "click rate",
+  "template",
+  "subject line",
+  "segment",
+  "unsubscribe",
+  "consent",
+  "CRM",
+  "deliverability",
+  "automation"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Email marketing software to send newsletters to your contacts"
+  ],
+  [
+   "h2",
+   "What is email marketing software?"
+  ],
+  [
+   "h2",
+   "Write. A newsletter template ready to adapt"
+  ],
+  [
+   "h2",
+   "Target. A contact list straight from the CRM"
+  ],
+  [
+   "h2",
+   "Measure. The open rate of every send"
+  ],
+  [
+   "h2",
+   "Templates, lists and results on one screen"
+  ],
+  [
+   "h2",
+   "How to send a newsletter in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Choose a template"
+  ],
+  [
+   "h3",
+   "2. Pick a list"
+  ],
+  [
+   "h3",
+   "3. Send or schedule"
+  ],
+  [
+   "h2",
+   "Built for small businesses, agencies and marketing teams"
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "h3",
+   "E-commerce"
+  ],
+  [
+   "h2",
+   "Where your emails go further"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp bulk messaging"
+  ],
+  [
+   "h3",
+   "Content calendar"
+  ],
+  [
+   "h2",
+   "Free email marketing up to 250 emails a month"
+  ],
+  [
+   "h2",
+   "Email marketing: your questions"
+  ],
+  [
+   "h3",
+   "What is the best free email marketing software?"
+  ],
+  [
+   "h3",
+   "How do I create a newsletter?"
+  ],
+  [
+   "h3",
+   "What is a good email open rate?"
+  ],
+  [
+   "h3",
+   "Do I need consent to send a newsletter?"
+  ],
+  [
+   "h3",
+   "Can I import contacts from another email tool?"
+  ],
+  [
+   "h2",
+   "Send your next newsletter this week."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Email volume included · Bouton : See all plans",
+  "[À VÉRIFIER : règles par pays]"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Ads › Email marketing"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Email marketing software to send newsletters to your contacts"
+  ],
+  [
+   "p",
+   "Pick a template, choose a list from your CRM, send and track opens: your newsletters sit next to your contacts, WhatsApp campaigns and ads."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "250 free emails a month · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/email), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "A separate newsletter tool",
+    "Contact exports",
+    "Tracking spreadsheet"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your newsletters, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is email marketing software?"
+  ],
+  [
+   "p",
+   "Email marketing software lets you design newsletters and campaigns, send them to lists of contacts and measure opens and clicks."
+  ],
+  [
+   "p",
+   "For a small business or an agency, the key is that lists stay clean and up to date. When emails come from the CRM, every new customer joins the right list on their own."
+  ],
+  [
+   "p",
+   "In Stacbase, email marketing uses your CRM lists, with 250 free emails a month on the Free plan."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Write. A newsletter template ready to adapt"
+  ],
+  [
+   "p",
+   "Your logo, your colours, your message."
+  ],
+  [
+   "h2",
+   "Target. A contact list straight from the CRM"
+  ],
+  [
+   "p",
+   "Customers, prospects, VIPs: the right message for each."
+  ],
+  [
+   "h2",
+   "Measure. The open rate of every send"
+  ],
+  [
+   "p",
+   "Compare campaigns and improve the next one."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Templates, lists and results on one screen"
+  ],
+  [
+   "p",
+   "See which campaign worked, who opened it and who should get a WhatsApp follow-up."
+  ],
+  [
+   "small",
+   "Onglets : Campaigns · Lists · Templates — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to send a newsletter in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Choose a template"
+  ],
+  [
+   "p",
+   "Add your logo and your content. (about 10 minutes)"
+  ],
+  [
+   "h3",
+   "2. Pick a list"
+  ],
+  [
+   "p",
+   "A segment of your CRM contacts. (about 1 minute)"
+  ],
+  [
+   "h3",
+   "3. Send or schedule"
+  ],
+  [
+   "p",
+   "Now, or at the best time for your audience. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for small businesses, agencies and marketing teams"
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "p",
+   "A monthly newsletter without extra software."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Campaigns for each client, from their own lists."
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "p",
+   "Email, WhatsApp and ads coordinated."
+  ],
+  [
+   "h3",
+   "E-commerce"
+  ],
+  [
+   "p",
+   "Offers sent to the right customers."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Where your emails go further"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Lists that update themselves. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "WhatsApp bulk messaging"
+  ],
+  [
+   "p",
+   "Follow up by WhatsApp with people who opened. → lien « Découvrir » vers /en/features/whatsapp-bulk-messaging"
+  ],
+  [
+   "h3",
+   "Content calendar"
+  ],
+  [
+   "p",
+   "Newsletters placed on the shared plan. → lien « Découvrir » vers /en/features/content-calendar"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Free email marketing up to 250 emails a month"
+  ],
+  [
+   "p",
+   "The Free plan covers your first campaigns. Paid plans add sends, mailboxes and all 25 tools."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · 250 emails a month · Templates and CRM lists · Scheduled sending · Bouton : Start for free"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people, 10 mailboxes · Shares in Stacbase: you become a co-owner · [À CONFIRMER] Email volume included · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With email marketing, 24 other tools included",
+    "current": "email",
+    "hub": "pub",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Email marketing: your questions"
+  ],
+  [
+   "faq",
+   [
+    "What is the best free email marketing software?",
+    "Look at the number of free emails, how lists are managed and how it connects to your contacts. Stacbase offers 250 emails a month on Free, using your CRM lists."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How do I create a newsletter?",
+    "Pick a template, write a short subject line, add useful content and one call to action, then send it to contacts who agreed to receive your emails."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "What is a good email open rate?",
+    "It varies by industry and list quality. Compare your own campaigns, and test subject lines and send times."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Do I need consent to send a newsletter?",
+    "In most countries, yes: contacts must agree, and every email needs an unsubscribe link. [À VÉRIFIER : règles par pays]"
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I import contacts from another email tool?",
+    "Yes, by importing a CSV file into the Stacbase CRM."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Send your next newsletter this week."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

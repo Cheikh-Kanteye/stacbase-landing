@@ -1,0 +1,504 @@
+{
+ "name": "E-mailing",
+ "url": "/fr/fonctionnalites/emailing-newsletter",
+ "title": "Logiciel d’e-mailing et newsletter gratuit | Stacbase",
+ "meta": "Envoyez newsletters et campagnes e-mail à vos contacts du CRM : modèles, listes, envoi programmé, suivi des ouvertures. 250 e-mails gratuits par mois.",
+ "kw": [
+  {
+   "q": "logiciel d’e-mailing",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 tarifs"
+  },
+  {
+   "q": "newsletter gratuite",
+   "r": "Secondaire",
+   "w": "Title, H2 tarifs"
+  },
+  {
+   "q": "qu’est-ce que l’e-mailing",
+   "r": "Secondaire",
+   "w": "H2 définition"
+  },
+  {
+   "q": "comment créer une newsletter",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "taux d’ouverture e-mailing",
+   "r": "Question",
+   "w": "H3 FAQ, définition"
+  }
+ ],
+ "lex": [
+  "e-mailing",
+  "newsletter",
+  "campagne e-mail",
+  "modèle",
+  "liste de contacts",
+  "objet",
+  "taux d’ouverture",
+  "taux de clic",
+  "désinscription",
+  "consentement",
+  "envoi programmé",
+  "CRM",
+  "relance",
+  "délivrabilité",
+  "spam",
+  "fidélisation"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Un logiciel d’e-mailing pour envoyer vos newsletters à vos contacts"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que l’e-mailing ?"
+  ],
+  [
+   "h2",
+   "Rédigez. Un modèle de newsletter prêt à adapter"
+  ],
+  [
+   "h2",
+   "Ciblez. Une liste de contacts issue du CRM"
+  ],
+  [
+   "h2",
+   "Mesurez. Le taux d’ouverture de chaque envoi"
+  ],
+  [
+   "h2",
+   "Modèles, listes et statistiques d’envoi au même endroit"
+  ],
+  [
+   "h2",
+   "Comment envoyer une newsletter en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Choisissez un modèle"
+  ],
+  [
+   "h3",
+   "2. Sélectionnez une liste"
+  ],
+  [
+   "h3",
+   "3. Programmez l’envoi"
+  ],
+  [
+   "h2",
+   "Pensé pour les responsables marketing, les e-commerçants et les agences"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "h3",
+   "E-commerçant"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Association"
+  ],
+  [
+   "h2",
+   "Après l’envoi : CRM, WhatsApp et calendrier"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "h3",
+   "Calendrier éditorial"
+  ],
+  [
+   "h2",
+   "Un logiciel d’e-mailing gratuit jusqu’à 250 e-mails par mois"
+  ],
+  [
+   "h2",
+   "E-mailing et newsletter : vos questions"
+  ],
+  [
+   "h3",
+   "Quel logiciel d’e-mailing gratuit choisir ?"
+  ],
+  [
+   "h3",
+   "Comment créer une newsletter ?"
+  ],
+  [
+   "h3",
+   "Quel est un bon taux d’ouverture pour un e-mailing ?"
+  ],
+  [
+   "h3",
+   "Faut-il l’accord des contacts pour envoyer une newsletter ?"
+  ],
+  [
+   "h3",
+   "Peut-on importer ses contacts depuis un autre outil d’e-mailing ?"
+  ],
+  [
+   "h2",
+   "Envoyez votre première newsletter aujourd’hui."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Volume d’e-mails inclus · Bouton : Voir tous les tarifs",
+  "[À VÉRIFIER : règles par pays]"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Publicité › E-mailing"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Un logiciel d’e-mailing pour envoyer vos newsletters à vos contacts"
+  ],
+  [
+   "p",
+   "Un modèle, une liste du CRM, une heure d’envoi : vos campagnes e-mail partent depuis Stacbase et leurs résultats restent à côté de vos contacts."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "250 e-mails gratuits par mois · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/emailing), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Outil de newsletter séparé",
+    "Export de contacts",
+    "Tableur de suivi"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos campagnes e-mail, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que l’e-mailing ?"
+  ],
+  [
+   "p",
+   "L’e-mailing, ou emailing, consiste à envoyer un même message par e-mail à une liste de contacts : une newsletter, une promotion, une invitation ou une relance."
+  ],
+  [
+   "p",
+   "C’est l’un des canaux les plus utilisés pour fidéliser des clients, à condition de bien choisir sa liste, de soigner l’objet du message et de suivre le taux d’ouverture. L’accord des destinataires et un lien de désinscription sont indispensables."
+  ],
+  [
+   "p",
+   "Dans Stacbase, vos listes viennent directement du CRM : vous choisissez un modèle, une liste et une heure d’envoi, puis vous suivez les ouvertures de chaque campagne."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Rédigez. Un modèle de newsletter prêt à adapter"
+  ],
+  [
+   "p",
+   "Choisissez un modèle, ajoutez votre texte et vos images."
+  ],
+  [
+   "h2",
+   "Ciblez. Une liste de contacts issue du CRM"
+  ],
+  [
+   "p",
+   "Sélectionnez une liste, sans export ni import de fichier."
+  ],
+  [
+   "h2",
+   "Mesurez. Le taux d’ouverture de chaque envoi"
+  ],
+  [
+   "p",
+   "Comparez vos campagnes et gardez ce qui marche."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Modèles, listes et statistiques d’envoi au même endroit"
+  ],
+  [
+   "p",
+   "Les contacts de vos campagnes restent dans le CRM, prêts pour la prochaine newsletter ou une relance WhatsApp."
+  ],
+  [
+   "small",
+   "Onglets : Campagnes · Modèles · Listes — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment envoyer une newsletter en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Choisissez un modèle"
+  ],
+  [
+   "p",
+   "Une base prête à adapter à votre marque. (environ 3 minutes)"
+  ],
+  [
+   "h3",
+   "2. Sélectionnez une liste"
+  ],
+  [
+   "p",
+   "Vos contacts viennent directement du CRM. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "3. Programmez l’envoi"
+  ],
+  [
+   "p",
+   "Une date, une heure, et la campagne part seule. (moins d’une minute)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les responsables marketing, les e-commerçants et les agences"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "p",
+   "Newsletters et relances sans outil séparé."
+  ],
+  [
+   "h3",
+   "E-commerçant"
+  ],
+  [
+   "p",
+   "Les promotions envoyées aux bons clients."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Les campagnes de chaque client, sans mélanger les listes."
+  ],
+  [
+   "h3",
+   "Association"
+  ],
+  [
+   "p",
+   "Les invitations envoyées à tous les membres."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Après l’envoi : CRM, WhatsApp et calendrier"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Vos listes viennent du CRM, sans export. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "p",
+   "Doublez un message important sur WhatsApp. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-en-masse"
+  ],
+  [
+   "h3",
+   "Calendrier éditorial"
+  ],
+  [
+   "p",
+   "Vos envois placés à côté de vos posts. → lien « Découvrir » vers /fr/fonctionnalites/calendrier-editorial"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Un logiciel d’e-mailing gratuit jusqu’à 250 e-mails par mois"
+  ],
+  [
+   "p",
+   "Le plan Free couvre vos premières campagnes. Les plans payants ajoutent des envois, des boîtes mail et les 25 outils."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · 250 e-mails par mois · Modèles et listes du CRM · Envoi programmé · Bouton : Commencer gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes, 10 boîtes mail · Des parts de Stacbase : vous devenez copropriétaire · [À CONFIRMER] Volume d’e-mails inclus · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec l’e-mailing, 24 autres outils inclus",
+    "current": "email",
+    "hub": "pub",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "E-mailing et newsletter : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Quel logiciel d’e-mailing gratuit choisir ?",
+    "Regardez le nombre d’e-mails gratuits, la langue de l’outil et le lien avec vos contacts. Stacbase est en français, offre 250 e-mails par mois en plan Free et utilise les listes de votre CRM."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment créer une newsletter ?",
+    "Choisissez un modèle, rédigez un objet court, ajoutez un contenu utile et un lien d’action, puis envoyez à une liste de contacts qui a accepté de recevoir vos messages."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quel est un bon taux d’ouverture pour un e-mailing ?",
+    "Il varie selon le secteur et la qualité de la liste. Comparez surtout vos campagnes entre elles, et testez l’objet et l’heure d’envoi."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Faut-il l’accord des contacts pour envoyer une newsletter ?",
+    "Oui, dans la plupart des pays : il faut leur consentement et un lien de désinscription dans chaque envoi. [À VÉRIFIER : règles par pays]"
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on importer ses contacts depuis un autre outil d’e-mailing ?",
+    "Oui, en important un fichier CSV dans le CRM de Stacbase."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Envoyez votre première newsletter aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

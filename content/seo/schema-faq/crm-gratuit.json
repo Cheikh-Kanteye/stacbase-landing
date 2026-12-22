@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel CRM gratuit choisir pour une PME ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regardez trois points : la limite de contacts du plan gratuit, la langue de l’outil et ce qui est relié au CRM. Chez Stacbase, le CRM ne s’achète plus : il est gratuit, en français et relié à vos annonces, à WhatsApp et à vos factures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment importer ses contacts dans un CRM ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exportez vos contacts en fichier CSV depuis votre tableur ou votre ancien outil, puis importez ce fichier dans Stacbase.  Autres sources d’import."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on relier WhatsApp à un CRM ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Quand votre numéro WhatsApp est connecté à Stacbase, chaque conversation s’ajoute à la fiche du contact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce qu’un pipeline de vente ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C’est la suite des étapes par lesquelles passe une vente, par exemple nouveau, devis envoyé, gagné. Dans Stacbase, chaque deal est une carte que vous déplacez d’une étape à l’autre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le CRM de Stacbase est-il vraiment gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Le CRM ne s’achète plus : il est offert dans tous les plans, Free compris. Les plans payants ouvrent les autres outils de la plateforme et font de vous un copropriétaire de Stacbase."
+      }
+    }
+  ]
+}

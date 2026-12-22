@@ -1,0 +1,510 @@
+{
+ "name": "Google Display",
+ "url": "/fr/fonctionnalites/publicite-google-display",
+ "title": "Publicité Google Display simple et sans compte | Stacbase",
+ "meta": "Collez l’URL de votre site : l’IA cible vos bannières Google Display. Sans compte Google Ads, sans plafond, carte prépayée acceptée. Dès le plan Free.",
+ "kw": [
+  {
+   "q": "publicité Google Display",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "bannière publicitaire Google",
+   "r": "Secondaire",
+   "w": "H1, verbes"
+  },
+  {
+   "q": "publicité Google avec IA",
+   "r": "Secondaire",
+   "w": "Lead, verbes, définition"
+  },
+  {
+   "q": "campagne Google Ads sans compte",
+   "r": "Question",
+   "w": "H3 FAQ, mention sous les boutons"
+  },
+  {
+   "q": "payer Google Ads carte prépayée",
+   "r": "Question",
+   "w": "H3 FAQ, mention sous les boutons"
+  },
+  {
+   "q": "alternative à Google Ads",
+   "r": "Secondaire",
+   "w": "H3 FAQ, remplace"
+  },
+  {
+   "q": "différence Search Display",
+   "r": "Question",
+   "w": "H3 FAQ"
+  }
+ ],
+ "lex": [
+  "Google Display",
+  "réseau Display",
+  "bannière",
+  "format",
+  "impression",
+  "taux de clic",
+  "CPM",
+  "reciblage",
+  "remarketing",
+  "audience",
+  "notoriété",
+  "visuel",
+  "mobile",
+  "site partenaire",
+  "campagne"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Publicité Google Display : lancez vos bannières à partir d’une URL"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la publicité Google Display ?"
+  ],
+  [
+   "h2",
+   "Importez. Vos bannières dans les formats demandés par Google"
+  ],
+  [
+   "h2",
+   "Collez. Votre URL : l’IA fait tout le ciblage"
+  ],
+  [
+   "h2",
+   "Comparez. Impressions et taux de clic, format par format"
+  ],
+  [
+   "h2",
+   "Visuels, audiences et résultats sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment lancer une campagne Google Display en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Collez l’URL de votre site"
+  ],
+  [
+   "h3",
+   "2. Importez vos visuels"
+  ],
+  [
+   "h3",
+   "3. Fixez votre budget et lancez"
+  ],
+  [
+   "h2",
+   "Pensé pour les marques, les média buyers et les agences"
+  ],
+  [
+   "h3",
+   "Marque"
+  ],
+  [
+   "h3",
+   "Média buyer"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "E-commerçant"
+  ],
+  [
+   "h2",
+   "Avec vos autres canaux payants"
+  ],
+  [
+   "h3",
+   "Google Search"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "h3",
+   "Calendrier éditorial"
+  ],
+  [
+   "h2",
+   "Vos campagnes Display, gérées gratuitement dès le plan Free"
+  ],
+  [
+   "h2",
+   "Publicité Display : vos questions"
+  ],
+  [
+   "h3",
+   "Quelle différence entre Google Search et Google Display ?"
+  ],
+  [
+   "h3",
+   "Existe-t-il une alternative plus simple à Google Ads ?"
+  ],
+  [
+   "h3",
+   "Faut-il un compte Google Ads ?"
+  ],
+  [
+   "h3",
+   "Combien coûte une campagne Display ?"
+  ],
+  [
+   "h3",
+   "Peut-on payer Google Ads avec une carte prépayée ?"
+  ],
+  [
+   "h2",
+   "Montrez votre marque partout cette semaine."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Publicité › Google Display"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Publicité Google Display : lancez vos bannières à partir d’une URL"
+  ],
+  [
+   "p",
+   "Collez l’adresse de votre site : notre IA choisit l’audience et règle tout le ciblage de vos bannières. Pas besoin de compte Google Ads, ni de carte bancaire classique."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Sans compte Google Ads · carte prépayée acceptée · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/ads/google-display), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Compte Google Ads à créer",
+    "Paramétrage technique du ciblage",
+    "Carte prépayée refusée"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos bannières Google, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que la publicité Google Display ?"
+  ],
+  [
+   "p",
+   "La publicité Google Display affiche vos bannières, images et vidéos courtes sur les sites, applications et vidéos partenaires de Google. On paie à l’affichage ou au clic selon l’objectif choisi."
+  ],
+  [
+   "p",
+   "Elle sert surtout la notoriété et le reciblage : montrer votre marque à une audience large, ou revenir vers des personnes qui ont déjà visité votre site. Les formats mobiles comptent beaucoup, car l’essentiel de la navigation se fait sur téléphone."
+  ],
+  [
+   "p",
+   "Avec Stacbase, pas besoin de compte Google Ads : importez vos visuels, collez l’URL de votre site, et l’IA s’occupe de l’audience et du ciblage, reciblage compris. Le budget se règle dans Stacbase, même avec une carte prépayée, sans plafond."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Importez. Vos bannières dans les formats demandés par Google"
+  ],
+  [
+   "p",
+   "Carré, horizontal, mobile : chaque format à sa place."
+  ],
+  [
+   "h2",
+   "Collez. Votre URL : l’IA fait tout le ciblage"
+  ],
+  [
+   "p",
+   "Audiences, centres d’intérêt et reciblage réglés pour vous."
+  ],
+  [
+   "h2",
+   "Comparez. Impressions et taux de clic, format par format"
+  ],
+  [
+   "p",
+   "Gardez les visuels qui travaillent le mieux."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Visuels, audiences et résultats sur un même écran"
+  ],
+  [
+   "p",
+   "Le Display complète Search et Meta : la même marque, vue partout, suivie au même endroit."
+  ],
+  [
+   "small",
+   "Onglets : Formats · Audiences · Résultats — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment lancer une campagne Google Display en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Collez l’URL de votre site"
+  ],
+  [
+   "p",
+   "L’IA en déduit votre audience et le ciblage. (quelques secondes)"
+  ],
+  [
+   "h3",
+   "2. Importez vos visuels"
+  ],
+  [
+   "p",
+   "Vos bannières dans les formats recommandés. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Fixez votre budget et lancez"
+  ],
+  [
+   "p",
+   "Réglé dans Stacbase, carte prépayée comprise. (environ 1 minute)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les marques, les média buyers et les agences"
+  ],
+  [
+   "h3",
+   "Marque"
+  ],
+  [
+   "p",
+   "Être vue au moment d’un lancement ou d’une fête."
+  ],
+  [
+   "h3",
+   "Média buyer"
+  ],
+  [
+   "p",
+   "Le Display comparé à Search et Meta."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Les visuels de chaque client rangés par campagne."
+  ],
+  [
+   "h3",
+   "E-commerçant"
+  ],
+  [
+   "p",
+   "Le reciblage des visiteurs qui n’ont pas acheté."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Avec vos autres canaux payants"
+  ],
+  [
+   "h3",
+   "Google Search"
+  ],
+  [
+   "p",
+   "Les annonces texte en tête des recherches. → lien « Découvrir » vers /fr/fonctionnalites/campagnes-google-ads-search"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "p",
+   "Les mêmes visuels sur Facebook et Instagram. → lien « Découvrir » vers /fr/fonctionnalites/publicite-facebook-instagram"
+  ],
+  [
+   "h3",
+   "Calendrier éditorial"
+  ],
+  [
+   "p",
+   "Vos campagnes placées à côté de vos posts. → lien « Découvrir » vers /fr/fonctionnalites/calendrier-editorial"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Vos campagnes Display, gérées gratuitement dès le plan Free"
+  ],
+  [
+   "p",
+   "Les campagnes Google et Meta sont incluses dans tous les plans. Votre budget publicitaire se règle directement dans Stacbase : sans compte Google Ads, sans plafond, même avec une carte prépayée, et sans aucune commission sur ce budget."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · Campagnes Google et Meta incluses · Formats, audiences, résultats · 3 comptes connectés · Bouton : Commencer gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes, 15 comptes connectés · Des parts de Stacbase : vous devenez copropriétaire · Search, Display et Apps réunis · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec Google Display, 24 autres outils inclus",
+    "current": "gdisplay",
+    "hub": "pub",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Publicité Display : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Quelle différence entre Google Search et Google Display ?",
+    "Search affiche des annonces texte à ceux qui cherchent. Display montre des bannières sur des sites et applications, pour se faire connaître ou recibler."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Existe-t-il une alternative plus simple à Google Ads ?",
+    "Oui. Stacbase lance vos bannières à partir d’une simple URL : l’IA fait le ciblage, sans jargon technique, sans compte Google Ads et sans plafond de dépenses."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Faut-il un compte Google Ads ?",
+    "Non. Tout passe par Stacbase : vous lancez vos campagnes et réglez votre budget sans créer ni connecter de compte Google Ads."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte une campagne Display ?",
+    "Vous fixez votre budget par jour ; le coût dépend de l’audience et du mode de paiement choisi, à l’affichage ou au clic. Stacbase ne prend aucune commission sur votre budget."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on payer Google Ads avec une carte prépayée ?",
+    "Oui, avec Stacbase. Google limite les paiements par carte prépayée ; chez nous, cette barrière est levée : vous réglez votre budget avec votre carte prépayée, sans plafond de dépenses et sans carte rattachée à un compte bancaire. Valable dans tous les pays du monde."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Montrez votre marque partout cette semaine."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

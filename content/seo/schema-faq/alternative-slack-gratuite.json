@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative gratuite à Slack ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cherchez des canaux, des mentions, des messages directs et un lien avec vos outils de travail. Stacbase réunit tout cela gratuitement, à côté du CRM, des campagnes et des tâches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le chat d’équipe est-il vraiment gratuit et illimité ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : gratuit dans tous les plans, Free compris, avec un nombre illimité d’utilisateurs. Invitez toute l’équipe, sans payer par personne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi ne pas utiliser un groupe WhatsApp ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un groupe mélange tous les sujets et les numéros personnels. Un chat d’équipe range chaque client et chaque campagne dans son canal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on partager des fichiers dans le chat ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Visuels, devis, briefs : partagez vos fichiers dans chaque canal, et retrouvez-les au même endroit que la conversation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on inviter un client dans le chat ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, sans qu’il ait à s’inscrire. Invitez un client, un freelance ou un partenaire dans le canal qui le concerne : il rejoint la conversation en un clic."
+      }
+    }
+  ]
+}

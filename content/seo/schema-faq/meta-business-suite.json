@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Meta Business Suite est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, mais il ne gère que Facebook et Instagram. Stacbase Free est gratuit aussi, et ajoute LinkedIn, Google, WhatsApp et un CRM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on programmer un post LinkedIn avec Meta Business Suite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, Meta Business Suite ne gère que les comptes Meta. Stacbase programme vos posts Facebook, Instagram et LinkedIn au même endroit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Meta Business Suite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si vous publiez sur plusieurs réseaux ou faites aussi de la pub Google, Stacbase : gratuit pour commencer, 25 outils pour 20 $ ensuite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on faire de la pub Google depuis le même outil ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui avec Stacbase, sans compte Google Ads : collez l’URL de votre site, l’IA s’occupe du ciblage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

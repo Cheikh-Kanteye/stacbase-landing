@@ -1,0 +1,480 @@
+{
+ "name": "WhatsApp inbox (EN)",
+ "url": "/en/features/shared-whatsapp-inbox",
+ "title": "WhatsApp Business Inbox on Your Computer | Stacbase",
+ "meta": "Link your WhatsApp number with a QR code, then read and answer customers from your computer, next to your CRM and ads. From $5 a month with Solo.",
+ "kw": [
+  {
+   "q": "shared WhatsApp inbox",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "WhatsApp Business for teams",
+   "r": "Secondaire",
+   "w": "Title, H1"
+  },
+  {
+   "q": "multiple users WhatsApp Business",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "WhatsApp Business API vs app",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "WhatsApp CRM",
+   "r": "Secondaire",
+   "w": "Modules, H3 FAQ"
+  }
+ ],
+ "lex": [
+  "WhatsApp Business",
+  "shared inbox",
+  "team inbox",
+  "multiple agents",
+  "API",
+  "assignment",
+  "customer service",
+  "conversation history",
+  "CRM",
+  "business number",
+  "quote",
+  "invoice",
+  "response time",
+  "small business"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "WhatsApp Business in Stacbase: your conversations on your computer"
+  ],
+  [
+   "h2",
+   "What does WhatsApp Business do in Stacbase?"
+  ],
+  [
+   "h2",
+   "Link. Your number by QR code, in a minute"
+  ],
+  [
+   "h2",
+   "Answer. From your computer, text or image"
+  ],
+  [
+   "h2",
+   "Broadcast. The same number for bulk messages"
+  ],
+  [
+   "h2",
+   "Conversations, contacts and broadcasts in one workspace"
+  ],
+  [
+   "h2",
+   "How to connect WhatsApp to Stacbase in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Open WhatsApp in Stacbase"
+  ],
+  [
+   "h3",
+   "2. Scan the QR code"
+  ],
+  [
+   "h3",
+   "3. Answer your customers"
+  ],
+  [
+   "h2",
+   "Built for customer service, sales teams and small businesses"
+  ],
+  [
+   "h3",
+   "Customer service"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h2",
+   "Next to your conversations"
+  ],
+  [
+   "h3",
+   "WhatsApp bulk messaging"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "h2",
+   "WhatsApp from $5 a month"
+  ],
+  [
+   "h2",
+   "WhatsApp Business in Stacbase: your questions"
+  ],
+  [
+   "h2",
+   "Connect your WhatsApp number today."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › CollabHub › WhatsApp"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "WhatsApp Business in Stacbase: your conversations on your computer"
+  ],
+  [
+   "p",
+   "Link your WhatsApp number with a QR code, then read and answer customers from Stacbase, next to your contacts, ads and invoices."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "From $5/month with Solo · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/whatsapp), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "WhatsApp Web in yet another tab",
+    "The phone next to the keyboard",
+    "Forwarded screenshots"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your WhatsApp conversations, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What does WhatsApp Business do in Stacbase?"
+  ],
+  [
+   "p",
+   "You link your WhatsApp number to Stacbase by scanning a QR code from your phone, just like WhatsApp Web. Your conversations then show up in Stacbase."
+  ],
+  [
+   "p",
+   "When WhatsApp carries most of your customer conversations, keeping it next to your other tools ends the back and forth between phone and computer."
+  ],
+  [
+   "p",
+   "Each team member links their own number and sees their own conversations. The same number also sends your WhatsApp broadcasts."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Link. Your number by QR code, in a minute"
+  ],
+  [
+   "p",
+   "The number your customers already know."
+  ],
+  [
+   "h2",
+   "Answer. From your computer, text or image"
+  ],
+  [
+   "p",
+   "No more picking up the phone for every message."
+  ],
+  [
+   "h2",
+   "Broadcast. The same number for bulk messages"
+  ],
+  [
+   "p",
+   "One offer sent to a whole CRM list."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Conversations, contacts and broadcasts in one workspace"
+  ],
+  [
+   "p",
+   "Your WhatsApp conversations, contact lists and broadcasts sit in the same workspace as your ads and invoices."
+  ],
+  [
+   "small",
+   "Onglets : Open · Assigned to me · Closed — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to connect WhatsApp to Stacbase in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Open WhatsApp in Stacbase"
+  ],
+  [
+   "p",
+   "In your workspace. (a few seconds)"
+  ],
+  [
+   "h3",
+   "2. Scan the QR code"
+  ],
+  [
+   "p",
+   "From WhatsApp on your phone, just like WhatsApp Web. (about 1 minute)"
+  ],
+  [
+   "h3",
+   "3. Answer your customers"
+  ],
+  [
+   "p",
+   "Your conversations show up in Stacbase. (right away)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for customer service, sales teams and small businesses"
+  ],
+  [
+   "h3",
+   "Customer service"
+  ],
+  [
+   "p",
+   "Requests read and handled from the computer."
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "p",
+   "Questions turned into quotes."
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "p",
+   "Every team member on their own number."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Clients answered fast, from the computer."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Next to your conversations"
+  ],
+  [
+   "h3",
+   "WhatsApp bulk messaging"
+  ],
+  [
+   "p",
+   "Message a whole list from the same number. → lien « Découvrir » vers /en/features/whatsapp-bulk-messaging"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Your contacts become broadcast lists. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "p",
+   "The accepted quote becomes an invoice. → lien « Découvrir » vers /en/features/free-invoicing-software"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "WhatsApp from $5 a month"
+  ],
+  [
+   "p",
+   "The WhatsApp number is included in paid plans: 1 number on Solo, 3 on Pro, 10 on Large."
+  ],
+  [
+   "card",
+   "Solo — $5 /month · 1 WhatsApp number, 2,500 messages · Conversations on your computer · Bulk broadcasts · Bouton : Choose Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people, 3 WhatsApp numbers · Shares in Stacbase: you become a co-owner · 10,000 WhatsApp messages · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Large at $150/month with 10 WhatsApp numbers. The CRM stays free on every plan. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With WhatsApp, 24 other tools included",
+    "current": "whatsapp",
+    "hub": "collab",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "WhatsApp Business in Stacbase: your questions"
+  ],
+  [
+   "faq",
+   [
+    "Can I use WhatsApp Business on my computer?",
+    "Yes. Once your number is linked with a QR code, you read and answer your conversations from Stacbase."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Do I need a WhatsApp Business API account?",
+    "No. You link the WhatsApp number you already use by scanning a QR code from your phone."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I keep my current WhatsApp number?",
+    "Yes. You link your current number by scanning a QR code from your phone, just like WhatsApp Web."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can several colleagues use WhatsApp in Stacbase?",
+    "Yes, each with their own number: every member links theirs and sees their own conversations, within the plan’s number limit."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How many WhatsApp numbers can I connect?",
+    "1 number on Solo, 3 on Pro and 10 on Large."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Connect your WhatsApp number today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ],
+ "_reecriture": "Réécrite le 2026-12-22 pour coller au produit : voir docs/seo-integration-a-confirmer.md"
+}

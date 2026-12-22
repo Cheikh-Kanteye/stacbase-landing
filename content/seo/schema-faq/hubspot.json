@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "HubSpot est-il vraiment gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le CRM de base est gratuit. Les fonctions marketing, ventes et service avancées passent par des offres payantes, facturées par siège."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative gratuite à HubSpot ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour une PME francophone, Stacbase : CRM gratuit dans tous les plans, puis 25 outils pour 20 $ par mois et des parts de la plateforme en Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on importer ses contacts HubSpot dans Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : exportez-les en CSV depuis HubSpot, puis importez le fichier dans le CRM Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte HubSpot pour 5 personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 100 $ par mois en Starter sans engagement, soit 5 fois le prix de Stacbase Pro, qui inclut 25 outils."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}
