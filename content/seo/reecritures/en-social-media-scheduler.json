@@ -1,8 +1,8 @@
 {
  "name": "Social media scheduler (EN)",
  "url": "/en/features/social-media-scheduler",
- "title": "Free Social Media Scheduler for Instagram | Stacbase",
- "meta": "Schedule Instagram and Facebook posts in advance: one draft, a preview per network, automatic publishing. Free on 1 social account, 3 with Solo.",
+ "title": "Free Social Media Scheduler for Facebook | Stacbase",
+ "meta": "Schedule Facebook posts in advance and publish images to Instagram from the same screen. Free on 1 social account, 3 with Solo.",
  "kw": [
   {
    "q": "social media scheduler",
@@ -50,7 +50,7 @@
  "outline": [
   [
    "h1",
-   "Schedule your Instagram and Facebook posts in one go"
+   "Schedule your Facebook posts, publish to Instagram too"
   ],
   [
    "h2",
@@ -70,7 +70,7 @@
   ],
   [
    "h2",
-   "Drafts, queue and post stats in one place"
+   "Drafts and scheduled posts in one place"
   ],
   [
    "h2",
@@ -149,11 +149,11 @@
   ],
   [
    "h1",
-   "Schedule your Instagram and Facebook posts in one go"
+   "Schedule your Facebook posts, publish to Instagram too"
   ],
   [
    "p",
-   "Write a post once, tailor it for each network and let Stacbase publish it at the time you choose, while you prepare what comes next."
+   "Write a post and let Stacbase publish it on Facebook at the time you choose. Your images also go to Instagram, right away, from the same screen."
   ],
   [
    "cta",
@@ -209,7 +209,7 @@
   ],
   [
    "p",
-   "A social media scheduler lets you write posts in advance and publish them automatically on Instagram and Facebook, at the time you pick."
+   "A social media scheduler lets you write posts in advance and publish them automatically at the time you pick. In Stacbase, scheduling works for Facebook today; Instagram scheduling is coming soon."
   ],
   [
    "p",
@@ -229,7 +229,7 @@
   ],
   [
    "p",
-   "Adjust the text and format for each platform before it goes out."
+   "Check the text and format for each platform before it goes out."
   ],
   [
    "h2",
@@ -245,7 +245,7 @@
   ],
   [
    "p",
-   "Stacbase posts for you, even at 7 a.m. on a Sunday."
+   "Stacbase posts to Facebook for you, even at 7 a.m. on a Sunday."
   ],
   [
    "cta",
@@ -257,15 +257,15 @@
   ],
   [
    "h2",
-   "Drafts, queue and post stats in one place"
+   "Drafts and scheduled posts in one place"
   ],
   [
    "p",
-   "See what is scheduled, what is still a draft and what performed best last week, without switching apps."
+   "See what is scheduled, what is still a draft and what has gone out, without switching apps."
   ],
   [
    "small",
-   "Onglets : Queue · Drafts · Stats — Sample workspace with sample data."
+   "Onglets : Queue · Drafts — Sample workspace with sample data."
   ],
   [
    "section",
@@ -297,7 +297,7 @@
   ],
   [
    "p",
-   "Stacbase publishes it automatically. (a few seconds)"
+   "Stacbase publishes it automatically on Facebook. On Instagram, it goes out right away. (a few seconds)"
   ],
   [
    "section",
@@ -337,7 +337,7 @@
   ],
   [
    "p",
-   "A clear view of what goes out, and what works."
+   "A clear view of what goes out, and when."
   ],
   [
    "section",
@@ -381,7 +381,7 @@
   ],
   [
    "p",
-   "Schedule posts for free on 1 social account. Solo opens 3 accounts for $5 a month; Pro opens 10 accounts, 5 people and all 25 tools for $20 a month."
+   "Schedule Facebook posts for free on 1 social account. Solo opens 3 accounts for $5 a month; Pro opens 10 accounts, 5 people and all 25 tools for $20 a month."
   ],
   [
    "card",
@@ -427,14 +427,14 @@
    "faq",
    [
     "Can I schedule Instagram posts for free?",
-    "Yes. The Stacbase Free plan lets you schedule posts on 1 social account at no cost. Solo, at $5 a month, opens 3, and Pro opens 10."
+    "Not yet in Stacbase: Instagram scheduling is coming soon. Today you can publish an image to Instagram right away and schedule your Facebook posts, free on 1 social account."
    ]
   ],
   [
    "faq",
    [
     "What is the best time to post on social media?",
-    "It depends on your audience. Test a few time slots, compare the results in Stacbase, and keep the ones that work."
+    "It depends on your audience. Test a few time slots, compare the results in your page insights, and keep the ones that work."
    ]
   ],
   [
