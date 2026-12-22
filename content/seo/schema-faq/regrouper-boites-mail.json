@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment regrouper plusieurs boîtes mail en une seule ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connectez chaque adresse à Stacbase, Gmail, Outlook ou adresse professionnelle : tous vos e-mails arrivent dans une seule boîte de réception, sans onglet supplémentaire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La messagerie Stacbase est-elle vraiment gratuite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, à 100 %, dans tous les plans, Free compris. Vous ne payez que si vous voulez le bouquet des 25 outils pour votre équipe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on regrouper Gmail et Outlook ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, les deux, et vous gardez vos adresses habituelles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment partager une boîte mail avec son équipe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connectez l’adresse une fois : chaque collègue la traite depuis son compte, sans se passer le mot de passe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes e-mails restent-ils dans Gmail ou Outlook ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Synchronisation dans les deux sens."
+      }
+    }
+  ]
+}

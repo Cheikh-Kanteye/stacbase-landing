@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best free note-taking app for a team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for shared folders, one version of each note and a link with your work tools. In Stacbase, notes are free and sit next to your campaigns and CRM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I write a client brief?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "State the goal, the target audience, the key message, the channels, the budget and the dates. File it in the client folder so the whole team works from it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I write meeting notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Note the date, the attendees, the decisions made and the actions, each with an owner and a due date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the notes really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on every plan including Free. No separate subscription for a notes app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share a note with a client?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "External sharing of notes."
+      }
+    }
+  ]
+}

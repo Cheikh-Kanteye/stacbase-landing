@@ -1,0 +1,573 @@
+{
+ "name": "Meilleurs CRM gratuits",
+ "url": "/fr/comparatifs/meilleurs-crm-gratuits",
+ "title": "Meilleur CRM gratuit 2026 : 3 offres comparées | Stacbase",
+ "meta": "Stacbase, HubSpot ou Zoho : ce qui reste gratuit, le prix pour 5 personnes quand vous grandissez (20 $ contre 100 $) et qui partage la valeur créée.",
+ "kw": [
+  {
+   "q": "meilleur CRM gratuit",
+   "r": "Principal",
+   "w": "URL, title, H1, H3 FAQ"
+  },
+  {
+   "q": "CRM gratuit PME",
+   "r": "Secondaire",
+   "w": "Lead, H2 définition"
+  },
+  {
+   "q": "Zoho CRM gratuit",
+   "r": "Question",
+   "w": "H3 FAQ, tableau"
+  },
+  {
+   "q": "HubSpot CRM gratuit",
+   "r": "Question",
+   "w": "Tableau, H3 FAQ"
+  },
+  {
+   "q": "CRM 100 % gratuit",
+   "r": "Question",
+   "w": "H3 FAQ"
+  }
+ ],
+ "lex": [
+  "CRM gratuit",
+  "PME",
+  "contacts",
+  "pipeline",
+  "utilisateurs",
+  "offre gratuite",
+  "limites",
+  "HubSpot",
+  "Zoho",
+  "prix par utilisateur",
+  "intégrations",
+  "tout-en-un",
+  "copropriété",
+  "WhatsApp"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Les meilleurs CRM gratuits en 2026 : Stacbase, HubSpot et Zoho comparés"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "h2",
+   "CRM gratuit : ce qui fait la différence"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un bon CRM gratuit ?"
+  ],
+  [
+   "h2",
+   "Stacbase, HubSpot et Zoho : le comparatif besoin par besoin"
+  ],
+  [
+   "h2",
+   "Que coûte votre CRM quand l’équipe grandit ?"
+  ],
+  [
+   "h2",
+   "Ce que HubSpot et Zoho font mieux que nous"
+  ],
+  [
+   "h3",
+   "Les grandes équipes"
+  ],
+  [
+   "h3",
+   "La personnalisation poussée"
+  ],
+  [
+   "h3",
+   "Les intégrations"
+  ],
+  [
+   "h2",
+   "Changer de CRM gratuit en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts"
+  ],
+  [
+   "h3",
+   "2. Importez-les dans Stacbase"
+  ],
+  [
+   "h3",
+   "3. Recréez votre pipeline"
+  ],
+  [
+   "h2",
+   "Ce qui entoure le CRM gratuit de Stacbase"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h2",
+   "CRM gratuit : vos questions"
+  ],
+  [
+   "h3",
+   "Quel est le meilleur CRM gratuit pour une PME ?"
+  ],
+  [
+   "h3",
+   "Existe-t-il un CRM 100 % gratuit ?"
+  ],
+  [
+   "h3",
+   "Zoho CRM est-il gratuit ?"
+  ],
+  [
+   "h3",
+   "Combien coûte un CRM pour 5 personnes ?"
+  ],
+  [
+   "h3",
+   "Qu’est-ce que la copropriété Stacbase ?"
+  ],
+  [
+   "h2",
+   "Démarrez votre CRM gratuit aujourd’hui."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Comparatifs › Meilleurs CRM gratuits"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Les meilleurs CRM gratuits en 2026 : Stacbase, HubSpot et Zoho comparés"
+  ],
+  [
+   "p",
+   "Trois CRM gratuits, trois logiques. Nous les avons comparés sur ce qui compte pour une PME : ce qui reste gratuit, ce que coûte la suite quand l’équipe grandit, et qui profite de la valeur créée."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir le comparatif"
+  ],
+  [
+   "small",
+   "Copropriétaire de Stacbase dès Pro · Comparatif mis à jour le 9 décembre 2026"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "small",
+   "Choisissez Stacbase si…"
+  ],
+  [
+   "list",
+   [
+    "vous voulez un CRM gratuit et un chat d’équipe illimité en utilisateurs ;",
+    "vous voulez CRM, pubs, WhatsApp et factures au même endroit ;",
+    "vous voulez payer 20 $ pour toute l’équipe quand vous grandissez ;",
+    "vous voulez posséder une part de votre outil."
+   ]
+  ],
+  [
+   "small",
+   "Choisissez HubSpot ou Zoho si…"
+  ],
+  [
+   "list",
+   [
+    "vous avez besoin d’un écosystème d’intégrations très large ;",
+    "vous visez une grande équipe commerciale ;",
+    "vous restez durablement sur le CRM seul."
+   ]
+  ],
+  [
+   "section",
+   "Trois différences"
+  ],
+  [
+   "h2",
+   "CRM gratuit : ce qui fait la différence"
+  ],
+  [
+   "list",
+   [
+    "Use. 25 outils — HubSpot couvre 4 de nos 10 besoins, Zoho 2. Chez Zoho, le reste passe par d’autres applications payées à part ; chez HubSpot, par les offres payantes.",
+    "Pay. 5× plus cher quand vous passez au payant — HubSpot Starter ou Zoho CRM Standard : environ 100 $ par mois pour 5 personnes. Stacbase Pro : 20 $, avec 25 outils.",
+    "Co-own. 0 part chez HubSpot ou Zoho, des parts chez Stacbase — Vos abonnements font grandir la valeur de HubSpot ou Zoho, sans que vous n’en déteniez rien. Chez Stacbase, les membres Pro et Large reçoivent des parts : la plateforme grandit avec ses utilisateurs."
+   ]
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Un CRM gratuit relié à vos pubs, à WhatsApp et à vos factures.",
+    "Pay. Le CRM reste gratuit. Quand vous grandissez : 20 $ pour 5 personnes et 25 outils.",
+    "Co-own. Les autres CRM vous louent un logiciel. Stacbase vous en donne une part : ses membres Pro et Large en sont copropriétaires."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Contexte"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un bon CRM gratuit ?"
+  ],
+  [
+   "p",
+   "Un CRM gratuit permet de centraliser contacts, entreprises et opportunités de vente sans payer d’abonnement. Presque tous les éditeurs en proposent un : la vraie question est ce qui reste gratuit, et ce que coûte la suite."
+  ],
+  [
+   "p",
+   "Trois critères comptent : les limites de l’offre gratuite (utilisateurs, contacts, fonctions), le prix quand l’équipe grandit, et les outils autour du CRM, comme l’e-mailing, WhatsApp ou la facturation."
+  ],
+  [
+   "p",
+   "Chez Stacbase, le CRM ne s’achète plus : il est gratuit dans tous les plans. Les 25 outils autour coûtent 20 $ par mois pour 5 personnes, et les membres Pro et Large deviennent copropriétaires."
+  ],
+  [
+   "section",
+   "Comparatif"
+  ],
+  [
+   "h2",
+   "Stacbase, HubSpot et Zoho : le comparatif besoin par besoin"
+  ],
+  [
+   "table",
+   [
+    [
+     "Besoin",
+     "Stacbase",
+     "HubSpot (gratuit)",
+     "Zoho CRM (gratuit)"
+    ],
+    [
+     "CRM",
+     "✓ Gratuit dans tous les plans",
+     "✓ Gratuit, avec des limites",
+     "✓ Gratuit jusqu’à 3 utilisateurs"
+    ],
+    [
+     "Publication de posts sur les réseaux",
+     "✓ Inclus",
+     "± Offres payantes",
+     "± Zoho Social, payé à part"
+    ],
+    [
+     "Publicités Facebook, Instagram et Google",
+     "✓ Inclus, sans compte Google Ads",
+     "✓ Outil de publicités limité",
+     "± Offres payantes"
+    ],
+    [
+     "E-mailing et newsletters",
+     "✓ Inclus",
+     "✓ Limité, avec la marque HubSpot",
+     "± Zoho Campaigns, payé à part"
+    ],
+    [
+     "WhatsApp pour l’équipe",
+     "✓ Inclus",
+     "± Offres payantes",
+     "± Intégration payante"
+    ],
+    [
+     "WhatsApp en masse",
+     "✓ Inclus",
+     "± Offres payantes",
+     "± Intégration payante"
+    ],
+    [
+     "Devis et factures",
+     "✓ Inclus",
+     "± Devis limités",
+     "± Zoho Invoice, à part"
+    ],
+    [
+     "Signature électronique",
+     "✓ Incluse, certifiée XDOCAUT",
+     "± Offres payantes",
+     "± Zoho Sign, payé à part"
+    ],
+    [
+     "Tâches et notes",
+     "✓ Gratuites",
+     "✓ Tâches et notes",
+     "✓ Tâches et notes"
+    ],
+    [
+     "Chat d’équipe et messagerie unifiée",
+     "✓ Gratuits, utilisateurs illimités",
+     "± Boîte partagée, pas de chat",
+     "± Zoho Cliq, à part"
+    ],
+    [
+     "Besoins couverts dans l’offre",
+     "10 / 10",
+     "4 / 10",
+     "2 / 10"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "✓ inclus · ± en option, dans une offre supérieure ou une autre application payante · ✕ absent. HubSpot est une marque de HubSpot, Inc. ; Zoho est une marque de Zoho Corporation. Stacbase n’est affilié à aucun des deux. Fonctions et prix relevés sur les pages publiques des éditeurs le 9 décembre 2026."
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Que coûte votre CRM quand l’équipe grandit ?"
+  ],
+  [
+   "p",
+   "Les offres gratuites se valent au départ. La différence apparaît au premier passage au payant, pour une équipe de 5 personnes."
+  ],
+  [
+   "table",
+   [
+    [
+     "Offre",
+     "Prix public au 9 décembre 2026",
+     "Pour 5 personnes, par mois",
+     "Écart"
+    ],
+    [
+     "Stacbase Pro · 25 outils",
+     "20 $ par mois pour 5 personnes",
+     "20 $",
+     "Référence"
+    ],
+    [
+     "HubSpot Starter Customer Platform",
+     "20 $ par siège et par mois",
+     "100 $",
+     "5 fois plus cher"
+    ],
+    [
+     "Zoho CRM Standard",
+     "20 $ par utilisateur et par mois (14 $ en annuel)",
+     "100 $",
+     "5 fois plus cher"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "Prix publics hors taxes, en paiement mensuel, relevés le 9 décembre 2026 sur les pages publiques des éditeurs. Promotions temporaires non prises en compte."
+  ],
+  [
+   "section",
+   "En toute honnêteté"
+  ],
+  [
+   "h2",
+   "Ce que HubSpot et Zoho font mieux que nous"
+  ],
+  [
+   "p",
+   "Un comparatif qui ne reconnaît rien aux autres ne vaut rien. Voici où HubSpot et Zoho gardent l’avantage."
+  ],
+  [
+   "h3",
+   "Les grandes équipes"
+  ],
+  [
+   "p",
+   "Territoires, prévisions et rôles avancés pour des dizaines de commerciaux."
+  ],
+  [
+   "h3",
+   "La personnalisation poussée"
+  ],
+  [
+   "p",
+   "Zoho permet de modeler presque chaque objet, champ et processus du CRM."
+  ],
+  [
+   "h3",
+   "Les intégrations"
+  ],
+  [
+   "p",
+   "Les deux éditeurs proposent des catalogues d’intégrations très larges."
+  ],
+  [
+   "section",
+   "Changer d’outil"
+  ],
+  [
+   "h2",
+   "Changer de CRM gratuit en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts"
+  ],
+  [
+   "p",
+   "Depuis HubSpot ou Zoho, au format CSV. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Importez-les dans Stacbase"
+  ],
+  [
+   "p",
+   "Associez les colonnes une fois. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Recréez votre pipeline"
+  ],
+  [
+   "p",
+   "Vos étapes de vente et vos deals en cours. (environ 10 minutes)"
+  ],
+  [
+   "section",
+   "À découvrir"
+  ],
+  [
+   "h2",
+   "Ce qui entoure le CRM gratuit de Stacbase"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Contacts, entreprises et pipeline, gratuits dans tous les plans. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "Les conversations de l’équipe, reliées aux fiches clients. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-business-equipe"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Le deal gagné devient une facture. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Autour du CRM gratuit, 24 autres outils",
+    "current": "",
+    "hub": "marketing"
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "CRM gratuit : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Quel est le meilleur CRM gratuit pour une PME ?",
+    "Celui dont l’offre gratuite couvre votre équipe et dont la suite reste abordable. Stacbase garde le CRM gratuit dans tous les plans et propose 25 outils pour 20 $ par mois."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Existe-t-il un CRM 100 % gratuit ?",
+    "Oui : le CRM de Stacbase ne s’achète plus. HubSpot et Zoho proposent aussi des offres gratuites, avec des limites."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Zoho CRM est-il gratuit ?",
+    "Oui, jusqu’à 3 utilisateurs, avec des fonctions limitées. Les offres payantes commencent autour de 14 $ par utilisateur et par mois en annuel."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte un CRM pour 5 personnes ?",
+    "Environ 100 $ par mois chez HubSpot Starter ou Zoho CRM Standard. Chez Stacbase, le CRM reste gratuit, et les 25 outils coûtent 20 $."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Qu’est-ce que la copropriété Stacbase ?",
+    "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Démarrez votre CRM gratuit aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25 outils pour 20 $ · Parts de copropriété en Pro"
+  ]
+ ]
+}

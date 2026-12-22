@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best free CRM for a small business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One whose free plan covers your team and whose next step stays affordable. Stacbase keeps the CRM free on every plan, with 25 tools for $20 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I import contacts into a CRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export them as a CSV file from your current tool or phone, then import the file and match the columns once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect WhatsApp to a CRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In Stacbase, every WhatsApp conversation is added to the contact record, next to quotes and invoices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a sales pipeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the list of your sales stages, from first contact to signature, with your deals placed in each stage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Stacbase CRM really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on every plan including Free. At Stacbase, a CRM is no longer something you buy."
+      }
+    }
+  ]
+}

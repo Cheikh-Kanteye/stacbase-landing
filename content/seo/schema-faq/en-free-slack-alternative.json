@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best free Slack alternative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for channels, mentions, direct messages and a link with your work tools. Stacbase brings all of that for free, with unlimited users, next to your CRM, campaigns and tasks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Stacbase team chat really free and unlimited?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes: free on every plan, including Free, with unlimited users. Invite the whole team without paying per seat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why not just use a WhatsApp group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A group mixes every topic and personal numbers. A team chat puts each client and campaign in its own channel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share files in the chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Visuals, quotes, briefs: share files in each channel and find them next to the conversation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I invite a client into the chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, without them having to sign up. Invite a client, a freelancer or a partner into their channel: they join in one click."
+      }
+    }
+  ]
+}

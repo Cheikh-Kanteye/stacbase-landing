@@ -1,0 +1,631 @@
+{
+ "name": "CRM",
+ "url": "/fr/fonctionnalites/crm-gratuit",
+ "title": "CRM gratuit en français pour PME et agences | Stacbase",
+ "meta": "CRM gratuit en français, relié à vos pubs, à WhatsApp et à vos factures. Chez Stacbase, le CRM ne s’achète plus et ses membres deviennent copropriétaires.",
+ "kw": [
+  {
+   "q": "CRM gratuit",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 tarifs"
+  },
+  {
+   "q": "qu’est-ce qu’un CRM",
+   "r": "Secondaire",
+   "w": "H2 définition"
+  },
+  {
+   "q": "CRM pour PME, CRM en français",
+   "r": "Secondaire",
+   "w": "Title, définition, FAQ"
+  },
+  {
+   "q": "pipeline de vente",
+   "r": "Secondaire",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "CRM WhatsApp",
+   "r": "Longue traîne",
+   "w": "H3 FAQ, définition"
+  },
+  {
+   "q": "CRM Sénégal, CRM Côte d’Ivoire",
+   "r": "Local",
+   "w": "Exemples en FCFA, futures pages locales"
+  }
+ ],
+ "lex": [
+  "CRM gratuit",
+  "gestion de la relation client",
+  "fichier clients",
+  "contact",
+  "prospect",
+  "lead",
+  "opportunité",
+  "deal",
+  "pipeline de vente",
+  "étape de vente",
+  "relance",
+  "historique des échanges",
+  "devis",
+  "facture",
+  "import CSV",
+  "chiffre d’affaires",
+  "suivi commercial",
+  "PME"
+ ],
+ "og": {
+  "title": "Un CRM gratuit pour suivre chaque contact et chaque deal",
+  "description": "Le CRM ne s’achète plus : il est gratuit. Use. Pay. Co-own."
+ },
+ "outline": [
+  [
+   "h1",
+   "Un CRM gratuit pour suivre chaque contact et chaque deal"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un CRM et à quoi sert-il ?"
+  ],
+  [
+   "h2",
+   "Rangez. Un fichier clients qui se remplit tout seul"
+  ],
+  [
+   "h2",
+   "Relancez. Une prochaine action datée pour chaque prospect"
+  ],
+  [
+   "h2",
+   "Signez. Du deal gagné à la facture signée"
+  ],
+  [
+   "h2",
+   "Fiches contacts, pipeline de vente et factures sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment créer votre pipeline de vente en 3 étapes"
+  ],
+  [
+   "h3",
+   "Importez vos contacts"
+  ],
+  [
+   "h3",
+   "Nommez vos étapes de vente"
+  ],
+  [
+   "h3",
+   "Ajoutez votre premier deal"
+  ],
+  [
+   "h2",
+   "Pensé pour les commerciaux, les agences et les freelances"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h2",
+   "Relié à vos factures, à WhatsApp et à vos publicités"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "h2",
+   "Un CRM qui ne s’achète plus : il est gratuit"
+  ],
+  [
+   "h2",
+   "Vos questions sur le suivi client"
+  ],
+  [
+   "h3",
+   "Quel CRM gratuit choisir pour une PME ?"
+  ],
+  [
+   "h3",
+   "Comment importer ses contacts dans un CRM ?"
+  ],
+  [
+   "h3",
+   "Peut-on relier WhatsApp à un CRM ?"
+  ],
+  [
+   "h3",
+   "Qu’est-ce qu’un pipeline de vente ?"
+  ],
+  [
+   "h3",
+   "Le CRM de Stacbase est-il vraiment gratuit ?"
+  ],
+  [
+   "h2",
+   "Rangez vos premiers contacts aujourd’hui."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Limites de contacts par plan",
+  "[À CONFIRMER] Autres sources d’import"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Marketing › CRM"
+  ],
+  [
+   "h1",
+   "Un CRM gratuit pour suivre chaque contact et chaque deal"
+  ],
+  [
+   "p",
+   "Retrouvez vos prospects, suivez vos devis et voyez ce qui va rentrer ce mois-ci, à côté de vos campagnes et de vos messages."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗"
+  ],
+  [
+   "cta",
+   "Voir la démo"
+  ],
+  [
+   "small",
+   "Le CRM ne s’achète plus : il est gratuit · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : Écran CRM, pipeline de deals, données d’exemple"
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Tableur de prospects",
+    "Carnet de contacts du téléphone",
+    "CRM séparé"
+   ]
+  ],
+  [
+   "small",
+   "[X] $ · par mois, calculé avec le simulateur"
+  ],
+  [
+   "section",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "p",
+   "Use."
+  ],
+  [
+   "p",
+   "Un CRM gratuit, et 24 autres outils, dans un seul espace."
+  ],
+  [
+   "p",
+   "Pay."
+  ],
+  [
+   "p",
+   "Le CRM ne s’achète plus. Vous ne payez que si vous voulez le reste de la plateforme."
+  ],
+  [
+   "p",
+   "Co-own."
+  ],
+  [
+   "p",
+   "Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+  ],
+  [
+   "p",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc."
+  ],
+  [
+   "cta",
+   "Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un CRM et à quoi sert-il ?"
+  ],
+  [
+   "p",
+   "Un CRM, ou logiciel de gestion de la relation client, rassemble au même endroit vos contacts, vos entreprises clientes et vos opportunités de vente. Chaque fiche garde l’historique des échanges : appels, e-mails, messages et devis."
+  ],
+  [
+   "p",
+   "Pour une PME ou une agence, il remplace le tableur de prospects et le carnet du téléphone. Il montre où en est chaque vente dans le pipeline, quel prospect relancer aujourd’hui et quel chiffre d’affaires est attendu ce mois-ci."
+  ],
+  [
+   "p",
+   "Chez Stacbase, le CRM ne s’achète plus : il est gratuit, dans tous les plans, et relié au reste de la plateforme : une personne qui répond à une annonce ou écrit sur WhatsApp devient un contact, et un deal gagné devient une facture."
+  ],
+  [
+   "h2",
+   "Rangez. Un fichier clients qui se remplit tout seul"
+  ],
+  [
+   "p",
+   "Vos contacts arrivent seuls depuis vos pubs, vos messages et vos e-mails. Vous ne recopiez plus rien."
+  ],
+  [
+   "small",
+   "Pubs Meta · WhatsApp · E-mail"
+  ],
+  [
+   "h2",
+   "Relancez. Une prochaine action datée pour chaque prospect"
+  ],
+  [
+   "p",
+   "Chaque deal a sa prochaine action et sa date. Stacbase vous dit qui relancer aujourd’hui."
+  ],
+  [
+   "h2",
+   "Signez. Du deal gagné à la facture signée"
+  ],
+  [
+   "p",
+   "Faites glisser le deal en « Gagné », envoyez la facture et faites-la signer, sans quitter Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement"
+  ],
+  [
+   "h2",
+   "Fiches contacts, pipeline de vente et factures sur un même écran"
+  ],
+  [
+   "p",
+   "Le CRM partage ses contacts avec la boîte de réception, les campagnes et les factures. Un client a la même fiche partout."
+  ],
+  [
+   "small",
+   "Onglets : Contacts · Entreprises et deals · Statistiques · Factures"
+  ],
+  [
+   "note",
+   "Visuel : Fiche d’une entreprise dans le CRM, données d’exemple"
+  ],
+  [
+   "small",
+   "Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment créer votre pipeline de vente en 3 étapes"
+  ],
+  [
+   "small",
+   "1"
+  ],
+  [
+   "h3",
+   "Importez vos contacts"
+  ],
+  [
+   "p",
+   "Un fichier CSV ou les contacts déjà présents dans vos messages."
+  ],
+  [
+   "small",
+   "Durée : environ 2 minutes"
+  ],
+  [
+   "small",
+   "2"
+  ],
+  [
+   "h3",
+   "Nommez vos étapes de vente"
+  ],
+  [
+   "p",
+   "Nouveau, devis envoyé, gagné : gardez les nôtres ou mettez les vôtres."
+  ],
+  [
+   "small",
+   "Durée : environ 1 minute"
+  ],
+  [
+   "small",
+   "3"
+  ],
+  [
+   "h3",
+   "Ajoutez votre premier deal"
+  ],
+  [
+   "p",
+   "Un montant, un contact, une prochaine action. Il apparaît dans le tableau."
+  ],
+  [
+   "small",
+   "Durée : environ 1 minute"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les commerciaux, les agences et les freelances"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "p",
+   "Qui relancer aujourd’hui, et pour quel montant."
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "p",
+   "Quelle campagne a vraiment rapporté des clients."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Le portefeuille clients et les devis en cours, au même endroit."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Ses prospects suivis sans tableur."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Relié à vos factures, à WhatsApp et à vos publicités"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Le deal gagné devient une facture en un clic."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "Chaque conversation s’ajoute à la fiche du contact."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/whatsapp-business-equipe"
+  ],
+  [
+   "h3",
+   "Campagnes Meta"
+  ],
+  [
+   "p",
+   "Voyez quelle pub a amené quel client."
+  ],
+  [
+   "small",
+   "Découvrir"
+  ],
+  [
+   "small",
+   "Lien « Découvrir » vers /fr/fonctionnalites/publicite-facebook-instagram"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Un CRM qui ne s’achète plus : il est gratuit"
+  ],
+  [
+   "p",
+   "Chez Stacbase, le CRM est offert dans tous les plans. Vous ne payez que si vous voulez les autres outils de la plateforme, et vous en devenez copropriétaire."
+  ],
+  [
+   "small",
+   "Plan Free"
+  ],
+  [
+   "small",
+   "0 $ · /mois"
+  ],
+  [
+   "p",
+   "CRM gratuit, sans limite de durée"
+  ],
+  [
+   "list",
+   [
+    "Contacts, entreprises et deals",
+    "Étapes de vente à votre façon"
+   ]
+  ],
+  [
+   "cta",
+   "Commencer gratuitement"
+  ],
+  [
+   "small",
+   "Pro · Recommandé"
+  ],
+  [
+   "small",
+   "20 $ · /mois pour les 25 outils"
+  ],
+  [
+   "p",
+   "soit 0,80 $ par outil · 0,64 $ en paiement annuel"
+  ],
+  [
+   "p",
+   "Le CRM gratuit, partagé jusqu’à 5 personnes"
+  ],
+  [
+   "list",
+   [
+    "CRM, factures, pubs, publication et tous les autres outils",
+    "Des parts de Stacbase : vous devenez copropriétaire"
+   ]
+  ],
+  [
+   "cta",
+   "Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. [À CONFIRMER] Limites de contacts par plan. Comparer les plans"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec le CRM, 24 autres outils inclus",
+    "current": "crm",
+    "hub": "marketing"
+   }
+  ],
+  [
+   "h2",
+   "Vos questions sur le suivi client"
+  ],
+  [
+   "faq",
+   [
+    "Quel CRM gratuit choisir pour une PME ?",
+    "Regardez trois points : la limite de contacts du plan gratuit, la langue de l’outil et ce qui est relié au CRM. Chez Stacbase, le CRM ne s’achète plus : il est gratuit, en français et relié à vos annonces, à WhatsApp et à vos factures."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment importer ses contacts dans un CRM ?",
+    "Exportez vos contacts en fichier CSV depuis votre tableur ou votre ancien outil, puis importez ce fichier dans Stacbase. [À CONFIRMER] Autres sources d’import."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on relier WhatsApp à un CRM ?",
+    "Oui. Quand votre numéro WhatsApp est connecté à Stacbase, chaque conversation s’ajoute à la fiche du contact."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Qu’est-ce qu’un pipeline de vente ?",
+    "C’est la suite des étapes par lesquelles passe une vente, par exemple nouveau, devis envoyé, gagné. Dans Stacbase, chaque deal est une carte que vous déplacez d’une étape à l’autre."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Le CRM de Stacbase est-il vraiment gratuit ?",
+    "Oui. Le CRM ne s’achète plus : il est offert dans tous les plans, Free compris. Les plans payants ouvrent les autres outils de la plateforme et font de vous un copropriétaire de Stacbase."
+   ]
+  ],
+  [
+   "small",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Rangez vos premiers contacts aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗"
+  ],
+  [
+   "cta",
+   "Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ],
+  [
+   "small",
+   "stacbase"
+  ],
+  [
+   "small",
+   "Use. Pay. Co-own."
+  ],
+  [
+   "small",
+   "Manifeste · Espace de travail · Abonnement · Confidentialité"
+  ]
+ ]
+}

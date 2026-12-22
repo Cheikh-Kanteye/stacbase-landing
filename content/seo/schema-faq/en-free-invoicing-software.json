@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best free invoicing software?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look at the number of free invoices and the link with your customers. Stacbase offers 5 invoices a month on Free, linked to the CRM, and unlimited invoices from Solo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make an invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add your details, the customer’s, the date, a unique number, the line items and the total. Stacbase fills in the customer and amount from the deal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What must appear on an invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the country."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which currencies can I invoice in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Currencies available on invoices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I track unpaid invoices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each invoice’s status shows whether it is paid, sent or late. Follow up the customer from their record."
+      }
+    }
+  ]
+}

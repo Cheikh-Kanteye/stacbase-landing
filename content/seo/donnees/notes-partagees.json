@@ -1,0 +1,501 @@
+{
+ "name": "Notes",
+ "url": "/fr/fonctionnalites/notes-partagees",
+ "title": "Application de notes partagées gratuite | Stacbase",
+ "meta": "Briefs, comptes rendus et idées de contenus rangés par dossier et partagés avec l’équipe, à côté de vos campagnes. Gratuit, quel que soit votre plan.",
+ "kw": [
+  {
+   "q": "application de notes partagées",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "application de notes gratuite",
+   "r": "Secondaire",
+   "w": "Title, H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "prise de notes équipe",
+   "r": "Secondaire",
+   "w": "H3 FAQ, rôles"
+  },
+  {
+   "q": "comment rédiger un brief client",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "compte rendu de réunion",
+   "r": "Question",
+   "w": "H3 FAQ, verbes"
+  }
+ ],
+ "lex": [
+  "notes partagées",
+  "prise de notes",
+  "brief client",
+  "compte rendu",
+  "dossier",
+  "idées de contenus",
+  "charte",
+  "collaboration",
+  "version",
+  "équipe",
+  "agence",
+  "décisions",
+  "actions",
+  "gratuit"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Des notes partagées gratuites pour vos briefs et comptes rendus"
+  ],
+  [
+   "h2",
+   "À quoi sert une application de notes partagées ?"
+  ],
+  [
+   "h2",
+   "Rédigez. Briefs, comptes rendus et idées de contenus"
+  ],
+  [
+   "h2",
+   "Rangez. Un dossier par client ou par projet"
+  ],
+  [
+   "h2",
+   "Partagez. La même version pour toute l’équipe"
+  ],
+  [
+   "h2",
+   "Dossiers, briefs et campagnes sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment organiser les notes de son équipe en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Créez un dossier"
+  ],
+  [
+   "h3",
+   "2. Rédigez une note"
+  ],
+  [
+   "h3",
+   "3. Partagez une note"
+  ],
+  [
+   "h2",
+   "Pensé pour les agences, les équipes marketing et les freelances"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Équipe marketing"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h2",
+   "De la note à la publication"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "h3",
+   "Chat d’équipe"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "h2",
+   "Des notes partagées gratuites, quel que soit votre plan"
+  ],
+  [
+   "h2",
+   "Notes partagées : vos questions"
+  ],
+  [
+   "h3",
+   "Quelle application de prise de notes gratuite pour une équipe ?"
+  ],
+  [
+   "h3",
+   "Comment rédiger un brief client ?"
+  ],
+  [
+   "h3",
+   "Comment faire un compte rendu de réunion ?"
+  ],
+  [
+   "h3",
+   "Les notes sont-elles vraiment gratuites ?"
+  ],
+  [
+   "h3",
+   "Peut-on partager une note avec un client ?"
+  ],
+  [
+   "h2",
+   "Rangez votre premier brief aujourd’hui, gratuitement."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Partage externe des notes"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › DocHub › Notes"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Des notes partagées gratuites pour vos briefs et comptes rendus"
+  ],
+  [
+   "p",
+   "Briefs clients, comptes rendus, idées de contenus : rangez tout par dossier et partagez-le avec l’équipe, à côté de vos campagnes. Gratuit, quel que soit votre plan."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Gratuit dans tous les plans · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/notes), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Abonnement à une appli de notes",
+    "Documents éparpillés dans le drive",
+    "Briefs envoyés par e-mail"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos notes et briefs, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "À quoi sert une application de notes partagées ?"
+  ],
+  [
+   "p",
+   "Une application de notes partagées réunit au même endroit les textes de travail d’une équipe : briefs clients, comptes rendus de réunion, idées de contenus, procédures. Chacun lit la même version, à jour."
+  ],
+  [
+   "p",
+   "Pour une équipe marketing ou une agence, elle évite de chercher le dernier brief dans un fil d’e-mails ou un drive mal rangé. Les dossiers par client gardent tout l’historique d’un compte."
+  ],
+  [
+   "p",
+   "Chez Stacbase, les notes sont gratuites, quel que soit votre plan : pourquoi payer un outil à part pour écrire ? Elles vivent à côté des campagnes, des posts et du CRM, pour rédiger un post avec le brief du client sous les yeux."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Rédigez. Briefs, comptes rendus et idées de contenus"
+  ],
+  [
+   "p",
+   "Un éditeur simple pour écrire vite."
+  ],
+  [
+   "h2",
+   "Rangez. Un dossier par client ou par projet"
+  ],
+  [
+   "p",
+   "Tout l’historique d’un compte au même endroit."
+  ],
+  [
+   "h2",
+   "Partagez. La même version pour toute l’équipe"
+  ],
+  [
+   "p",
+   "Plus de « dernier brief v3 final » en pièce jointe."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Dossiers, briefs et campagnes sur un même écran"
+  ],
+  [
+   "p",
+   "Le brief d’un client est à un clic de ses posts, de ses campagnes et de sa fiche CRM."
+  ],
+  [
+   "small",
+   "Onglets : Dossiers · Récentes · Partagées — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment organiser les notes de son équipe en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Créez un dossier"
+  ],
+  [
+   "p",
+   "Un dossier par client ou par projet. (quelques secondes)"
+  ],
+  [
+   "h3",
+   "2. Rédigez une note"
+  ],
+  [
+   "p",
+   "Brief, compte rendu ou liste d’idées. (selon la note)"
+  ],
+  [
+   "h3",
+   "3. Partagez une note"
+  ],
+  [
+   "p",
+   "Avec les collègues qui travaillent sur le sujet. (quelques secondes)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les agences, les équipes marketing et les freelances"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Le brief de chaque client toujours à jour."
+  ],
+  [
+   "h3",
+   "Équipe marketing"
+  ],
+  [
+   "p",
+   "Les comptes rendus et les décisions retrouvés."
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "Une réserve d’idées de posts pour le mois."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Ses dossiers clients rangés, sans abonnement de plus."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "De la note à la publication"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "p",
+   "Partez du brief pour écrire vos posts. → lien « Découvrir » vers /fr/fonctionnalites/programmer-posts-reseaux-sociaux"
+  ],
+  [
+   "h3",
+   "Chat d’équipe"
+  ],
+  [
+   "p",
+   "Partagez une note dans le canal du client. → lien « Découvrir » vers /fr/fonctionnalites/alternative-slack-gratuite"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "p",
+   "Transformez une action du compte rendu en tâche. → lien « Découvrir » vers /fr/fonctionnalites/gestion-taches-projets"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Des notes partagées gratuites, quel que soit votre plan"
+  ],
+  [
+   "p",
+   "Pourquoi payer une application de notes ailleurs ? Chez Stacbase, les notes sont gratuites dans tous les plans. Le bouquet à 20 $ ajoute l’équipe et les 24 autres outils."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · Notes et dossiers gratuits, pour toujours · Dossiers par client · Éditeur de notes · Bouton : Créer mes notes gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes sur les mêmes dossiers · Des parts de Stacbase : vous devenez copropriétaire · Notes partagées avec toute l’équipe · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec les notes gratuites, 24 autres outils inclus",
+    "current": "notes",
+    "hub": "doc",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Notes partagées : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Quelle application de prise de notes gratuite pour une équipe ?",
+    "Cherchez des dossiers partagés, une version unique de chaque note et un lien avec vos outils de travail. Dans Stacbase, les notes sont gratuites et à côté des campagnes et du CRM."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment rédiger un brief client ?",
+    "Indiquez l’objectif, la cible, le message clé, les canaux, le budget et les dates. Rangez-le dans le dossier du client pour que toute l’équipe s’y réfère."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment faire un compte rendu de réunion ?",
+    "Notez la date, les participants, les décisions prises et les actions, avec un responsable et une échéance pour chacune."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Les notes sont-elles vraiment gratuites ?",
+    "Oui, dans tous les plans, Free compris. Pas d’abonnement séparé à payer pour une application de notes."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on partager une note avec un client ?",
+    "[À CONFIRMER] Partage externe des notes."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Rangez votre premier brief aujourd’hui, gratuitement."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

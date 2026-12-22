@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment créer une campagne Google Ads ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avec Stacbase, collez l’URL de votre site : l’IA propose les mots-clés, les annonces et le ciblage. Vous fixez un budget et lancez, sans créer de compte Google Ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte une publicité sur Google ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous fixez votre budget et ne payez qu’au clic. Le coût par clic dépend de la concurrence sur chaque mot-clé, souvent plus bas sur les recherches locales. Stacbase ne prend aucune commission sur votre budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe-t-il une alternative plus simple à Google Ads ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Stacbase lance vos campagnes Google à partir d’une simple URL : l’IA fait le ciblage, sans jargon technique, sans compte Google Ads et sans plafond de dépenses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il un compte Google Ads ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Tout passe par Stacbase : vous lancez vos campagnes et réglez votre budget sans créer ni connecter de compte Google Ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on payer Google Ads avec une carte prépayée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, avec Stacbase. Google limite les paiements par carte prépayée ; chez nous, cette barrière est levée : vous réglez votre budget avec votre carte prépayée, sans plafond de dépenses et sans carte rattachée à un compte bancaire. Valable dans tous les pays du monde."
+      }
+    }
+  ]
+}

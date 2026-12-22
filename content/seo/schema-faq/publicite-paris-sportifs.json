@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Peut-on faire de la publicité pour des paris sportifs ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si vous êtes un opérateur agréé. Avec Stacbase, la publicité display est possible sans exclusion, dès que vous avez transmis votre agrément."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi mes annonces de paris sont-elles refusées ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les jeux d’argent sont une catégorie très encadrée : de nombreuses régies les excluent ou exigent des autorisations difficiles à obtenir. Stacbase ne vous demande qu’une chose, votre agrément."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel agrément faut-il fournir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La licence ou l’autorisation délivrée par l’autorité des jeux de votre pays.  Autorités acceptées et délai de validation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte une campagne de publicité de paris ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous fixez votre budget, par jour ou pour toute la campagne.  Mode de facturation de la régie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dans quels pays peut-on diffuser ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pays couverts et règles locales sur la publicité des jeux."
+      }
+    }
+  ]
+}

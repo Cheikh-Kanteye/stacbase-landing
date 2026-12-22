@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I combine several email accounts into one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connect each address to Stacbase, Gmail, Outlook or a work address: all your emails arrive in one inbox, with no extra tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Stacbase inbox really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, 100%, on every plan including Free. You only pay if you want the 25-tool bundle for your team."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I combine Gmail and Outlook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, both, and you keep your usual addresses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I share an inbox with my team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connect the address once: each colleague handles it from their own account, without sharing the password."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my emails stay in Gmail or Outlook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two-way sync."
+      }
+    }
+  ]
+}

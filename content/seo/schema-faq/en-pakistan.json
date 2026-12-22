@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What software does a digital marketing agency in Pakistan need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A tool that brings together your clients’ Facebook and Google ads, post scheduling, WhatsApp and a CRM. Stacbase combines 25 tools for $20 a month and 5 people, with a free CRM, and makes its Pro and Large members co-owners."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I run a Facebook ad that opens WhatsApp in Pakistan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Create a Meta campaign with the WhatsApp conversation objective, target Karachi or Lahore, then follow every conversation in Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I manage social media for several clients in Karachi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connect each client’s accounts to Stacbase, schedule their posts on a shared calendar and handle messages in one place: up to 15 accounts on Pro, multiple brands on Large."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I pay for Google Ads from Pakistan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Stacbase: your prepaid card is synced with Google’s ad network, with no spending cap, no card linked to a bank account and no Google Ads account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are prices in Pakistani rupees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plans are priced in US dollars, the same in every country: $0 to start, $20 a month for all 25 tools and 5 people."
+      }
+    }
+  ]
+}

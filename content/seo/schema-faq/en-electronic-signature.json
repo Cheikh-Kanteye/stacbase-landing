@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I sign a document electronically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload the PDF, place the signature fields, then send the link to the signer. They sign from their computer or phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an electronic signature legally binding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stacbase relies on XDOCAUT, an e-signature solution recognised and certified worldwide: quotes and contracts signed online commit you and your clients."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does an electronic signature cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At Stacbase, 20 signatures a month are included in Solo at $5, and they are unlimited on Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the client need an account to sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, a quick sign-up is required for the signer: it identifies them and secures the value of their signature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can several people sign the same document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add as many signers as you need on one document: partners, client, supplier. Each signs on their side, and you track who has signed."
+      }
+    }
+  ]
+}

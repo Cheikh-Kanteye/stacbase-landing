@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I create a Google Ads campaign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Stacbase, paste your website URL: the AI suggests keywords, ads and targeting. Set a budget and launch, without creating a Google Ads account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Google advertising cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You set your budget and only pay per click. Cost per click depends on competition for each keyword. Stacbase takes no commission on your budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a simpler alternative to Google Ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stacbase launches your Google campaigns from a single URL: the AI handles targeting, with no jargon, no Google Ads account and no spending cap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a Google Ads account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs through Stacbase: you launch campaigns and pay your budget without creating or connecting a Google Ads account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pay for Google Ads with a prepaid card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with Stacbase. Google often limits prepaid card payments; here that barrier is lifted. Pay with your prepaid card, with no spending cap and no card linked to a bank account. Valid in every country."
+      }
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+ "name": "Notes (EN)",
+ "url": "/en/features/shared-notes-app",
+ "title": "Free Shared Notes App for Teams and Briefs | Stacbase",
+ "meta": "Client briefs, meeting notes and content ideas organised by folder and shared with your team, next to your campaigns. Free whatever your plan.",
+ "kw": [
+  {
+   "q": "shared notes app",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "free note taking app for teams",
+   "r": "Secondaire",
+   "w": "Title, H3 FAQ"
+  },
+  {
+   "q": "how to write a client brief",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "meeting notes",
+   "r": "Question",
+   "w": "H3 FAQ, verbes"
+  },
+  {
+   "q": "content ideas",
+   "r": "Longue traîne",
+   "w": "Lead, rôles"
+  }
+ ],
+ "lex": [
+  "shared notes",
+  "note taking",
+  "client brief",
+  "meeting notes",
+  "folder",
+  "content ideas",
+  "brand guidelines",
+  "collaboration",
+  "version",
+  "team",
+  "agency",
+  "decisions",
+  "actions",
+  "free"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Free shared notes for your briefs and meeting notes"
+  ],
+  [
+   "h2",
+   "What is a shared notes app for?"
+  ],
+  [
+   "h2",
+   "Write. Briefs, meeting notes and content ideas"
+  ],
+  [
+   "h2",
+   "Organise. A folder per client or project"
+  ],
+  [
+   "h2",
+   "Share. The same version for the whole team"
+  ],
+  [
+   "h2",
+   "Folders, briefs and campaigns on one screen"
+  ],
+  [
+   "h2",
+   "How to organise your team’s notes in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Create a folder"
+  ],
+  [
+   "h3",
+   "2. Write a note"
+  ],
+  [
+   "h3",
+   "3. Share a note"
+  ],
+  [
+   "h2",
+   "Built for agencies, marketing teams and freelancers"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "h2",
+   "From note to publication"
+  ],
+  [
+   "h3",
+   "Social media scheduler"
+  ],
+  [
+   "h3",
+   "Team chat"
+  ],
+  [
+   "h3",
+   "Tasks"
+  ],
+  [
+   "h2",
+   "Free shared notes, whatever your plan"
+  ],
+  [
+   "h2",
+   "Shared notes: your questions"
+  ],
+  [
+   "h3",
+   "What is the best free note-taking app for a team?"
+  ],
+  [
+   "h3",
+   "How do I write a client brief?"
+  ],
+  [
+   "h3",
+   "How do I write meeting notes?"
+  ],
+  [
+   "h3",
+   "Are the notes really free?"
+  ],
+  [
+   "h3",
+   "Can I share a note with a client?"
+  ],
+  [
+   "h2",
+   "File your first brief today, for free."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] External sharing of notes"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › DocHub › Notes"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Free shared notes for your briefs and meeting notes"
+  ],
+  [
+   "p",
+   "Client briefs, meeting notes, content ideas: organise everything by folder and share it with the team, next to your campaigns. Free, whatever your plan."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "Free on every plan · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/notes), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Paying for a notes app",
+    "Documents scattered across the drive",
+    "Briefs sent by email"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your notes and briefs, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a shared notes app for?"
+  ],
+  [
+   "p",
+   "A shared notes app gathers a team’s working texts in one place: client briefs, meeting notes, content ideas, procedures. Everyone reads the same, up-to-date version."
+  ],
+  [
+   "p",
+   "For a marketing team or an agency, it ends the hunt for the latest brief in an email thread or a messy drive. Folders by client keep the whole history of an account."
+  ],
+  [
+   "p",
+   "At Stacbase, notes are free whatever your plan: why pay for a separate writing tool? They live next to your campaigns, posts and CRM, so you write a post with the client brief in front of you."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Write. Briefs, meeting notes and content ideas"
+  ],
+  [
+   "p",
+   "A simple editor to write fast."
+  ],
+  [
+   "h2",
+   "Organise. A folder per client or project"
+  ],
+  [
+   "p",
+   "The whole history of an account in one place."
+  ],
+  [
+   "h2",
+   "Share. The same version for the whole team"
+  ],
+  [
+   "p",
+   "No more “final brief v3” attachments."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Folders, briefs and campaigns on one screen"
+  ],
+  [
+   "p",
+   "A client’s brief is one click from their posts, their campaigns and their CRM record."
+  ],
+  [
+   "small",
+   "Onglets : Folders · Recent · Shared — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to organise your team’s notes in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Create a folder"
+  ],
+  [
+   "p",
+   "One per client or project. (a few seconds)"
+  ],
+  [
+   "h3",
+   "2. Write a note"
+  ],
+  [
+   "p",
+   "Brief, meeting notes or list of ideas. (as long as it takes)"
+  ],
+  [
+   "h3",
+   "3. Share a note"
+  ],
+  [
+   "p",
+   "With the colleagues working on it. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for agencies, marketing teams and freelancers"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Every client brief always up to date."
+  ],
+  [
+   "h3",
+   "Marketing team"
+  ],
+  [
+   "p",
+   "Meeting notes and decisions easy to find."
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "A bank of post ideas for the month."
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "p",
+   "Client folders organised, no extra subscription."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "From note to publication"
+  ],
+  [
+   "h3",
+   "Social media scheduler"
+  ],
+  [
+   "p",
+   "Start from the brief to write your posts. → lien « Découvrir » vers /en/features/social-media-scheduler"
+  ],
+  [
+   "h3",
+   "Team chat"
+  ],
+  [
+   "p",
+   "Share a note in the client channel. → lien « Découvrir » vers /en/features/free-slack-alternative"
+  ],
+  [
+   "h3",
+   "Tasks"
+  ],
+  [
+   "p",
+   "Turn a meeting action into a task. → lien « Découvrir » vers /en/features/free-task-management"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Free shared notes, whatever your plan"
+  ],
+  [
+   "p",
+   "Why pay for a notes app elsewhere? At Stacbase, notes are free on every plan. The $20 bundle adds the team and the 24 other tools."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · Free notes and folders, forever · Folders by client · Note editor · Bouton : Create my notes for free"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people on the same folders · Shares in Stacbase: you become a co-owner · Notes shared with the whole team · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With free notes, 24 other tools included",
+    "current": "notes",
+    "hub": "doc",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Shared notes: your questions"
+  ],
+  [
+   "faq",
+   [
+    "What is the best free note-taking app for a team?",
+    "Look for shared folders, one version of each note and a link with your work tools. In Stacbase, notes are free and sit next to your campaigns and CRM."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How do I write a client brief?",
+    "State the goal, the target audience, the key message, the channels, the budget and the dates. File it in the client folder so the whole team works from it."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How do I write meeting notes?",
+    "Note the date, the attendees, the decisions made and the actions, each with an owner and a due date."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Are the notes really free?",
+    "Yes, on every plan including Free. No separate subscription for a notes app."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I share a note with a client?",
+    "[À CONFIRMER] External sharing of notes."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "File your first brief today, for free."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

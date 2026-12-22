@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien coûte Axonaut ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Au prix le plus bas relevé le 9 décembre 2026 : 34,99 € HT par mois avec un engagement de 3 ans, puis 14,99 € HT par utilisateur supplémentaire. Sans engagement, le prix est plus élevé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Axonaut ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si vous voulez aussi trouver des clients, Stacbase : CRM gratuit, factures, signature, pubs et WhatsApp pour 20 $ par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stacbase fait-il la comptabilité ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non : Stacbase fait les devis, les factures et la signature, pas la comptabilité ni la trésorerie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on importer ses clients Axonaut ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : exportez-les en CSV depuis Axonaut, puis importez-les dans le CRM Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

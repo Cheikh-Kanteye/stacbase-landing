@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Buffer est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Buffer propose une offre gratuite limitée, puis facture chaque compte social connecté. Chez Stacbase, le plan Free permet de publier sur 3 comptes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Buffer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si vous voulez aller au-delà de la programmation, Stacbase : posts, pubs, WhatsApp, e-mailing et CRM pour 20 $ par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte Buffer pour 10 comptes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 120 $ par mois en Team, soit 6 fois le prix de Stacbase Pro et ses 25 outils."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on travailler à plusieurs sur Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, jusqu’à 5 personnes en Pro, avec une file d’attente partagée."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

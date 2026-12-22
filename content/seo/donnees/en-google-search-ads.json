@@ -1,0 +1,499 @@
+{
+ "name": "Google Search ads (EN)",
+ "url": "/en/features/google-search-ads",
+ "title": "Create Google Ads Campaigns Without an Account | Stacbase",
+ "meta": "Paste your URL and our AI creates your Google ads and targeting. No Google Ads account, no spending cap, prepaid cards accepted. Free plan available.",
+ "kw": [
+  {
+   "q": "create Google Ads campaign",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "Google Ads without account",
+   "r": "Secondaire",
+   "w": "Title, H3 FAQ, mention"
+  },
+  {
+   "q": "pay Google Ads with prepaid card",
+   "r": "Question",
+   "w": "H3 FAQ, définition"
+  },
+  {
+   "q": "Google Ads alternative",
+   "r": "Secondaire",
+   "w": "H3 FAQ, remplace"
+  },
+  {
+   "q": "AI Google ads",
+   "r": "Secondaire",
+   "w": "Lead, verbes"
+  }
+ ],
+ "lex": [
+  "Google Ads",
+  "search campaign",
+  "keyword",
+  "text ad",
+  "cost per click",
+  "budget",
+  "AI targeting",
+  "prepaid card",
+  "no spending cap",
+  "no commission",
+  "PPC",
+  "SEA",
+  "local search",
+  "conversion"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Create a Google Ads campaign in minutes, from a single URL"
+  ],
+  [
+   "h2",
+   "What is a Google Ads Search campaign?"
+  ],
+  [
+   "h2",
+   "Paste. Your website URL, nothing more"
+  ],
+  [
+   "h2",
+   "Launch. Ads written and targeted by AI"
+  ],
+  [
+   "h2",
+   "Measure. Clicks, cost per click and leads"
+  ],
+  [
+   "h2",
+   "Keywords, ads and results on one screen"
+  ],
+  [
+   "h2",
+   "How to create a Google Ads campaign in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Paste your website URL"
+  ],
+  [
+   "h3",
+   "2. Approve the suggested campaign"
+  ],
+  [
+   "h3",
+   "3. Set your budget and launch"
+  ],
+  [
+   "h2",
+   "Built for media buyers, local businesses and agencies"
+  ],
+  [
+   "h3",
+   "Media buyer"
+  ],
+  [
+   "h3",
+   "Local business"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Marketing lead"
+  ],
+  [
+   "h2",
+   "With your other paid channels"
+  ],
+  [
+   "h3",
+   "Meta ads"
+  ],
+  [
+   "h3",
+   "Google Display ads"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h2",
+   "Your Google Search campaigns, managed for free from the Free plan"
+  ],
+  [
+   "h2",
+   "Google ads: your questions"
+  ],
+  [
+   "h3",
+   "How do I create a Google Ads campaign?"
+  ],
+  [
+   "h3",
+   "How much does Google advertising cost?"
+  ],
+  [
+   "h3",
+   "Is there a simpler alternative to Google Ads?"
+  ],
+  [
+   "h3",
+   "Do I need a Google Ads account?"
+  ],
+  [
+   "h3",
+   "Can I pay for Google Ads with a prepaid card?"
+  ],
+  [
+   "h2",
+   "Launch your first Google campaign this week."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Ads › Google Search ads"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Create a Google Ads campaign in minutes, from a single URL"
+  ],
+  [
+   "p",
+   "Paste your website address: our AI finds the keywords, writes the ads and handles all the targeting. No Google Ads account needed, no standard bank card required."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "No Google Ads account · prepaid cards accepted · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/ads/google-search), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Creating a Google Ads account",
+    "Technical targeting setup",
+    "Prepaid card declined"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your Google ads, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a Google Ads Search campaign?"
+  ],
+  [
+   "p",
+   "A Google Ads Search campaign shows text ads at the top of Google when someone types a keyword you chose. You only pay when someone clicks."
+  ],
+  [
+   "p",
+   "It is the intent channel: the person is already looking for what you sell. Cost per click depends on competition for each keyword; local searches often stay affordable."
+  ],
+  [
+   "p",
+   "With Stacbase, there is no Google Ads account to create: paste your site URL and the AI handles keywords, ads and targeting. Your budget is paid in Stacbase, even with a prepaid card, with no spending cap and no commission."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Paste. Your website URL, nothing more"
+  ],
+  [
+   "p",
+   "The AI reads your offer and finds the keywords your customers type."
+  ],
+  [
+   "h2",
+   "Launch. Ads written and targeted by AI"
+  ],
+  [
+   "p",
+   "Review, adjust if you want, then publish."
+  ],
+  [
+   "h2",
+   "Measure. Clicks, cost per click and leads"
+  ],
+  [
+   "p",
+   "Keep what pays off, cut the rest."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Keywords, ads and results on one screen"
+  ],
+  [
+   "p",
+   "Your Google campaigns sit next to your Meta campaigns: one place to compare what each customer costs."
+  ],
+  [
+   "small",
+   "Onglets : Keywords · Ads · Results — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to create a Google Ads campaign in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Paste your website URL"
+  ],
+  [
+   "p",
+   "The AI analyses your offer, products and area. (a few seconds)"
+  ],
+  [
+   "h3",
+   "2. Approve the suggested campaign"
+  ],
+  [
+   "p",
+   "Keywords, ads and targeting prepared by AI. (about 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Set your budget and launch"
+  ],
+  [
+   "p",
+   "Paid in Stacbase, prepaid cards included. (about 1 minute)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for media buyers, local businesses and agencies"
+  ],
+  [
+   "h3",
+   "Media buyer"
+  ],
+  [
+   "p",
+   "Google and Meta compared on the same numbers."
+  ],
+  [
+   "h3",
+   "Local business"
+  ],
+  [
+   "p",
+   "Found by people searching nearby."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Campaigns for every client, no account to create."
+  ],
+  [
+   "h3",
+   "Marketing lead"
+  ],
+  [
+   "p",
+   "The cost per customer of each channel."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "With your other paid channels"
+  ],
+  [
+   "h3",
+   "Meta ads"
+  ],
+  [
+   "p",
+   "Facebook and Instagram, tracked next to Google. → lien « Découvrir » vers /en/features/facebook-instagram-ads-manager"
+  ],
+  [
+   "h3",
+   "Google Display ads"
+  ],
+  [
+   "p",
+   "Banners to re-engage people who clicked. → lien « Découvrir » vers /en/features/google-display-ads"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Every lead linked to its campaign. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Your Google Search campaigns, managed for free from the Free plan"
+  ],
+  [
+   "p",
+   "Google and Meta campaigns are included in every plan. Your ad budget is paid directly in Stacbase: no Google Ads account, no spending cap, even with a prepaid card, and no commission."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · Google and Meta campaigns included · Keywords, ads and results · 3 connected accounts · Bouton : Start for free"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people, 15 connected accounts · Shares in Stacbase: you become a co-owner · Search and Display together · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With Google Search ads, 24 other tools included",
+    "current": "gsearch",
+    "hub": "pub",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Google ads: your questions"
+  ],
+  [
+   "faq",
+   [
+    "How do I create a Google Ads campaign?",
+    "With Stacbase, paste your website URL: the AI suggests keywords, ads and targeting. Set a budget and launch, without creating a Google Ads account."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How much does Google advertising cost?",
+    "You set your budget and only pay per click. Cost per click depends on competition for each keyword. Stacbase takes no commission on your budget."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Is there a simpler alternative to Google Ads?",
+    "Yes. Stacbase launches your Google campaigns from a single URL: the AI handles targeting, with no jargon, no Google Ads account and no spending cap."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Do I need a Google Ads account?",
+    "No. Everything runs through Stacbase: you launch campaigns and pay your budget without creating or connecting a Google Ads account."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I pay for Google Ads with a prepaid card?",
+    "Yes, with Stacbase. Google often limits prepaid card payments; here that barrier is lifted. Pay with your prepaid card, with no spending cap and no card linked to a bank account. Valid in every country."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Launch your first Google campaign this week."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

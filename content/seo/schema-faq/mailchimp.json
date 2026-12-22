@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mailchimp est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mailchimp garde une offre gratuite réduite à 250 contacts et 500 envois par mois. Les offres payantes commencent à 13 $ par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Mailchimp en français ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stacbase : l’e-mailing, WhatsApp en masse et un CRM gratuit, en français, pour 20 $ par mois et 25 outils."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte Mailchimp ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "À 500 contacts, 13 $ par mois en Essentials et 20 $ en Standard ; le prix augmente avec la taille de la liste."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on importer sa liste Mailchimp dans Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : exportez votre audience en CSV depuis Mailchimp, puis importez-la dans Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

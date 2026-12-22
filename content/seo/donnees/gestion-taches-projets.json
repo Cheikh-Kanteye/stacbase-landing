@@ -1,0 +1,501 @@
+{
+ "name": "Tâches",
+ "url": "/fr/fonctionnalites/gestion-taches-projets",
+ "title": "Logiciel de gestion de tâches gratuit | Stacbase",
+ "meta": "Tableaux, tâches assignées, échéances et jalons pour suivre chaque campagne de bout en bout, à côté de vos posts et pubs. Gratuit, quel que soit votre plan.",
+ "kw": [
+  {
+   "q": "logiciel de gestion de tâches",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "gestion de tâches gratuit",
+   "r": "Secondaire",
+   "w": "Title, H1, H2 tarifs"
+  },
+  {
+   "q": "gestion de projet marketing",
+   "r": "Secondaire",
+   "w": "H1, H2 étapes"
+  },
+  {
+   "q": "comment organiser une campagne marketing",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "jalon de projet",
+   "r": "Question",
+   "w": "H3 FAQ, verbes"
+  }
+ ],
+ "lex": [
+  "gestion de tâches",
+  "gestion de projet",
+  "tableau",
+  "kanban",
+  "tâche",
+  "échéance",
+  "jalon",
+  "responsable",
+  "statut",
+  "livrable",
+  "campagne",
+  "retard",
+  "planning",
+  "gratuit"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Gérez les tâches et projets marketing de votre équipe, gratuitement"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un outil de gestion de tâches ?"
+  ],
+  [
+   "h2",
+   "Découpez. Un projet en tâches, avec des jalons"
+  ],
+  [
+   "h2",
+   "Assignez. Un responsable et une échéance par tâche"
+  ],
+  [
+   "h2",
+   "Suivez. L’avancement et les retards en un coup d’œil"
+  ],
+  [
+   "h2",
+   "Tableaux, échéances et jalons sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment organiser un projet marketing en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Créez un projet"
+  ],
+  [
+   "h3",
+   "2. Ajoutez les tâches"
+  ],
+  [
+   "h3",
+   "3. Assignez un collègue"
+  ],
+  [
+   "h2",
+   "Pensé pour les chefs de projet, les agences et les équipes marketing"
+  ],
+  [
+   "h3",
+   "Chef de projet"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Équipe marketing"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h2",
+   "Des tâches reliées au travail"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "h3",
+   "Chat d’équipe"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h2",
+   "Une gestion de tâches gratuite, quel que soit votre plan"
+  ],
+  [
+   "h2",
+   "Gestion de tâches : vos questions"
+  ],
+  [
+   "h3",
+   "Quel outil de gestion de tâches gratuit pour une petite équipe ?"
+  ],
+  [
+   "h3",
+   "Comment organiser une campagne marketing ?"
+  ],
+  [
+   "h3",
+   "Qu’est-ce qu’un jalon dans un projet ?"
+  ],
+  [
+   "h3",
+   "La gestion de tâches est-elle vraiment gratuite ?"
+  ],
+  [
+   "h3",
+   "Peut-on voir les tâches sous forme de tableau ?"
+  ],
+  [
+   "h2",
+   "Organisez votre prochaine campagne aujourd’hui, gratuitement."
+  ]
+ ],
+ "tbc": [
+  "[À CONFIRMER] Vue calendrier des échéances"
+ ],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Outils › Tâches"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Gérez les tâches et projets marketing de votre équipe, gratuitement"
+  ],
+  [
+   "p",
+   "Un tableau par projet, des tâches assignées avec une échéance et des jalons : suivez chaque campagne de bout en bout, à côté des outils qui la réalisent. Gratuit, quel que soit votre plan."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Gratuit dans tous les plans · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/tasks), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Abonnement à un outil de projet",
+    "Tableur de suivi de projet",
+    "Relances dans le groupe WhatsApp"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos projets et vos tâches, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un outil de gestion de tâches ?"
+  ],
+  [
+   "p",
+   "Un outil de gestion de tâches organise le travail d’une équipe en projets, en tâches et en échéances. Chaque tâche a un responsable, une date et un statut, visibles par tous."
+  ],
+  [
+   "p",
+   "Pour une campagne marketing, il découpe le travail du brief au lancement : textes, visuels, envois, validation client. On voit tout de suite ce qui est en retard et qui doit agir."
+  ],
+  [
+   "p",
+   "Chez Stacbase, la gestion de tâches est gratuite, quel que soit votre plan : pourquoi payer un outil de projet à part ? Les tâches vivent à côté des outils qui font le travail : le post à rédiger, la campagne à lancer et la facture à envoyer sont à un clic."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Découpez. Un projet en tâches, avec des jalons"
+  ],
+  [
+   "p",
+   "Du brief au lancement, chaque étape a sa place."
+  ],
+  [
+   "h2",
+   "Assignez. Un responsable et une échéance par tâche"
+  ],
+  [
+   "p",
+   "Chacun sait ce qu’il doit faire et pour quand."
+  ],
+  [
+   "h2",
+   "Suivez. L’avancement et les retards en un coup d’œil"
+  ],
+  [
+   "p",
+   "Le tableau montre ce qui bloque avant que ça ne coince."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Tableaux, échéances et jalons sur un même écran"
+  ],
+  [
+   "p",
+   "Une tâche « publier le post » mène directement à l’outil de publication, sans changer d’onglet."
+  ],
+  [
+   "small",
+   "Onglets : Tableau · Liste · Jalons — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment organiser un projet marketing en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Créez un projet"
+  ],
+  [
+   "p",
+   "Une campagne, un client ou un lancement. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Ajoutez les tâches"
+  ],
+  [
+   "p",
+   "Textes, visuels, envois, validations. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Assignez un collègue"
+  ],
+  [
+   "p",
+   "Un responsable et une échéance pour chacune. (quelques secondes)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les chefs de projet, les agences et les équipes marketing"
+  ],
+  [
+   "h3",
+   "Chef de projet"
+  ],
+  [
+   "p",
+   "Toutes les campagnes et leurs échéances sur un écran."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Un projet par client, sans tableur à mettre à jour."
+  ],
+  [
+   "h3",
+   "Équipe marketing"
+  ],
+  [
+   "p",
+   "Le lancement préparé étape par étape."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Ses missions et ses délais, sans abonnement de plus."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Des tâches reliées au travail"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "p",
+   "La tâche « publier » mène au post à programmer. → lien « Découvrir » vers /fr/fonctionnalites/programmer-posts-reseaux-sociaux"
+  ],
+  [
+   "h3",
+   "Chat d’équipe"
+  ],
+  [
+   "p",
+   "Une demande du chat devient une tâche. → lien « Découvrir » vers /fr/fonctionnalites/alternative-slack-gratuite"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Le projet terminé, la facture part. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Une gestion de tâches gratuite, quel que soit votre plan"
+  ],
+  [
+   "p",
+   "Pourquoi payer un logiciel de gestion de projet ailleurs ? Chez Stacbase, les tâches et les projets sont gratuits dans tous les plans. Le bouquet à 20 $ ajoute l’équipe et les 24 autres outils."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · Tâches et projets gratuits, pour toujours · Tableaux et tâches · Échéances et jalons · Bouton : Organiser mon projet gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes sur les mêmes tableaux · Des parts de Stacbase : vous devenez copropriétaire · Tâches assignées à toute l’équipe · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec la gestion de tâches gratuite, 24 autres outils inclus",
+    "current": "tasks",
+    "hub": "outils",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Gestion de tâches : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Quel outil de gestion de tâches gratuit pour une petite équipe ?",
+    "Cherchez des tableaux simples, des échéances et un lien avec vos outils de travail. Dans Stacbase, les tâches sont gratuites et à côté des posts, des campagnes et des factures."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Comment organiser une campagne marketing ?",
+    "Partez de la date de lancement, listez les livrables (textes, visuels, envois), assignez chaque tâche avec une échéance, puis suivez l’avancement chaque semaine."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Qu’est-ce qu’un jalon dans un projet ?",
+    "C’est une date clé, comme une validation client ou un lancement, qui marque une étape du projet."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "La gestion de tâches est-elle vraiment gratuite ?",
+    "Oui, dans tous les plans, Free compris. Pas d’abonnement séparé pour gérer vos projets."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on voir les tâches sous forme de tableau ?",
+    "Oui, en tableau par statut ou en liste. [À CONFIRMER] Vue calendrier des échéances."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Organisez votre prochaine campagne aujourd’hui, gratuitement."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ]
+}

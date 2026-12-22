@@ -1,0 +1,555 @@
+{
+ "name": "Alternative à HubSpot",
+ "url": "/fr/alternatives/hubspot",
+ "title": "Alternative à HubSpot, 5 fois moins chère | Stacbase",
+ "meta": "Stacbase ou HubSpot : CRM gratuit, 25 outils pour 20 $ au lieu de 100 $ pour 5 personnes, et des parts de la plateforme pour ses membres. Le comparatif.",
+ "kw": [
+  {
+   "q": "alternative à HubSpot",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 contexte"
+  },
+  {
+   "q": "HubSpot gratuit",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "prix HubSpot 5 utilisateurs",
+   "r": "Secondaire",
+   "w": "H2 tarifs, H3 FAQ"
+  },
+  {
+   "q": "Stacbase vs HubSpot",
+   "r": "Secondaire",
+   "w": "H2 comparatif"
+  },
+  {
+   "q": "exporter contacts HubSpot",
+   "r": "Longue traîne",
+   "w": "H2 et H3 migration"
+  }
+ ],
+ "lex": [
+  "alternative à HubSpot",
+  "CRM gratuit",
+  "prix par siège",
+  "Marketing Hub",
+  "Sales Hub",
+  "Starter",
+  "migration",
+  "export CSV",
+  "pipeline",
+  "PME",
+  "copropriété",
+  "tout-en-un",
+  "WhatsApp",
+  "automatisation"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Une alternative à HubSpot pensée pour les PME francophones"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "h2",
+   "HubSpot ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à HubSpot ?"
+  ],
+  [
+   "h2",
+   "Stacbase ou HubSpot : le comparatif besoin par besoin"
+  ],
+  [
+   "h2",
+   "Combien coûte HubSpot pour une équipe de 5 personnes ?"
+  ],
+  [
+   "h2",
+   "Ce que HubSpot fait mieux que nous"
+  ],
+  [
+   "h3",
+   "Les grandes équipes commerciales"
+  ],
+  [
+   "h3",
+   "Les automatisations avancées"
+  ],
+  [
+   "h3",
+   "L’écosystème"
+  ],
+  [
+   "h2",
+   "Passer de HubSpot à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts HubSpot"
+  ],
+  [
+   "h3",
+   "2. Importez le fichier dans Stacbase"
+  ],
+  [
+   "h3",
+   "3. Recréez vos étapes de vente"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent HubSpot"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h2",
+   "HubSpot et ses alternatives : vos questions"
+  ],
+  [
+   "h3",
+   "HubSpot est-il vraiment gratuit ?"
+  ],
+  [
+   "h3",
+   "Quelle est la meilleure alternative gratuite à HubSpot ?"
+  ],
+  [
+   "h3",
+   "Peut-on importer ses contacts HubSpot dans Stacbase ?"
+  ],
+  [
+   "h3",
+   "Combien coûte HubSpot pour 5 personnes ?"
+  ],
+  [
+   "h3",
+   "Qu’est-ce que la copropriété Stacbase ?"
+  ],
+  [
+   "h2",
+   "Importez vos contacts HubSpot et comparez par vous-même."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Comparatifs › HubSpot"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Une alternative à HubSpot pensée pour les PME francophones"
+  ],
+  [
+   "p",
+   "Chez Stacbase, le CRM ne s’achète plus : il est gratuit. Les 25 outils tiennent dans un seul abonnement à 20 $, et ses membres deviennent copropriétaires. Voici une comparaison honnête, critère par critère."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir le comparatif"
+  ],
+  [
+   "small",
+   "Copropriétaire de Stacbase dès Pro · Comparatif mis à jour le 9 décembre 2026"
+  ],
+  [
+   "h2",
+   "En bref (carte du héros)"
+  ],
+  [
+   "small",
+   "Choisissez Stacbase si…"
+  ],
+  [
+   "list",
+   [
+    "vous voulez posséder une part de l’outil que vous payez ;",
+    "vous voulez le CRM, les pubs et WhatsApp au même endroit ;",
+    "votre équipe compte jusqu’à 5 personnes ;",
+    "vous visez l’Afrique francophone (WhatsApp, FCFA)."
+   ]
+  ],
+  [
+   "small",
+   "Choisissez HubSpot si…"
+  ],
+  [
+   "list",
+   [
+    "vous avez une grande équipe commerciale ;",
+    "vous avez besoin d’automatisations avancées ;",
+    "vous dépendez de nombreuses intégrations."
+   ]
+  ],
+  [
+   "section",
+   "Trois différences"
+  ],
+  [
+   "h2",
+   "HubSpot ou Stacbase : ce qui change vraiment"
+  ],
+  [
+   "list",
+   [
+    "Use. 25 outils — HubSpot Starter couvre 5 de nos 10 besoins. Le reste passe par les offres Professional de chaque Hub, facturées à part.",
+    "Pay. 5× plus cher pour une équipe de 5 — HubSpot Starter : 20 $ par siège et par mois, soit 100 $ pour 5 personnes. Stacbase Pro : 20 $ pour toute l’équipe et les 25 outils.",
+    "Co-own. 0 part chez HubSpot, des parts chez Stacbase — Vos abonnements font grandir la valeur de HubSpot, sans que vous n’en déteniez rien. Chez Stacbase, les membres Pro et Large reçoivent des parts : la plateforme grandit avec ses utilisateurs."
+   ]
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Le CRM, les pubs, WhatsApp et la facturation dans un seul espace.",
+    "Pay. Le CRM ne s’achète plus. Les 25 outils : 20 $ par mois pour 5 personnes, soit 0,80 $ par outil.",
+    "Co-own. HubSpot vous loue un logiciel. Stacbase vous en donne une part : ses membres Pro et Large en sont copropriétaires."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Contexte"
+  ],
+  [
+   "h2",
+   "Pourquoi chercher une alternative à HubSpot ?"
+  ],
+  [
+   "p",
+   "HubSpot est une référence du CRM et propose une offre gratuite solide. Les équipes qui cherchent une alternative le font surtout quand elles passent aux offres payantes."
+  ],
+  [
+   "p",
+   "Trois raisons reviennent souvent : un coût qui grimpe avec chaque siège, des outils répartis entre plusieurs Hubs facturés séparément, et des canaux locaux absents, comme la diffusion WhatsApp à grande échelle ou les pubs Google sans compte publicitaire."
+  ],
+  [
+   "p",
+   "Stacbase répond autrement : le CRM est gratuit, les 25 outils tiennent dans un abonnement à 20 $ pour 5 personnes, et ses membres Pro et Large deviennent copropriétaires de l’outil qu’ils paient."
+  ],
+  [
+   "section",
+   "Comparatif"
+  ],
+  [
+   "h2",
+   "Stacbase ou HubSpot : le comparatif besoin par besoin"
+  ],
+  [
+   "table",
+   [
+    [
+     "Besoin",
+     "Stacbase",
+     "HubSpot Starter"
+    ],
+    [
+     "CRM",
+     "✓ Gratuit dans tous les plans",
+     "✓ Gratuit, fonctions avancées payantes"
+    ],
+    [
+     "Publication de posts sur les réseaux",
+     "✓ Inclus",
+     "± Dans Marketing Hub Professional"
+    ],
+    [
+     "Publicités Facebook, Instagram et Google",
+     "✓ Inclus, sans compte Google Ads",
+     "✓ Outil de publicités, selon l’offre"
+    ],
+    [
+     "E-mailing et newsletters",
+     "✓ Inclus",
+     "✓ Inclus, envois limités selon l’offre"
+    ],
+    [
+     "WhatsApp pour l’équipe",
+     "✓ Inclus",
+     "± Dans les offres Professional"
+    ],
+    [
+     "WhatsApp en masse",
+     "✓ Inclus",
+     "± Dans Marketing Hub Professional"
+    ],
+    [
+     "Devis et factures",
+     "✓ Inclus",
+     "✓ Devis et paiements (Commerce Hub)"
+    ],
+    [
+     "Signature électronique",
+     "✓ Incluse, certifiée XDOCAUT",
+     "± Dans les offres supérieures"
+    ],
+    [
+     "Tâches et notes",
+     "✓ Gratuites",
+     "✓ Tâches et notes sur les fiches"
+    ],
+    [
+     "Chat d’équipe et messagerie unifiée",
+     "✓ Gratuits, utilisateurs illimités",
+     "± Boîte partagée, pas de chat d’équipe"
+    ],
+    [
+     "Besoins couverts dans l’offre",
+     "10 / 10",
+     "5 / 10"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "✓ inclus · ± en option, dans une offre supérieure ou une autre application payante · ✕ absent. HubSpot est une marque de HubSpot, Inc.. Stacbase n’est pas affilié à HubSpot. Fonctions et prix relevés sur les pages publiques de l’éditeur le 9 décembre 2026."
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Combien coûte HubSpot pour une équipe de 5 personnes ?"
+  ],
+  [
+   "p",
+   "HubSpot facture chaque siège. Stacbase facture l’équipe : 20 $ pour 5 personnes, avec les 25 outils."
+  ],
+  [
+   "table",
+   [
+    [
+     "Offre",
+     "Prix public au 9 décembre 2026",
+     "Pour 5 personnes, par mois",
+     "Écart"
+    ],
+    [
+     "Stacbase Pro · 25 outils",
+     "20 $ par mois pour 5 personnes",
+     "20 $",
+     "Référence"
+    ],
+    [
+     "HubSpot Starter Customer Platform",
+     "20 $ par siège et par mois (15 $ en annuel)",
+     "100 $",
+     "5 fois plus cher"
+    ]
+   ]
+  ],
+  [
+   "small",
+   "Prix publics hors taxes, en paiement mensuel, relevés le 9 décembre 2026 sur les pages publiques des éditeurs. Promotions temporaires non prises en compte."
+  ],
+  [
+   "section",
+   "En toute honnêteté"
+  ],
+  [
+   "h2",
+   "Ce que HubSpot fait mieux que nous"
+  ],
+  [
+   "p",
+   "Un comparatif qui ne reconnaît rien à l’autre ne vaut rien. Voici où HubSpot garde l’avantage."
+  ],
+  [
+   "h3",
+   "Les grandes équipes commerciales"
+  ],
+  [
+   "p",
+   "Rôles, territoires et prévisions pour des dizaines de commerciaux : HubSpot est taillé pour ça. Stacbase Pro couvre 5 personnes sur les 25 outils, avec un chat d’équipe illimité en utilisateurs."
+  ],
+  [
+   "h3",
+   "Les automatisations avancées"
+  ],
+  [
+   "p",
+   "Les scénarios complexes de relance et de notation des prospects sont plus poussés chez HubSpot."
+  ],
+  [
+   "h3",
+   "L’écosystème"
+  ],
+  [
+   "p",
+   "Un très large catalogue d’intégrations et une académie de formation reconnue."
+  ],
+  [
+   "section",
+   "Changer d’outil"
+  ],
+  [
+   "h2",
+   "Passer de HubSpot à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Exportez vos contacts HubSpot"
+  ],
+  [
+   "p",
+   "Contacts et entreprises, au format CSV. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "2. Importez le fichier dans Stacbase"
+  ],
+  [
+   "p",
+   "Associez les colonnes une fois : nom, e-mail, téléphone, entreprise. (environ 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Recréez vos étapes de vente"
+  ],
+  [
+   "p",
+   "Reprenez votre pipeline et déplacez vos deals en cours. (environ 10 minutes)"
+  ],
+  [
+   "section",
+   "À découvrir"
+  ],
+  [
+   "h2",
+   "Les outils Stacbase qui remplacent HubSpot"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Contacts, entreprises et pipeline : un CRM qui ne s’achète plus. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "p",
+   "Newsletters et campagnes, reliées au CRM. → lien « Découvrir » vers /fr/fonctionnalites/emailing-newsletter"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Le deal gagné devient une facture, sans double saisie. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Les 25 outils qui remplacent HubSpot, pour 20 $",
+    "current": "",
+    "hub": "marketing"
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "HubSpot et ses alternatives : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "HubSpot est-il vraiment gratuit ?",
+    "Le CRM de base est gratuit. Les fonctions marketing, ventes et service avancées passent par des offres payantes, facturées par siège."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle est la meilleure alternative gratuite à HubSpot ?",
+    "Pour une PME francophone, Stacbase : CRM gratuit dans tous les plans, puis 25 outils pour 20 $ par mois et des parts de la plateforme en Pro."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on importer ses contacts HubSpot dans Stacbase ?",
+    "Oui : exportez-les en CSV depuis HubSpot, puis importez le fichier dans le CRM Stacbase."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte HubSpot pour 5 personnes ?",
+    "Environ 100 $ par mois en Starter sans engagement, soit 5 fois le prix de Stacbase Pro, qui inclut 25 outils."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Qu’est-ce que la copropriété Stacbase ?",
+    "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Importez vos contacts HubSpot et comparez par vous-même."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25 outils pour 20 $ · Parts de copropriété en Pro"
+  ]
+ ]
+}

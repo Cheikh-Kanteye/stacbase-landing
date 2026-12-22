@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel logiciel de facturation gratuit choisir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regardez le nombre de factures gratuites et le lien avec vos clients. Stacbase offre 5 factures par mois en plan Free, reliées au CRM, et des factures illimitées dès Solo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment faire une facture ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Indiquez vos coordonnées, celles du client, la date, un numéro unique, le détail des prestations et le montant. Stacbase remplit le client et le montant à partir du deal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles sont les mentions obligatoires sur une facture ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elles dépendent du pays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on facturer en FCFA ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Devises disponibles sur les factures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment suivre les factures impayées ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le statut de chaque facture indique si elle est payée, envoyée ou en retard. Relancez le client depuis sa fiche."
+      }
+    }
+  ]
+}

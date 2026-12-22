@@ -105,6 +105,9 @@ export const BETTING = {
     faq: {
       title: 'Questions fréquentes sur la publicité paris sportifs',
       items: [
+        // Deux questions reprises du dossier SEO (fiche 43), adaptées à l'offre de cette page.
+        ['Peut-on faire de la publicité pour des paris sportifs ?', 'Oui, si vous êtes un opérateur licencié. Stacbase diffuse vos annonces display et native, uniquement dans les pays où vous détenez une licence, auprès des adultes de 18 ans et plus.'],
+        ['Pourquoi mes annonces de paris sont-elles refusées ailleurs ?', 'Les jeux d’argent sont une catégorie très encadrée : de nombreuses régies les excluent ou exigent des autorisations difficiles à obtenir. Stacbase est une régie pensée pour les opérateurs de paris licenciés.'],
         ['Quels formats publicitaires proposez-vous pour les paris sportifs ?', 'Deux formats : le display, des bannières sur des sites et applications à forte audience, et le native, une annonce qui prend le style du site qui l’accueille. Dans les deux cas, le clic mène directement à votre site.'],
         ['Qu’est-ce que le lien direct ?', 'Le parieur qui clique sur l’annonce arrive directement sur votre site, sans page intermédiaire. Il y a moins de clics perdus en route, et plus de premiers dépôts.'],
         ['Dans quels pays pouvez-vous diffuser mes annonces ?', 'En Afrique et en Europe, uniquement dans les pays où votre opérateur est licencié. Le ciblage descend jusqu’aux villes où vous opérez.'],
@@ -216,6 +219,8 @@ export const BETTING = {
     faq: {
       title: 'Frequently asked questions about sports betting advertising',
       items: [
+        ['Can I advertise sports betting?', 'Yes, if you are a licensed operator. Stacbase runs your display and native ads only in the countries where you hold a licence, to adults aged 18 and over.'],
+        ['Why are my betting ads rejected elsewhere?', 'Gambling is a tightly regulated category: many ad networks exclude it or require permissions that are hard to get. Stacbase is an ad network built for licensed betting operators.'],
         ['Which ad formats do you offer for sports betting?', 'Two formats: display, banners on high-audience sites and apps, and native, an ad that takes on the style of the site hosting it. In both cases, the click leads directly to your site.'],
         ['What is the direct link?', 'The bettor who clicks on the ad lands directly on your site, with no page in between. Fewer clicks are lost on the way, and more first deposits follow.'],
         ['In which countries can you run my ads?', 'In Africa and in Europe, only in the countries where your operator holds a licence. Targeting goes down to the cities where you operate.'],

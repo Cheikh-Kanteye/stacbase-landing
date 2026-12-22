@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment faire un calendrier éditorial ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Listez les temps forts du mois, choisissez vos canaux, puis placez chaque contenu à une date. Dans Stacbase, les contenus programmés dans chaque outil s’ajoutent seuls au calendrier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle différence entre un calendrier éditorial et un planning de publication ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le planning de publication liste les posts d’un réseau. Le calendrier éditorial couvre tous les canaux : réseaux sociaux, e-mails, WhatsApp et publicités."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe-t-il un modèle de calendrier éditorial gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un tableur peut servir de modèle, mais il faut tout recopier à la main. Stacbase remplit le calendrier à partir de ce que vous programmez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on partager le calendrier avec son équipe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Toute l’équipe voit le même calendrier, jusqu’à 5 personnes en plan Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le calendrier inclut-il les campagnes publicitaires ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Les campagnes Meta programmées dans Stacbase apparaissent sur le calendrier avec leurs dates."
+      }
+    }
+  ]
+}

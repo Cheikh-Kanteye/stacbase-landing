@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Zoho CRM est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, jusqu’à 3 utilisateurs avec des fonctions limitées. Ensuite, comptez 14 $ par utilisateur et par mois en annuel, 20 $ en mensuel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la meilleure alternative à Zoho CRM ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour une PME qui veut un seul outil, Stacbase : CRM gratuit, pubs, WhatsApp, e-mailing et factures pour 20 $ par mois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte Zoho CRM pour 5 personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 100 $ par mois en Standard sans engagement, sans l’e-mailing ni les factures, qui demandent d’autres applications Zoho."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on importer ses données Zoho dans Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : exportez contacts et comptes en CSV depuis Zoho CRM, puis importez-les dans Stacbase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que la copropriété Stacbase ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les membres Pro et Large reçoivent des parts de Stacbase, via Stacbase SPV Inc. : dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Vous ne louez plus seulement un logiciel, vous en possédez une part."
+      }
+    }
+  ]
+}

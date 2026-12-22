@@ -1,0 +1,499 @@
+{
+ "name": "E-Sign (EN)",
+ "url": "/en/features/electronic-signature",
+ "title": "Electronic Signature for Quotes and Contracts | Stacbase",
+ "meta": "Get quotes and contracts signed online from your client’s phone, with an e-signature recognised and certified worldwide (XDOCAUT). From $5 a month.",
+ "kw": [
+  {
+   "q": "electronic signature",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "sign documents online",
+   "r": "Secondaire",
+   "w": "H1, lead"
+  },
+  {
+   "q": "how to sign a PDF electronically",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "is an electronic signature legally binding",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "e-signature price",
+   "r": "Question",
+   "w": "H3 FAQ, H2 tarifs"
+  }
+ ],
+ "lex": [
+  "electronic signature",
+  "e-signature",
+  "sign online",
+  "PDF",
+  "signer",
+  "signature field",
+  "legally binding",
+  "XDOCAUT",
+  "certified",
+  "quote",
+  "contract",
+  "order form",
+  "CRM",
+  "invoice"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Get your quotes and contracts signed online, no printing"
+  ],
+  [
+   "h2",
+   "What is an electronic signature?"
+  ],
+  [
+   "h2",
+   "Upload. Your quote or contract as a PDF"
+  ],
+  [
+   "h2",
+   "Place. Signature, date and name fields"
+  ],
+  [
+   "h2",
+   "Send. A signature from the client’s phone"
+  ],
+  [
+   "h2",
+   "Quotes, signatures and deals on one screen"
+  ],
+  [
+   "h2",
+   "How to sign a document electronically in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Upload the PDF"
+  ],
+  [
+   "h3",
+   "2. Place the fields"
+  ],
+  [
+   "h3",
+   "3. Send for signature"
+  ],
+  [
+   "h2",
+   "Built for sales teams, agencies and freelancers"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "h2",
+   "Before and after the signature"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "h2",
+   "Electronic signature from $5 a month"
+  ],
+  [
+   "h2",
+   "Electronic signature: your questions"
+  ],
+  [
+   "h3",
+   "How do I sign a document electronically?"
+  ],
+  [
+   "h3",
+   "Is an electronic signature legally binding?"
+  ],
+  [
+   "h3",
+   "How much does an electronic signature cost?"
+  ],
+  [
+   "h3",
+   "Does the client need an account to sign?"
+  ],
+  [
+   "h3",
+   "Can several people sign the same document?"
+  ],
+  [
+   "h2",
+   "Get your next quote signed today."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › DocHub › E-Sign"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Get your quotes and contracts signed online, no printing"
+  ],
+  [
+   "p",
+   "Upload the document, place the signature fields and send it: your client signs from their phone, and the deal moves forward in the CRM."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "XDOCAUT certified, recognised worldwide · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/esign), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Print, sign, scan",
+    "A separate signature tool",
+    "Follow-up emails"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your e-signatures, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is an electronic signature?"
+  ],
+  [
+   "p",
+   "An electronic signature lets you sign a document remotely, from a computer or a phone, without printing it. It records who signed, when and which document."
+  ],
+  [
+   "p",
+   "For a quote or a commercial contract, it shortens the time between agreement and kick-off: the client signs the same day, wherever they are. Stacbase’s e-signature runs on XDOCAUT, a solution recognised and certified worldwide."
+  ],
+  [
+   "p",
+   "In Stacbase, signatures are linked to the CRM and invoices: the signed quote moves the deal forward, then becomes an invoice."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Upload. Your quote or contract as a PDF"
+  ],
+  [
+   "p",
+   "The document you already use."
+  ],
+  [
+   "h2",
+   "Place. Signature, date and name fields"
+  ],
+  [
+   "p",
+   "Drag each field where the client must sign."
+  ],
+  [
+   "h2",
+   "Send. A signature from the client’s phone"
+  ],
+  [
+   "p",
+   "Track opens and signatures live."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Quotes, signatures and deals on one screen"
+  ],
+  [
+   "p",
+   "A signed quote moves the deal forward in the CRM and prepares the invoice."
+  ],
+  [
+   "small",
+   "Onglets : To sign · Signed · Templates — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to sign a document electronically in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Upload the PDF"
+  ],
+  [
+   "p",
+   "Quote, contract or order form. (a few seconds)"
+  ],
+  [
+   "h3",
+   "2. Place the fields"
+  ],
+  [
+   "p",
+   "Signature, date, name, for each signer. (about 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Send for signature"
+  ],
+  [
+   "p",
+   "The signer receives a link. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for sales teams, agencies and freelancers"
+  ],
+  [
+   "h3",
+   "Salesperson"
+  ],
+  [
+   "p",
+   "Quotes signed the same day."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Retainers signed without printing."
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "p",
+   "Contracts signed from anywhere."
+  ],
+  [
+   "h3",
+   "Small business"
+  ],
+  [
+   "p",
+   "Order forms signed on the go."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Before and after the signature"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "The signed quote moves the deal forward. → lien « Découvrir » vers /en/features/free-crm"
+  ],
+  [
+   "h3",
+   "Invoices"
+  ],
+  [
+   "p",
+   "The signed quote becomes an invoice. → lien « Découvrir » vers /en/features/free-invoicing-software"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "p",
+   "The client brief next to the contract. → lien « Découvrir » vers /en/features/shared-notes-app"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Electronic signature from $5 a month"
+  ],
+  [
+   "p",
+   "E-signature is included in paid plans: 20 signatures a month on Solo, unlimited on Pro."
+  ],
+  [
+   "card",
+   "Solo — $5 /month · 20 e-signatures a month · Quotes, contracts, order forms · Signature tracking · Bouton : Choose Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Unlimited signatures, up to 5 people · Shares in Stacbase: you become a co-owner · Signatures linked to the CRM and invoices · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Large at $150/month for multiple brands. The CRM stays free on every plan. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With e-signature, 24 other tools included",
+    "current": "esign",
+    "hub": "doc",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Electronic signature: your questions"
+  ],
+  [
+   "faq",
+   [
+    "How do I sign a document electronically?",
+    "Upload the PDF, place the signature fields, then send the link to the signer. They sign from their computer or phone."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Is an electronic signature legally binding?",
+    "Yes. Stacbase relies on XDOCAUT, an e-signature solution recognised and certified worldwide: quotes and contracts signed online commit you and your clients."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "How much does an electronic signature cost?",
+    "At Stacbase, 20 signatures a month are included in Solo at $5, and they are unlimited on Pro."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Does the client need an account to sign?",
+    "Yes, a quick sign-up is required for the signer: it identifies them and secures the value of their signature."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can several people sign the same document?",
+    "Yes. Add as many signers as you need on one document: partners, client, supplier. Each signs on their side, and you track who has signed."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Get your next quote signed today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ]
+}

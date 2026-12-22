@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Google Search and Google Display?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Search shows text ads to people who are searching. Display shows banners on sites and apps, to build awareness or retarget visitors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a simpler alternative to Google Ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stacbase launches your banners from a single URL: the AI handles targeting, with no jargon, no Google Ads account and no spending cap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a Google Ads account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs through Stacbase: you launch campaigns and pay your budget without creating or connecting a Google Ads account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a Display campaign cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You set a daily budget; cost depends on the audience and on whether you pay per impression or per click. Stacbase takes no commission on your budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pay for Google Ads with a prepaid card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with Stacbase. Google often limits prepaid card payments; here that barrier is lifted. Pay with your prepaid card, with no spending cap and no card linked to a bank account. Valid in every country."
+      }
+    }
+  ]
+}
