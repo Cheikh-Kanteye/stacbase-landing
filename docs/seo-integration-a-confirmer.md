@@ -95,3 +95,9 @@ corrections sont dans `lib/seo/corrections.ts` (`file: '*'`).
 - « CRM relié à vos pubs » et « contacts qui arrivent depuis vos pubs » (pages CRM) : non vérifié dans l'API, publié tel que le dossier le donne.
 - File d'attente partagée, aperçu par réseau et statistiques de la page publication : non vérifiés en détail.
 - Prix des concurrents : relevés par Abdou le 9 décembre 2026, non revérifiés ici ; à remettre à jour à chaque révision.
+
+## Programmation Instagram (2026-12-22)
+
+Les pages `programmer-posts-reseaux-sociaux` et `en/social-media-scheduler` promettaient de programmer des posts Instagram, en Free compris. C'est faux aujourd'hui : l'app publie sur Instagram une seule image, tout de suite ; la programmation ne marche que pour Facebook. Titles, metas, H1, étapes et FAQ (JSON-LD compris) corrigés. Les « statistiques de chaque publication » sont retirées aussi : l'app n'en a pas.
+
+À remettre à jour quand la programmation et les Reels Instagram seront en ligne et essayés sur un vrai compte.

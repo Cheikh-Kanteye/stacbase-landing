@@ -1,8 +1,8 @@
 {
  "name": "Publication de posts",
  "url": "/fr/fonctionnalites/programmer-posts-reseaux-sociaux",
- "title": "Programmer un post Instagram et Facebook | Stacbase",
- "meta": "Programmez vos publications Instagram et Facebook à l’avance : aperçu par réseau, file d’attente, publication automatique. Gratuit sur 1 compte social.",
+ "title": "Programmer une publication Facebook | Stacbase",
+ "meta": "Programmez vos publications Facebook à l’avance et publiez vos images sur Instagram depuis le même écran. Gratuit sur 1 compte social, 3 avec Solo.",
  "kw": [
   {
    "q": "programmer un post (Instagram, Facebook, LinkedIn)",
@@ -56,13 +56,13 @@
   "réseaux sociaux"
  ],
  "og": {
-  "title": "Programmez vos posts Instagram et Facebook en une seule fois",
+  "title": "Programmez vos posts Facebook, publiez aussi sur Instagram",
   "description": "Un brouillon, un aperçu par réseau, une file d’attente partagée. Gratuit sur 1 compte social, 3 avec Solo."
  },
  "outline": [
   [
    "h1",
-   "Programmez vos posts Instagram et Facebook en une seule fois"
+   "Programmez vos posts Facebook, publiez aussi sur Instagram"
   ],
   [
    "h2",
@@ -82,7 +82,7 @@
   ],
   [
    "h2",
-   "Rédaction, file d’attente et statistiques au même endroit"
+   "Rédaction, brouillons et file d’attente au même endroit"
   ],
   [
    "h2",
@@ -157,11 +157,11 @@
   ],
   [
    "h1",
-   "Programmez vos posts Instagram et Facebook en une seule fois"
+   "Programmez vos posts Facebook, publiez aussi sur Instagram"
   ],
   [
    "p",
-   "Rédigez une publication, ajustez-la pour chaque réseau et laissez Stacbase la diffuser à l’heure choisie, pendant que vous préparez la suite."
+   "Rédigez une publication et laissez Stacbase la diffuser sur Facebook à l’heure choisie. Vos images partent aussi sur Instagram, tout de suite, depuis le même écran."
   ],
   [
    "cta",
@@ -241,11 +241,11 @@
   ],
   [
    "p",
-   "Programmer un post, c’est le rédiger à l’avance et fixer sa date de publication. L’outil le diffuse ensuite automatiquement sur Instagram ou Facebook, même quand vous êtes hors ligne."
+   "Programmer un post, c’est le rédiger à l’avance et fixer sa date de publication. L’outil le diffuse ensuite automatiquement, même quand vous êtes hors ligne. Dans Stacbase, la programmation fonctionne aujourd’hui pour Facebook ; celle d’Instagram arrive bientôt."
   ],
   [
    "p",
-   "Pour un community manager, la programmation évite de publier dans l’urgence et garde un rythme de publication régulier, un signal que les algorithmes des réseaux sociaux récompensent. Elle permet aussi de préparer une semaine de contenus en une seule séance : carrousels, Reels, Stories ou simples publications."
+   "Pour un community manager, la programmation évite de publier dans l’urgence et garde un rythme de publication régulier, un signal que les algorithmes des réseaux sociaux récompensent. Elle permet aussi de préparer une semaine de contenus Facebook en une seule séance : textes, images, carrousels ou vidéos."
   ],
   [
    "p",
@@ -285,7 +285,7 @@
   ],
   [
    "h2",
-   "Rédaction, file d’attente et statistiques au même endroit"
+   "Rédaction, brouillons et file d’attente au même endroit"
   ],
   [
    "p",
@@ -293,7 +293,7 @@
   ],
   [
    "small",
-   "Onglets : Composer · Calendrier · Validation d’équipe · Statistiques"
+   "Onglets : Composer · Calendrier · Validation d’équipe"
   ],
   [
    "note",
@@ -337,7 +337,7 @@
   ],
   [
    "p",
-   "Texte, image ou vidéo, avec un aperçu par réseau."
+   "Texte, image, carrousel ou vidéo sur Facebook ; une image sur Instagram."
   ],
   [
    "small",
@@ -353,7 +353,7 @@
   ],
   [
    "p",
-   "Stacbase publie pour vous, même quand vous êtes hors ligne."
+   "Sur Facebook, Stacbase publie pour vous, même quand vous êtes hors ligne. Sur Instagram, la publication part tout de suite."
   ],
   [
    "small",
@@ -483,7 +483,7 @@
    "list",
    [
     "Instagram ou Facebook",
-    "Calendrier et publication automatique"
+    "Publication automatique sur Facebook"
    ]
   ],
   [
@@ -544,14 +544,14 @@
    "faq",
    [
     "Peut-on programmer un post Instagram gratuitement ?",
-    "Oui. Le plan Free de Stacbase permet de programmer vos posts Instagram ou Facebook sur 1 compte social, sans frais. Solo, à 5 $ par mois, en ouvre 3, et Pro 10."
+    "Pas encore dans Stacbase : la programmation Instagram arrive bientôt. Aujourd’hui, vous publiez une image sur Instagram immédiatement et vous programmez vos posts Facebook, gratuitement sur 1 compte social."
    ]
   ],
   [
    "faq",
    [
     "Quelle est la meilleure heure pour publier sur les réseaux sociaux ?",
-    "Elle dépend de votre audience. Programmez vos posts sur plusieurs créneaux pendant deux semaines, puis comparez les statistiques de chaque publication pour garder les meilleurs horaires."
+    "Elle dépend de votre audience. Programmez vos posts sur plusieurs créneaux pendant deux semaines, puis comparez les résultats dans les statistiques de votre page pour garder les meilleurs horaires."
    ]
   ],
   [
