@@ -8,30 +8,21 @@
 // L'ordre suit ce que les community managers demandent d'abord : publier,
 // écouter, noter. La publicité et la messagerie d'équipe viennent ensuite.
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { TOOL_HUBS, type Lang } from '@/lib/copy'
-import { Bell, Calendar, Chart, Chat, Doc, Megaphone, Pen, Search } from '../site/icons'
+import type { Lang } from '@/lib/copy'
+import { Bell, Calendar, Chat, Doc, Home, Megaphone, Pen, Plus, Search } from '../site/icons'
 import ui from './ui.module.css'
 import s from './Workspace.module.css'
-
-/** Le rail de l'app : ses cinq hubs, et leur rang dans `TOOL_HUBS`. */
-const RAIL = [
-  { id: 'collab', registry: 2, Icon: Chat },
-  { id: 'marketing', registry: 1, Icon: Chart },
-  { id: 'ads', registry: 0, Icon: Megaphone },
-  { id: 'tools', registry: 3, Icon: Calendar },
-  { id: 'docs', registry: 4, Icon: Doc },
-] as const
 
 /**
  * Les produits montrés, dans l'ordre. `rail` : le hub qui s'allume ; `tool` :
  * l'entrée active du sous-menu ; `soon` : annoncé dans l'app, pas encore ouvert.
  */
 const TABS = [
-  { id: 'publisher', path: 'post-publisher', rail: 1, tool: 0, Icon: Pen, soon: false },
-  { id: 'listening', path: 'social-listening', rail: 1, tool: 2, Icon: Search, soon: true },
-  { id: 'notes', path: 'notes', rail: 4, tool: 0, Icon: Doc, soon: false },
-  { id: 'ads', path: 'advertising', rail: 2, tool: 0, Icon: Megaphone, soon: false },
-  { id: 'collab', path: 'collabhub', rail: 0, tool: 0, Icon: Chat, soon: false },
+  { id: 'publisher', path: 'marketing/publications', rail: 1, tool: 0, Icon: Pen, soon: false },
+  { id: 'listening', path: 'marketing/radar', rail: 1, tool: 2, Icon: Search, soon: true },
+  { id: 'notes', path: 'documents/notes', rail: 4, tool: 0, Icon: Doc, soon: false },
+  { id: 'ads', path: 'acquisition/meta-ads', rail: 2, tool: 0, Icon: Megaphone, soon: false },
+  { id: 'collab', path: 'collaboration/chat', rail: 0, tool: 0, Icon: Chat, soon: false },
 ] as const
 
 const T = {
@@ -43,6 +34,7 @@ const T = {
     tabs: ['Post Publisher', 'Social listening', 'Notes', 'Ads', 'Collab'],
     titles: ['Write once, publish everywhere', 'What people say about your brand', 'Briefs and notes, shared', 'Meta, Google Search and Display', 'Mailing and team chat'],
     rail: ['Collab', 'Marketing', 'Ads', 'Tools', 'Docs'],
+    side: { org: 'Harbor Hotel', role: 'Owner', create: 'Create', home: 'Home', menu: 'My menu', manage: 'Manage my modules' },
     search: 'Search',
     soon: 'Soon',
     publisher: {
@@ -125,6 +117,7 @@ const T = {
     tabs: ['Post Publisher', 'Social listening', 'Notes', 'Publicité', 'Collab'],
     titles: ['Écrire une fois, publier partout', 'Ce qu’on dit de votre marque', 'Briefs et notes, partagés', 'Meta, Google Search et Display', 'Messagerie et chat d’équipe'],
     rail: ['Collab', 'Marketing', 'Publicité', 'Outils', 'Docs'],
+    side: { org: 'Harbor Hotel', role: 'Propriétaire', create: 'Créer', home: 'Accueil', menu: 'Mon menu', manage: 'Gérer mes modules' },
     search: 'Rechercher',
     soon: 'Bientôt',
     publisher: {
@@ -587,7 +580,6 @@ export function Workspace({ lang }: { lang: Lang }) {
 
   const tab = TABS[active]
   const View = VIEWS[active]
-  const registry = TOOL_HUBS[lang][RAIL[tab.rail].registry]
 
   return (
     <section
@@ -631,31 +623,33 @@ export function Workspace({ lang }: { lang: Lang }) {
                 </p>
               </div>
               <div className={s.app}>
-                <nav className={s.rail} aria-hidden>
-                  <span className={s.org}>Sb</span>
-                  {RAIL.map((hub, i) => {
-                    // Un hub du rail ouvre son premier produit montré, s'il en a un.
-                    const target = TABS.findIndex((item) => item.rail === i)
-                    return (
-                      <button key={hub.id} type='button' tabIndex={-1} data-on={tab.rail === i || undefined} disabled={target < 0} onClick={() => select(target)}>
-                        <hub.Icon size={17} />
-                        {t.rail[i]}
-                      </button>
-                    )
-                  })}
+                <nav className={s.side} aria-hidden>
+                  <span className={s.sideLogo}>stacbase</span>
+                  <span className={s.sideOrg}>
+                    <span className={s.org}>HH</span>
+                    <span>
+                      <b>{t.side.org}</b>
+                      <small>{t.side.role}</small>
+                    </span>
+                  </span>
+                  <span className={s.sideCreate}>
+                    <Plus size={15} /> {t.side.create}
+                  </span>
+                  <span className={s.sideItem}>
+                    <Home size={16} /> {t.side.home}
+                  </span>
+                  <p className={s.sideTitle}>{t.side.menu}</p>
+                  {TABS.map((item, i) => (
+                    <button key={item.id} type='button' tabIndex={-1} className={s.sideItem} data-on={i === active || undefined} onClick={() => select(i)}>
+                      <item.Icon size={16} />
+                      {t.tabs[i]}
+                      {item.soon ? <em>{t.soon}</em> : null}
+                    </button>
+                  ))}
+                  <span className={s.sideItem} data-muted>
+                    <Calendar size={16} /> {t.side.manage}
+                  </span>
                 </nav>
-
-                <div className={s.sub} aria-hidden>
-                  <p className={s.subTitle}>{registry.hub}</p>
-                  <div key={tab.id} className={s.subList}>
-                    {registry.tools.map((tool, i) => (
-                      <span key={tool.name} data-on={i === tab.tool || undefined} style={stagger(i)}>
-                        {tool.name}
-                        {tool.soon ? <em>{t.soon}</em> : null}
-                      </span>
-                    ))}
-                  </div>
-                </div>
 
                 <div className={s.main}>
                   <div className={s.top}>
