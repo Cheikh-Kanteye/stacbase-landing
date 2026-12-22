@@ -384,26 +384,37 @@ export function Home() {
           </a>
           <small>Use. Pay. Co-own.</small>
         </div>
-        <nav aria-label={t.footer.nav}>
-          {t.footer.links.map(([href, label]) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
+        <nav aria-label={t.footer.nav} className={ui.footCols}>
+          {t.footer.columns.map(([title, links]) => (
+            <div key={title} className={ui.footCol}>
+              <p className={ui.footTitle}>{title}</p>
+              {links.map(([href, label]) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ))}
+            </div>
           ))}
-          <a href={LINKS.privacy}>{t.footer.privacy}</a>
-          <a href={LINKS.terms}>{t.footer.terms}</a>
-          <a href={LINKS.linkedin} target='_blank' rel='noreferrer'>
-            LinkedIn
-          </a>
-          <a href={LINKS.instagram} target='_blank' rel='noreferrer'>
-            Instagram
-          </a>
-          <a href={LINKS.facebook} target='_blank' rel='noreferrer'>
-            Facebook
-          </a>
-          <a href={LINKS.tiktok} target='_blank' rel='noreferrer'>
-            TikTok
-          </a>
+          <div className={ui.footCol}>
+            <p className={ui.footTitle}>{t.footer.legal}</p>
+            <a href={LINKS.privacy}>{t.footer.privacy}</a>
+            <a href={LINKS.terms}>{t.footer.terms}</a>
+          </div>
+          <div className={ui.footCol}>
+            <p className={ui.footTitle}>{t.footer.follow}</p>
+            <a href={LINKS.instagram} target='_blank' rel='noreferrer'>
+              Instagram
+            </a>
+            <a href={LINKS.facebook} target='_blank' rel='noreferrer'>
+              Facebook
+            </a>
+            <a href={LINKS.tiktok} target='_blank' rel='noreferrer'>
+              TikTok
+            </a>
+            <a href={LINKS.linkedin} target='_blank' rel='noreferrer'>
+              LinkedIn
+            </a>
+          </div>
         </nav>
         <span className={ui.footMeta}>© {new Date().getFullYear()} Stacbase</span>
       </footer>
