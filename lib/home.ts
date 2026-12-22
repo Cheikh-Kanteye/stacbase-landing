@@ -62,6 +62,13 @@ export const HOME = {
     footer: {
       nav: 'Footer',
       links: [['#manifesto', 'Manifesto'], ['#workspace', 'Workspace'], ['#membership', 'Membership'], ['/en/features', 'Features'], ['/en/countries', 'Countries'], ['/adafri', 'About'], ['/careers', 'Careers'], ['/en/radar', 'Social radar'], ['/en/sports-betting-advertising', 'Betting advertising']],
+      columns: [
+        ['Product', [['#workspace', 'Workspace'], ['#membership', 'Membership'], ['/en/features', 'Features'], ['/en/radar', 'Social radar']]],
+        ['Resources', [['/en/countries', 'Countries'], ['/en/sports-betting-advertising', 'Betting advertising'], ['#manifesto', 'Manifesto']]],
+        ['Company', [['/adafri', 'About'], ['/careers', 'Careers']]],
+      ],
+      legal: 'Legal',
+      follow: 'Follow us',
       privacy: 'Privacy',
       terms: 'Terms',
     },
@@ -123,6 +130,13 @@ export const HOME = {
     footer: {
       nav: 'Pied de page',
       links: [['#manifesto', 'Manifeste'], ['#workspace', 'Espace de travail'], ['#membership', 'Adhésion'], ['/fr/fonctionnalites', 'Fonctionnalités'], ['/fr/alternatives', 'Comparatifs'], ['/fr/pays', 'Pays'], ['/adafri', 'À propos'], ['/careers', 'Carrières'], ['/radar', 'Radar social'], ['/publicite-paris-sportifs', 'Publicité paris sportifs']],
+      columns: [
+        ['Produit', [['#workspace', 'Espace de travail'], ['#membership', 'Adhésion'], ['/fr/fonctionnalites', 'Fonctionnalités'], ['/radar', 'Radar social']]],
+        ['Ressources', [['/fr/alternatives', 'Comparatifs'], ['/fr/pays', 'Pays'], ['/publicite-paris-sportifs', 'Publicité paris sportifs'], ['#manifesto', 'Manifeste']]],
+        ['Entreprise', [['/adafri', 'À propos'], ['/careers', 'Carrières']]],
+      ],
+      legal: 'Légal',
+      follow: 'Nous suivre',
       privacy: 'Confidentialité',
       terms: 'Conditions',
     },
