@@ -1,0 +1,480 @@
+{
+ "name": "Social media scheduler (EN)",
+ "url": "/en/features/social-media-scheduler",
+ "title": "Free Social Media Scheduler for Instagram | Stacbase",
+ "meta": "Schedule Instagram and Facebook posts in advance: one draft, a preview per network, automatic publishing. Free on 1 social account, 3 with Solo.",
+ "kw": [
+  {
+   "q": "social media scheduler",
+   "r": "Principal",
+   "w": "URL, title, H2 définition"
+  },
+  {
+   "q": "schedule Instagram posts",
+   "r": "Secondaire",
+   "w": "H1, H3 FAQ"
+  },
+  {
+   "q": "free social media scheduler",
+   "r": "Secondaire",
+   "w": "Title, H2 tarifs"
+  },
+  {
+   "q": "how to schedule a Facebook post",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "best time to post on social media",
+   "r": "Question",
+   "w": "H3 FAQ"
+  }
+ ],
+ "lex": [
+  "social media scheduler",
+  "schedule posts",
+  "publishing queue",
+  "auto-publish",
+  "Instagram",
+  "Facebook",
+  "LinkedIn",
+  "draft",
+  "preview",
+  "content calendar",
+  "community manager",
+  "agency",
+  "engagement",
+  "best time to post"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Schedule your Instagram and Facebook posts in one go"
+  ],
+  [
+   "h2",
+   "What is a social media scheduler?"
+  ],
+  [
+   "h2",
+   "Write. One draft, a preview for each network"
+  ],
+  [
+   "h2",
+   "Plan. A shared queue for the whole team"
+  ],
+  [
+   "h2",
+   "Publish. Automatic publishing, at the time you choose"
+  ],
+  [
+   "h2",
+   "Drafts, queue and post stats in one place"
+  ],
+  [
+   "h2",
+   "How to schedule a social media post in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your social accounts"
+  ],
+  [
+   "h3",
+   "2. Write your post"
+  ],
+  [
+   "h3",
+   "3. Pick the time"
+  ],
+  [
+   "h2",
+   "Built for community managers, freelancers and agencies"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "h3",
+   "Marketing lead"
+  ],
+  [
+   "h2",
+   "After the post: ads, messages and briefs"
+  ],
+  [
+   "h3",
+   "Meta ads"
+  ],
+  [
+   "h3",
+   "Unified inbox"
+  ],
+  [
+   "h3",
+   "Notes and briefs"
+  ],
+  [
+   "h2",
+   "Free on 1 social account, 3 with Solo"
+  ],
+  [
+   "h2",
+   "Scheduling social media posts: your questions"
+  ],
+  [
+   "h2",
+   "Schedule your first post today."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Features › Marketing › Social media scheduler"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Schedule your Instagram and Facebook posts in one go"
+  ],
+  [
+   "p",
+   "Write a post once, tailor it for each network and let Stacbase publish it at the time you choose, while you prepare what comes next."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Watch the demo"
+  ],
+  [
+   "small",
+   "Free on 1 social account · Co-owner of Stacbase from Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/posts), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "A separate scheduling tool",
+    "Posting by hand on each app",
+    "Spreadsheet of planned posts"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Your social posts, and 24 other tools, in one workspace.",
+    "Pay. One subscription from $0 a month, instead of one tool per need.",
+    "Co-own. As a Pro or Large member, you receive shares in Stacbase. The giants rent you software; here, you own a piece of it."
+   ]
+  ],
+  [
+   "small",
+   "Shares from day one on annual billing, or after 12 consecutive months on monthly billing. Co-ownership through Stacbase SPV Inc. Bouton : How to become a co-owner"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "What is a social media scheduler?"
+  ],
+  [
+   "p",
+   "A social media scheduler lets you write posts in advance and publish them automatically on Instagram and Facebook, at the time you pick."
+  ],
+  [
+   "p",
+   "For a community manager, a freelancer or an agency, it turns daily posting into a weekly routine: one writing session, a queue, and posts that go out on their own, even when you are busy with clients."
+  ],
+  [
+   "p",
+   "In Stacbase, scheduling is free on 1 social account, 3 with Solo and 10 with Pro, and your posts sit next to your ads, your WhatsApp conversations and your CRM."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Write. One draft, a preview for each network"
+  ],
+  [
+   "p",
+   "Adjust the text and format for each platform before it goes out."
+  ],
+  [
+   "h2",
+   "Plan. A shared queue for the whole team"
+  ],
+  [
+   "p",
+   "Everyone sees what is scheduled, and when."
+  ],
+  [
+   "h2",
+   "Publish. Automatic publishing, at the time you choose"
+  ],
+  [
+   "p",
+   "Stacbase posts for you, even at 7 a.m. on a Sunday."
+  ],
+  [
+   "cta",
+   "Start for free (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Drafts, queue and post stats in one place"
+  ],
+  [
+   "p",
+   "See what is scheduled, what is still a draft and what performed best last week, without switching apps."
+  ],
+  [
+   "small",
+   "Onglets : Queue · Drafts · Stats — Sample workspace with sample data."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "How to schedule a social media post in 3 steps"
+  ],
+  [
+   "h3",
+   "1. Connect your social accounts"
+  ],
+  [
+   "p",
+   "Instagram and Facebook, one login each. (about 2 minutes)"
+  ],
+  [
+   "h3",
+   "2. Write your post"
+  ],
+  [
+   "p",
+   "One draft, adjusted for each network. (about 5 minutes)"
+  ],
+  [
+   "h3",
+   "3. Pick the time"
+  ],
+  [
+   "p",
+   "Stacbase publishes it automatically. (a few seconds)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Built for community managers, freelancers and agencies"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "A full week of posts prepared in one session."
+  ],
+  [
+   "h3",
+   "Freelancer"
+  ],
+  [
+   "p",
+   "Several clients, one queue, no missed post."
+  ],
+  [
+   "h3",
+   "Agency"
+  ],
+  [
+   "p",
+   "Every client’s accounts in one workspace."
+  ],
+  [
+   "h3",
+   "Marketing lead"
+  ],
+  [
+   "p",
+   "A clear view of what goes out, and what works."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "After the post: ads, messages and briefs"
+  ],
+  [
+   "h3",
+   "Meta ads"
+  ],
+  [
+   "p",
+   "Turn a post that works into an ad, without leaving Stacbase. → lien « Découvrir » vers /en/features/facebook-instagram-ads-manager"
+  ],
+  [
+   "h3",
+   "Unified inbox"
+  ],
+  [
+   "p",
+   "Comments and messages land in one place. → lien « Découvrir » vers /en/features/unified-email-inbox"
+  ],
+  [
+   "h3",
+   "Notes and briefs"
+  ],
+  [
+   "p",
+   "Start from the client brief to write your posts. → lien « Découvrir » vers /en/features/shared-notes-app"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Free on 1 social account, 3 with Solo"
+  ],
+  [
+   "p",
+   "Schedule posts for free on 1 social account. Solo opens 3 accounts for $5 a month; Pro opens 10 accounts, 5 people and all 25 tools for $20 a month."
+  ],
+  [
+   "card",
+   "Free plan — $0 /month · 1 social account · Scheduling and automatic publishing · Preview for each network · Bouton : Start for free"
+  ],
+  [
+   "card",
+   "Pro (Recommended) — $20 /month for all 25 tools · that’s $0.80 per tool · $0.64 on annual billing · Up to 5 people, 10 social accounts · Shares in Stacbase: you become a co-owner · A shared queue for the whole team · Bouton : See all plans"
+  ],
+  [
+   "small",
+   "Also: Solo at $5/month for one person, Large at $150/month for multiple brands. Lien : Compare plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "With the scheduler, 24 other tools included",
+    "current": "posts",
+    "hub": "marketing",
+    "en": true
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Scheduling social media posts: your questions"
+  ],
+  [
+   "faq",
+   [
+    "How do I schedule a post on Facebook?",
+    "Connect your Facebook page to Stacbase, write the post, pick a date and time, and it is published automatically."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I schedule Instagram posts for free?",
+    "Yes. The Stacbase Free plan lets you schedule posts on 1 social account at no cost. Solo, at $5 a month, opens 3, and Pro opens 10."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "What is the best time to post on social media?",
+    "It depends on your audience. Test a few time slots, compare the results in Stacbase, and keep the ones that work."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Can I schedule LinkedIn posts?",
+    "Not yet: LinkedIn publishing is coming soon. Today, Stacbase publishes on Instagram and Facebook."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "What happens to scheduled posts if I change plans?",
+    "Your drafts, scheduled posts and history are kept. If the new plan allows fewer social accounts, the extra accounts can be paused until you upgrade again."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Schedule your first post today."
+  ],
+  [
+   "p",
+   "Start on the Free plan. Move to Pro as your team grows, and become a co-owner of Stacbase."
+  ],
+  [
+   "cta",
+   "Start for free ↗ · Read the manifesto"
+  ],
+  [
+   "small",
+   "$0 to start · 25+ tools in one workspace · Co-ownership shares on Pro"
+  ]
+ ],
+ "_reecriture": "Réécrite le 2026-12-22 pour coller au produit : voir docs/seo-integration-a-confirmer.md"
+}

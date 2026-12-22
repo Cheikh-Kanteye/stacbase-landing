@@ -1,0 +1,483 @@
+{
+ "name": "Calendrier éditorial",
+ "url": "/fr/fonctionnalites/calendrier-editorial",
+ "title": "Calendrier éditorial réseaux sociaux partagé | Stacbase",
+ "meta": "Planifiez vos posts Instagram, Facebook, TikTok et LinkedIn sur un calendrier partagé, une maquette par post, validés par le client. Gratuit pour commencer.",
+ "kw": [
+  {
+   "q": "calendrier éditorial",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "calendrier éditorial réseaux sociaux",
+   "r": "Secondaire",
+   "w": "Title, définition"
+  },
+  {
+   "q": "comment faire un calendrier éditorial",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "modèle calendrier éditorial gratuit",
+   "r": "Question",
+   "w": "H3 FAQ, H2 tarifs"
+  },
+  {
+   "q": "planning de publication",
+   "r": "Variante",
+   "w": "H3 FAQ"
+  }
+ ],
+ "lex": [
+  "calendrier éditorial",
+  "planning",
+  "ligne éditoriale",
+  "temps forts",
+  "vue semaine",
+  "vue mois",
+  "posts",
+  "newsletter",
+  "e-mailing",
+  "WhatsApp",
+  "campagne",
+  "date de publication",
+  "doublon",
+  "community manager",
+  "équipe marketing",
+  "Tabaski",
+  "fin d’année"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Un calendrier éditorial pour planifier vos posts réseaux sociaux"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un calendrier éditorial ?"
+  ],
+  [
+   "h2",
+   "Planifiez. Une vue semaine et une vue mois pour tous vos réseaux"
+  ],
+  [
+   "h2",
+   "Coordonnez. Un calendrier partagé par toute l’équipe"
+  ],
+  [
+   "h2",
+   "Faites valider. Le client valide ou commente chaque post"
+  ],
+  [
+   "h2",
+   "Maquettes, validations et export PDF sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment construire votre calendrier éditorial en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Ouvrez la vue mois"
+  ],
+  [
+   "h3",
+   "2. Planifiez un contenu"
+  ],
+  [
+   "h3",
+   "3. Partagez au client"
+  ],
+  [
+   "h2",
+   "Pensé pour les responsables marketing, les community managers et les agences"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "h2",
+   "Avec votre calendrier"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "h2",
+   "Un calendrier éditorial gratuit pour commencer"
+  ],
+  [
+   "h2",
+   "Calendrier éditorial : vos questions"
+  ],
+  [
+   "h2",
+   "Planifiez votre mois de contenus aujourd’hui."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Marketing › Calendrier éditorial"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Un calendrier éditorial pour planifier vos posts réseaux sociaux"
+  ],
+  [
+   "p",
+   "Vos posts Instagram, Facebook, TikTok et LinkedIn sur un calendrier partagé, une maquette par contenu, pour planifier la semaine sans trous ni doublons et la faire valider par le client."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Plan Free à 0 $/mois · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/calendar), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Tableur de planning",
+    "Maquettes envoyées une par une",
+    "Validations du client par message"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Votre calendrier de posts, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce qu’un calendrier éditorial ?"
+  ],
+  [
+   "p",
+   "Un calendrier éditorial est le planning des contenus qu’une marque publie sur les réseaux sociaux. Il indique quoi publier, sur quel réseau et quand."
+  ],
+  [
+   "p",
+   "Pour une équipe marketing, il évite les semaines vides, les doublons et les campagnes qui se chevauchent. Il aide aussi à tenir une ligne éditoriale cohérente autour des temps forts : soldes, fêtes, lancements, Tabaski ou fin d’année."
+  ],
+  [
+   "p",
+   "Dans Stacbase, le calendrier éditorial réunit vos posts Instagram, Facebook, TikTok et LinkedIn, en vue semaine ou en vue mois. Chaque contenu a sa maquette, et vous partagez le calendrier au client pour qu’il valide, refuse ou commente chaque post."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Planifiez. Une vue semaine et une vue mois pour tous vos réseaux"
+  ],
+  [
+   "p",
+   "Ouvrez le mois, repérez les jours vides et placez chaque contenu au bon moment."
+  ],
+  [
+   "h2",
+   "Coordonnez. Un calendrier partagé par toute l’équipe"
+  ],
+  [
+   "p",
+   "Chacun voit ce qui est prévu et quand, sans tableur à mettre à jour."
+  ],
+  [
+   "h2",
+   "Faites valider. Le client valide ou commente chaque post"
+  ],
+  [
+   "p",
+   "Envoyez-lui un lien : il valide, refuse ou laisse un commentaire, sans créer de compte."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Maquettes, validations et export PDF sur un même écran"
+  ],
+  [
+   "p",
+   "Chaque contenu a sa maquette par réseau. Exportez les maquettes en PDF, classées par date, pour les présenter au client."
+  ],
+  [
+   "small",
+   "Onglets : Vue semaine · Vue mois · Par canal — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment construire votre calendrier éditorial en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Ouvrez la vue mois"
+  ],
+  [
+   "p",
+   "Repérez les temps forts du mois et les jours sans contenu. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Planifiez un contenu"
+  ],
+  [
+   "p",
+   "Choisissez les réseaux, la date et le visuel. (environ 2 minutes)"
+  ],
+  [
+   "h3",
+   "3. Partagez au client"
+  ],
+  [
+   "p",
+   "Un lien pour valider, refuser ou commenter. (quelques secondes)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les responsables marketing, les community managers et les agences"
+  ],
+  [
+   "h3",
+   "Responsable marketing"
+  ],
+  [
+   "p",
+   "Tous les posts du mois sur un écran."
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "Les posts de la semaine prêts et validés d’avance."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Un calendrier par client, sans mélanger."
+  ],
+  [
+   "h3",
+   "Freelance"
+  ],
+  [
+   "p",
+   "Ses semaines de contenu préparées d’avance."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Avec votre calendrier"
+  ],
+  [
+   "h3",
+   "Publication de posts"
+  ],
+  [
+   "p",
+   "Programmez ensuite vos posts pour une publication automatique. → lien « Découvrir » vers /fr/fonctionnalites/programmer-posts-reseaux-sociaux"
+  ],
+  [
+   "h3",
+   "Notes"
+  ],
+  [
+   "p",
+   "Partez du brief du client pour écrire vos posts. → lien « Découvrir » vers /fr/fonctionnalites/notes-partagees"
+  ],
+  [
+   "h3",
+   "Tâches"
+  ],
+  [
+   "p",
+   "Répartissez la production des contenus dans l’équipe. → lien « Découvrir » vers /fr/fonctionnalites/gestion-taches-projets"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "Un calendrier éditorial gratuit pour commencer"
+  ],
+  [
+   "p",
+   "Inclus dans le plan Free. Les plans payants ajoutent des comptes, des personnes et les 25 outils."
+  ],
+  [
+   "card",
+   "Plan Free — 0 $ /mois · Calendrier éditorial inclus · Vue semaine et vue mois · Validation par le client · Bouton : Commencer gratuitement"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes sur les mêmes calendriers · Des parts de Stacbase : vous devenez copropriétaire · Publication automatique sur 10 comptes sociaux · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Solo à 5 $/mois pour une personne, Large à 150 $/mois pour plusieurs marques. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec le calendrier éditorial, 24 autres outils inclus",
+    "current": "calendar",
+    "hub": "marketing",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Calendrier éditorial : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Comment faire un calendrier éditorial ?",
+    "Listez les temps forts du mois, choisissez vos réseaux, puis placez chaque post à une date. Dans Stacbase, chaque post a sa maquette, et le client le valide depuis un lien."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Quelle différence entre un calendrier éditorial et un planning de publication ?",
+    "Le planning de publication liste les posts à mettre en ligne. Le calendrier éditorial sert à les préparer : réseaux, dates, maquettes et validation du client."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Existe-t-il un modèle de calendrier éditorial gratuit ?",
+    "Un tableur peut servir de modèle, mais sans maquettes ni validation. Le calendrier éditorial de Stacbase est inclus dans le plan Free."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on partager le calendrier avec son équipe ?",
+    "Oui. Toute l’équipe voit le même calendrier, jusqu’à 5 personnes en plan Pro."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on faire valider le calendrier par un client ?",
+    "Oui. Vous lui envoyez un lien : il valide, refuse ou commente chaque post, sans créer de compte."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Planifiez votre mois de contenus aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ],
+ "_reecriture": "Réécrite le 2026-12-22 pour coller au produit : voir docs/seo-integration-a-confirmer.md"
+}

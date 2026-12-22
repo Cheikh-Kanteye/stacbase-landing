@@ -1,0 +1,480 @@
+{
+ "name": "WhatsApp",
+ "url": "/fr/fonctionnalites/whatsapp-business-equipe",
+ "title": "WhatsApp Business sur ordinateur, avec Stacbase | Stacbase",
+ "meta": "Reliez votre numéro WhatsApp par QR code, lisez et répondez à vos clients depuis l’ordinateur, à côté de votre CRM et de vos pubs. Dès 5 $ par mois avec Solo.",
+ "kw": [
+  {
+   "q": "WhatsApp Business plusieurs utilisateurs",
+   "r": "Principal",
+   "w": "URL, title, H1, H3 FAQ"
+  },
+  {
+   "q": "boîte WhatsApp partagée",
+   "r": "Secondaire",
+   "w": "H2 définition"
+  },
+  {
+   "q": "WhatsApp CRM",
+   "r": "Secondaire",
+   "w": "Modules, H3 FAQ"
+  },
+  {
+   "q": "WhatsApp Business API",
+   "r": "Question",
+   "w": "H3 FAQ"
+  },
+  {
+   "q": "service client WhatsApp",
+   "r": "Secondaire",
+   "w": "Rôles, définition"
+  }
+ ],
+ "lex": [
+  "WhatsApp Business",
+  "numéro professionnel",
+  "boîte partagée",
+  "plusieurs utilisateurs",
+  "assignation",
+  "service client",
+  "conversation",
+  "historique",
+  "fiche contact",
+  "CRM",
+  "API WhatsApp",
+  "temps de réponse",
+  "commande",
+  "devis"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "WhatsApp Business dans Stacbase : vos conversations sur ordinateur"
+  ],
+  [
+   "h2",
+   "Que fait WhatsApp Business dans Stacbase ?"
+  ],
+  [
+   "h2",
+   "Reliez. Votre numéro par QR code, en une minute"
+  ],
+  [
+   "h2",
+   "Répondez. Depuis l’ordinateur, texte ou image"
+  ],
+  [
+   "h2",
+   "Diffusez. Le même numéro pour vos envois en masse"
+  ],
+  [
+   "h2",
+   "Conversations, contacts et diffusions dans le même espace"
+  ],
+  [
+   "h2",
+   "Comment relier WhatsApp à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Ouvrez WhatsApp dans Stacbase"
+  ],
+  [
+   "h3",
+   "2. Scannez le QR code"
+  ],
+  [
+   "h3",
+   "3. Répondez à vos clients"
+  ],
+  [
+   "h2",
+   "Pensé pour le service client, les commerciaux et les agences"
+  ],
+  [
+   "h3",
+   "Service client"
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h3",
+   "Commerçant"
+  ],
+  [
+   "h2",
+   "Avec vos conversations"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "h2",
+   "WhatsApp, dès 5 $ par mois"
+  ],
+  [
+   "h2",
+   "WhatsApp pour les entreprises : vos questions"
+  ],
+  [
+   "h2",
+   "Connectez votre numéro WhatsApp aujourd’hui."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › CollabHub › WhatsApp"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "WhatsApp Business dans Stacbase : vos conversations sur ordinateur"
+  ],
+  [
+   "p",
+   "Reliez votre numéro WhatsApp par QR code, puis lisez et répondez à vos clients depuis Stacbase, à côté de vos contacts, de vos pubs et de vos factures."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Dès 5 $/mois avec Solo · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/whatsapp), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "WhatsApp Web dans un onglet de plus",
+    "Le téléphone posé à côté du clavier",
+    "Captures d’écran transférées"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos conversations WhatsApp, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Que fait WhatsApp Business dans Stacbase ?"
+  ],
+  [
+   "p",
+   "Vous reliez votre numéro WhatsApp à Stacbase en scannant un QR code depuis votre téléphone, comme pour WhatsApp Web. Vos conversations s’affichent ensuite dans Stacbase."
+  ],
+  [
+   "p",
+   "En Afrique de l’Ouest, où WhatsApp porte une grande partie des échanges commerciaux, c’est souvent le premier canal du service client : le garder à côté de vos autres outils évite de jongler entre le téléphone et l’ordinateur."
+  ],
+  [
+   "p",
+   "Chaque membre de l’équipe relie son propre numéro et voit ses propres conversations. Le même numéro sert aussi à vos diffusions WhatsApp en masse."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Reliez. Votre numéro par QR code, en une minute"
+  ],
+  [
+   "p",
+   "Le numéro que vos clients connaissent déjà."
+  ],
+  [
+   "h2",
+   "Répondez. Depuis l’ordinateur, texte ou image"
+  ],
+  [
+   "p",
+   "Plus besoin de reprendre le téléphone à chaque message."
+  ],
+  [
+   "h2",
+   "Diffusez. Le même numéro pour vos envois en masse"
+  ],
+  [
+   "p",
+   "Une promotion envoyée à toute une liste du CRM."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Conversations, contacts et diffusions dans le même espace"
+  ],
+  [
+   "p",
+   "Vos conversations WhatsApp, vos listes de contacts et vos diffusions se trouvent dans le même espace de travail que vos pubs et vos factures."
+  ],
+  [
+   "small",
+   "Onglets : Conversations · Assignées à moi · Résolues — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment relier WhatsApp à Stacbase en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Ouvrez WhatsApp dans Stacbase"
+  ],
+  [
+   "p",
+   "Dans votre espace de travail. (quelques secondes)"
+  ],
+  [
+   "h3",
+   "2. Scannez le QR code"
+  ],
+  [
+   "p",
+   "Depuis WhatsApp sur votre téléphone, comme pour WhatsApp Web. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "3. Répondez à vos clients"
+  ],
+  [
+   "p",
+   "Vos conversations s’affichent dans Stacbase. (aussitôt)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour le service client, les commerciaux et les agences"
+  ],
+  [
+   "h3",
+   "Service client"
+  ],
+  [
+   "p",
+   "Les demandes lues et traitées depuis l’ordinateur."
+  ],
+  [
+   "h3",
+   "Commercial"
+  ],
+  [
+   "p",
+   "Les prospects WhatsApp suivis à côté du CRM."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Chaque membre de l’équipe sur son propre numéro."
+  ],
+  [
+   "h3",
+   "Commerçant"
+  ],
+  [
+   "p",
+   "Les commandes reçues pendant que vous êtes en boutique."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Avec vos conversations"
+  ],
+  [
+   "h3",
+   "WhatsApp en masse"
+  ],
+  [
+   "p",
+   "Écrivez à toute une liste depuis le même numéro. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-en-masse"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Vos contacts deviennent des listes de diffusion. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "Factures"
+  ],
+  [
+   "p",
+   "Le devis accepté devient une facture. → lien « Découvrir » vers /fr/fonctionnalites/logiciel-facturation"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "WhatsApp, dès 5 $ par mois"
+  ],
+  [
+   "p",
+   "Le numéro WhatsApp est inclus dans les plans payants : 1 numéro en Solo, 3 en Pro, 10 en Large."
+  ],
+  [
+   "card",
+   "Solo — 5 $ /mois · 1 numéro WhatsApp, 2 500 messages · Conversations sur ordinateur · Diffusions en masse · Bouton : Choisir Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes, 3 numéros WhatsApp · Des parts de Stacbase : vous devenez copropriétaire · 10 000 messages WhatsApp · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Large à 150 $/mois avec 10 numéros WhatsApp. Le CRM reste gratuit dans tous les plans. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec WhatsApp, 24 autres outils inclus",
+    "current": "whatsapp",
+    "hub": "collab",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "WhatsApp pour les entreprises : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Peut-on utiliser WhatsApp Business sur ordinateur ?",
+    "Oui. Une fois votre numéro relié par QR code, vous lisez et répondez à vos conversations depuis Stacbase."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Faut-il un compte WhatsApp Business API ?",
+    "Non. Vous reliez le numéro WhatsApp que vous utilisez déjà, en scannant un QR code depuis votre téléphone."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on garder son numéro WhatsApp actuel ?",
+    "Oui. Vous reliez votre numéro actuel en scannant un QR code depuis votre téléphone, comme pour WhatsApp Web."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Plusieurs collègues peuvent-ils utiliser WhatsApp dans Stacbase ?",
+    "Oui, chacun avec son propre numéro : chaque membre relie le sien et voit ses propres conversations, dans la limite de numéros du plan."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien de numéros WhatsApp peut-on connecter ?",
+    "1 numéro en Solo, 3 en Pro et 10 en Large."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Connectez votre numéro WhatsApp aujourd’hui."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ],
+ "_reecriture": "Réécrite le 2026-12-22 pour coller au produit : voir docs/seo-integration-a-confirmer.md"
+}

@@ -1,0 +1,481 @@
+{
+ "name": "WhatsApp en masse",
+ "url": "/fr/fonctionnalites/whatsapp-en-masse",
+ "title": "Envoyer des messages WhatsApp en masse | Stacbase",
+ "meta": "Diffusez promotions et rappels WhatsApp à toute votre liste depuis votre numéro : listes du CRM, envoi espacé, suivi des lectures. Dès 5 $ par mois.",
+ "kw": [
+  {
+   "q": "envoi WhatsApp en masse",
+   "r": "Principal",
+   "w": "URL, title, H1, H2 définition"
+  },
+  {
+   "q": "envoyer un message WhatsApp à plusieurs personnes",
+   "r": "Question",
+   "w": "H2 étapes, H3 FAQ"
+  },
+  {
+   "q": "diffusion WhatsApp Business",
+   "r": "Secondaire",
+   "w": "Définition, H3 FAQ"
+  },
+  {
+   "q": "logiciel WhatsApp marketing",
+   "r": "Secondaire",
+   "w": "Lead, rôles"
+  },
+  {
+   "q": "blocage WhatsApp envoi en masse",
+   "r": "Question",
+   "w": "H3 FAQ"
+  }
+ ],
+ "lex": [
+  "WhatsApp en masse",
+  "diffusion",
+  "WhatsApp Business",
+  "modèle de message",
+  "validation Meta",
+  "liste de contacts",
+  "consentement",
+  "opt-in",
+  "taux de lecture",
+  "réponses",
+  "numéro professionnel",
+  "promotion",
+  "rappel",
+  "blocage",
+  "conversation"
+ ],
+ "og": {},
+ "outline": [
+  [
+   "h1",
+   "Diffusez vos messages WhatsApp en masse à toute votre liste"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que l’envoi de messages WhatsApp en masse ?"
+  ],
+  [
+   "h2",
+   "Écrivez. Un message, avec image ou pièce jointe"
+  ],
+  [
+   "h2",
+   "Diffusez. Une liste de contacts issue du CRM"
+  ],
+  [
+   "h2",
+   "Suivez. Envois et lectures, diffusion par diffusion"
+  ],
+  [
+   "h2",
+   "Diffusions, listes et lectures sur un même écran"
+  ],
+  [
+   "h2",
+   "Comment envoyer un message WhatsApp à plusieurs contacts en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Connectez votre numéro WhatsApp"
+  ],
+  [
+   "h3",
+   "2. Rédigez le message"
+  ],
+  [
+   "h3",
+   "3. Lancez la diffusion"
+  ],
+  [
+   "h2",
+   "Pensé pour les commerces, les community managers et les agences"
+  ],
+  [
+   "h3",
+   "Commerçant"
+  ],
+  [
+   "h3",
+   "Restaurant"
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "h2",
+   "Avant et après la diffusion"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "h2",
+   "WhatsApp en masse, dès 5 $ par mois"
+  ],
+  [
+   "h2",
+   "Envoi WhatsApp en masse : vos questions"
+  ],
+  [
+   "h2",
+   "Envoyez votre première diffusion WhatsApp cette semaine."
+  ]
+ ],
+ "tbc": [],
+ "blocks": [
+  [
+   "label",
+   "Fil d’Ariane : Fonctionnalités › Publicité › WhatsApp en masse"
+  ],
+  [
+   "section",
+   "Héros"
+  ],
+  [
+   "h1",
+   "Diffusez vos messages WhatsApp en masse à toute votre liste"
+  ],
+  [
+   "p",
+   "Promotions, rappels, invitations : un message, une liste de contacts, et l’envoi part depuis votre propre numéro, avec le suivi des lectures."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Voir la démo"
+  ],
+  [
+   "small",
+   "Dès 5 $/mois avec Solo · Copropriétaire de Stacbase dès Pro"
+  ],
+  [
+   "note",
+   "Visuel : capture de l’espace de travail (work.stacbase.com/whatsapp-bulk), données d’exemple."
+  ],
+  [
+   "section",
+   "Remplace"
+  ],
+  [
+   "list",
+   [
+    "Listes de diffusion du téléphone",
+    "Envoi message par message",
+    "Copier-coller pour chaque client"
+   ]
+  ],
+  [
+   "note",
+   "Économie mensuelle « [X] $ » calculée par le simulateur : chiffre à brancher."
+  ],
+  [
+   "section",
+   "Bandeau Use. Pay. Co-own. (sans titre Hn)"
+  ],
+  [
+   "list",
+   [
+    "Use. Vos diffusions WhatsApp, et 24 autres outils, dans un seul espace.",
+    "Pay. Un seul abonnement dès 0 $ par mois, au lieu d’un outil par besoin.",
+    "Co-own. Membre Pro ou Large, vous recevez des parts de Stacbase. Les géants vous louent un logiciel ; ici, vous en possédez une part."
+   ]
+  ],
+  [
+   "small",
+   "Parts dès le premier jour en paiement annuel, après 12 mois consécutifs en mensuel. Copropriété via Stacbase SPV Inc. Bouton : Comment devenir copropriétaire"
+  ],
+  [
+   "section",
+   "Définition"
+  ],
+  [
+   "h2",
+   "Qu’est-ce que l’envoi de messages WhatsApp en masse ?"
+  ],
+  [
+   "p",
+   "L’envoi WhatsApp en masse consiste à adresser le même message à une liste de clients qui ont accepté d’être contactés : promotion, rappel de rendez-vous, invitation ou information pratique."
+  ],
+  [
+   "p",
+   "Les listes de diffusion du téléphone sont vite limitées et se gèrent à la main. Pour écrire à beaucoup de clients sans risquer le blocage du numéro, il faut espacer les envois et respecter ceux qui ne veulent plus être contactés."
+  ],
+  [
+   "p",
+   "Stacbase s’occupe de ce cadre : vous reliez votre numéro, choisissez une liste dans le CRM, et les messages partent à un rythme espacé. Les contacts qui répondent STOP ne reçoivent plus vos diffusions, et vous suivez les lectures."
+  ],
+  [
+   "section",
+   "Trois panneaux"
+  ],
+  [
+   "h2",
+   "Écrivez. Un message, avec image ou pièce jointe"
+  ],
+  [
+   "p",
+   "Rédigez votre promotion ou votre rappel une seule fois."
+  ],
+  [
+   "h2",
+   "Diffusez. Une liste de contacts issue du CRM"
+  ],
+  [
+   "p",
+   "Choisissez les clients à qui écrire et lancez la diffusion."
+  ],
+  [
+   "h2",
+   "Suivez. Envois et lectures, diffusion par diffusion"
+  ],
+  [
+   "p",
+   "Mettez une diffusion en pause ou reprenez-la à tout moment."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement (sur le dernier panneau)"
+  ],
+  [
+   "section",
+   "Démonstration"
+  ],
+  [
+   "h2",
+   "Diffusions, listes et lectures sur un même écran"
+  ],
+  [
+   "p",
+   "Chaque diffusion montre ses messages envoyés, distribués et lus. Les réponses arrivent sur votre numéro, que vous lisez dans Stacbase."
+  ],
+  [
+   "small",
+   "Onglets : Diffusions · Modèles · Réponses — Espace de travail d’exemple, avec des données d’exemple."
+  ],
+  [
+   "section",
+   "Mise en route"
+  ],
+  [
+   "h2",
+   "Comment envoyer un message WhatsApp à plusieurs contacts en 3 étapes"
+  ],
+  [
+   "h3",
+   "1. Connectez votre numéro WhatsApp"
+  ],
+  [
+   "p",
+   "Par QR code, depuis votre téléphone. (environ 1 minute)"
+  ],
+  [
+   "h3",
+   "2. Rédigez le message"
+  ],
+  [
+   "p",
+   "Texte, image ou pièce jointe. (quelques minutes)"
+  ],
+  [
+   "h3",
+   "3. Lancez la diffusion"
+  ],
+  [
+   "p",
+   "Choisissez la liste et suivez les lectures. (moins d’une minute)"
+  ],
+  [
+   "section",
+   "Pour qui"
+  ],
+  [
+   "h2",
+   "Pensé pour les commerces, les community managers et les agences"
+  ],
+  [
+   "h3",
+   "Commerçant"
+  ],
+  [
+   "p",
+   "Les promotions envoyées à tous les clients fidèles."
+  ],
+  [
+   "h3",
+   "Restaurant"
+  ],
+  [
+   "p",
+   "Les menus et les réservations du week-end."
+  ],
+  [
+   "h3",
+   "Community manager"
+  ],
+  [
+   "p",
+   "Un canal de plus, suivi comme les autres."
+  ],
+  [
+   "h3",
+   "Agence"
+  ],
+  [
+   "p",
+   "Les diffusions de chaque client, sur son propre numéro."
+  ],
+  [
+   "section",
+   "Encore mieux avec"
+  ],
+  [
+   "h2",
+   "Avant et après la diffusion"
+  ],
+  [
+   "h3",
+   "CRM"
+  ],
+  [
+   "p",
+   "Les listes viennent directement de vos contacts. → lien « Découvrir » vers /fr/fonctionnalites/crm-gratuit"
+  ],
+  [
+   "h3",
+   "WhatsApp"
+  ],
+  [
+   "p",
+   "Les réponses arrivent sur votre numéro, lisibles dans Stacbase. → lien « Découvrir » vers /fr/fonctionnalites/whatsapp-business-equipe"
+  ],
+  [
+   "h3",
+   "E-mailing"
+  ],
+  [
+   "p",
+   "Le même message, aussi envoyé par e-mail. → lien « Découvrir » vers /fr/fonctionnalites/emailing-newsletter"
+  ],
+  [
+   "section",
+   "Tarifs"
+  ],
+  [
+   "h2",
+   "WhatsApp en masse, dès 5 $ par mois"
+  ],
+  [
+   "p",
+   "La diffusion WhatsApp est incluse dans les plans payants, avec un volume de messages par plan."
+  ],
+  [
+   "card",
+   "Solo — 5 $ /mois · 1 numéro WhatsApp, 2 500 messages · Listes du CRM · Suivi des lectures · Bouton : Choisir Solo"
+  ],
+  [
+   "card",
+   "Pro (Recommandé) — 20 $ /mois pour les 25 outils · soit 0,80 $ par outil · 0,64 $ en paiement annuel · Jusqu’à 5 personnes, 3 numéros WhatsApp · Des parts de Stacbase : vous devenez copropriétaire · 10 000 messages WhatsApp · Bouton : Voir tous les tarifs"
+  ],
+  [
+   "small",
+   "Aussi : Large à 150 $/mois avec 10 numéros WhatsApp. Le CRM reste gratuit dans tous les plans. Lien : Comparer les plans"
+  ],
+  [
+   "section",
+   "Bloc des outils (composant commun)"
+  ],
+  [
+   "tools",
+   {
+    "title": "Avec WhatsApp en masse, 24 autres outils inclus",
+    "current": "wamass",
+    "hub": "pub",
+    "en": false
+   }
+  ],
+  [
+   "section",
+   "FAQ"
+  ],
+  [
+   "h2",
+   "Envoi WhatsApp en masse : vos questions"
+  ],
+  [
+   "faq",
+   [
+    "Comment envoyer un message WhatsApp à plusieurs personnes ?",
+    "Pour quelques contacts, une liste de diffusion du téléphone suffit. Au-delà, Stacbase envoie votre message à toute une liste depuis votre numéro, à un rythme espacé, et suit les lectures."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Peut-on être bloqué en envoyant des messages WhatsApp en masse ?",
+    "Oui, si les destinataires signalent vos messages ou n’ont pas accepté d’être contactés. Écrivez seulement à des clients qui ont donné leur accord. Stacbase espace les envois et retire de vos diffusions les contacts qui répondent STOP."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Combien coûte l’envoi de messages WhatsApp en masse ?",
+    "Chez Stacbase, la diffusion est incluse dès Solo à 5 $ par mois avec 2 500 messages, 10 000 en Pro et 25 000 en Large."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Faut-il WhatsApp Business pour envoyer en masse ?",
+    "Non. Vous reliez le numéro WhatsApp que vous utilisez déjà, par QR code."
+   ]
+  ],
+  [
+   "faq",
+   [
+    "Les réponses des clients arrivent-elles dans Stacbase ?",
+    "Oui. Elles arrivent sur votre numéro, et vous les lisez et y répondez depuis WhatsApp dans Stacbase."
+   ]
+  ],
+  [
+   "section",
+   "Appel final"
+  ],
+  [
+   "label",
+   "Badge : Use. Pay. Co-own."
+  ],
+  [
+   "h2",
+   "Envoyez votre première diffusion WhatsApp cette semaine."
+  ],
+  [
+   "p",
+   "Commencez avec le plan Free. Passez à Pro quand votre équipe grandit, et devenez copropriétaire de Stacbase."
+  ],
+  [
+   "cta",
+   "Commencer gratuitement ↗ · Lire le manifeste"
+  ],
+  [
+   "small",
+   "0 $ pour commencer · 25+ outils dans un espace · Parts de copropriété en Pro"
+  ]
+ ],
+ "_reecriture": "Réécrite le 2026-12-22 pour coller au produit : voir docs/seo-integration-a-confirmer.md"
+}

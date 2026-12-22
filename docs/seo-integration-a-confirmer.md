@@ -65,23 +65,33 @@ annonces de paris sont-elles refusées ailleurs ? »), en français et en anglai
 Title et meta existants conservés (« sans exclusion » n'est pas vérifiable).
 La fiche reste dans `content/seo/donnees/` pour la trace.
 
-## Points non marqués qui semblent ne pas correspondre au produit
+## Relecture du 2026-12-22 : textes corrigés pour coller au produit
 
-Publiés tels que le dossier les donne, à revoir avec Abdou :
+Règle : toute information publiée doit être vraie. Sources : migration
+`1780015000000-CreatePlansAndSubscriptions.ts` (quotas), front
+`EditorialCalendar`, API `collabhub/whatsapp`.
 
-- **Publication : « Gratuit sur 3 comptes »** (title, meta, FAQ de la page
-  posts). La migration des plans met `publisher.accounts` à 1 en Free et 10 en
-  Pro (3 et 15, ce sont les comptes connectés tous fournisseurs). Vérifier la
-  valeur en base avant de garder la promesse.
-- **Calendrier éditorial : posts, e-mails, WhatsApp et pubs sur un seul
-  calendrier.** Le calendrier du front (`EditorialCalendar`) ne montre que les
-  posts.
-- **WhatsApp partagé : « toute l'équipe répond depuis le même numéro ».**
-  `whatsapp-account.service.ts` : un utilisateur ne voit que ses propres
-  numéros.
-- **WhatsApp en masse : « modèles validés par Meta ».** L'envoi passe par le
-  numéro connecté (WAHA), sans modèle Meta.
-- **LinkedIn** : la publication sur les pages LinkedIn attend encore la
-  validation de l'app (scopes organisation).
-- **Prix des concurrents** : relevés par Abdou le 9 décembre 2026, non
-  revérifiés ici ; à remettre à jour à chaque révision.
+Quotas de référence : comptes sociaux pour publier (`publisher.accounts`)
+1 en Free, 3 en Solo, 10 en Pro, illimités en Large ; comptes connectés
+(`connectors.accounts`) 3 / 5 / 15 / illimités ; numéros WhatsApp 0 / 1 / 3 / 10 ;
+e-mails 250 / 2 500 / 10 000 / 25 000 ; contacts CRM 250 / 2 500 / 10 000 / illimités.
+
+Huit fiches sont réécrites dans `content/seo/reecritures/` (elles remplacent
+celles du dossier, qui restent dans `donnees/` pour la trace). Les autres
+corrections sont dans `lib/seo/corrections.ts` (`file: '*'`).
+
+| Sujet | Avant (dossier) | Publié maintenant | Pages |
+|---|---|---|---|
+| Publication gratuite | « Gratuit sur 3 comptes » | 1 compte social en Free, 3 avec Solo (5 $), 10 en Pro, illimités en Large. Title, meta, og, cartes de prix et FAQ réécrits | posts FR/EN, Hootsuite, Buffer, Agorapulse, Meta Business Suite, Bénin, FAQ des 19 pages pays (« 10 comptes sociaux en Pro ») |
+| LinkedIn | Publication LinkedIn présentée comme disponible | « Arrive bientôt » ; publication aujourd'hui sur Instagram et Facebook. LinkedIn reste cité dans le calendrier éditorial, qui sert à planifier (pas à publier) | posts FR/EN (title, H1), Meta Business Suite, comparatifs réseaux sociaux |
+| Calendrier éditorial | Posts, e-mails, WhatsApp et pubs sur un seul calendrier, rempli tout seul | Posts Instagram, Facebook, TikTok, LinkedIn ; vues semaine et mois ; une maquette par post ; lien au client pour valider, refuser ou commenter ; export PDF des maquettes ; calendrier partagé par l'organisation | calendrier FR/EN (réécrits), bloc des outils, liens « Calendrier » des comparatifs |
+| WhatsApp « partagé » | Toute l'équipe répond depuis un seul numéro, assignation, historique sur la fiche CRM | Numéro relié par QR code ; lire et répondre (texte, image) depuis Stacbase ; chaque membre relie son propre numéro et voit ses conversations ; même numéro pour les diffusions. Aucun lien conversation ↔ fiche CRM (inexistant dans l'API) | WhatsApp FR/EN (réécrits, l'URL reste celle du dossier), CRM FR/EN, Factures, cellule « WhatsApp pour l'équipe » des comparatifs (« Inclus, chaque membre relie son numéro ») |
+| WhatsApp en masse | Modèles validés par Meta, réponses dans une boîte partagée | Envoi depuis votre numéro relié, listes du CRM, envoi espacé, désinscription par STOP, pause/reprise, suivi envoyés / distribués / lus ; réponses lisibles dans WhatsApp dans Stacbase | WhatsApp en masse FR/EN (réécrits) |
+| WhatsApp dans Free | « Stacbase Free ajoute LinkedIn, Google, WhatsApp » | Free : pubs Google, e-mailing, CRM (pas de numéro WhatsApp en Free) | Meta Business Suite |
+
+## Points encore à revoir avec Abdou
+
+- Les slugs `whatsapp-business-equipe` et `shared-whatsapp-inbox` gardent les mots « équipe » / « shared » du dossier : à renommer (avec redirection) si l'on veut des URL qui collent au nouveau contenu.
+- « CRM relié à vos pubs » et « contacts qui arrivent depuis vos pubs » (pages CRM) : non vérifié dans l'API, publié tel que le dossier le donne.
+- File d'attente partagée, aperçu par réseau et statistiques de la page publication : non vérifiés en détail.
+- Prix des concurrents : relevés par Abdou le 9 décembre 2026, non revérifiés ici ; à remettre à jour à chaque révision.

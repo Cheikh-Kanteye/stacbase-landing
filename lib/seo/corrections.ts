@@ -14,9 +14,8 @@ export type Fix =
   | { file: string; dropFaq: string }
 
 export const FIXES: Fix[] = [
-  // Calendrier éditorial : aucune clé de plan ne ferme le calendrier (plan-catalog.ts).
-  { file: 'calendrier-editorial', find: '[À CONFIRMER] Inclus dans le plan Free.', replace: 'Inclus dans le plan Free.' },
-  { file: 'en-content-calendar', find: '[À CONFIRMER] Included in the Free plan.', replace: 'Included in the Free plan.' },
+  // Les mentions des pages réécrites (calendrier, WhatsApp, WhatsApp en masse,
+  // publication EN) sont traitées directement dans content/seo/reecritures/.
 
   // CRM : quotas `crm.contacts` (migration des plans + lib/copy.ts).
   {
@@ -78,37 +77,9 @@ export const FIXES: Fix[] = [
     replace: 'Yes. Copy the note’s share link and send it: your client reads it without creating an account.',
   },
 
-  // WhatsApp : limite d'appareils de l'application de Meta, invérifiable ici → phrase retirée.
-  { file: 'whatsapp-business-equipe', find: 'L’application seule se limite à quelques appareils. ', replace: '' },
-  { file: 'whatsapp-business-equipe', find: ' [À VÉRIFIER : limite d’appareils de l’application]', replace: '' },
-  { file: 'en-shared-whatsapp-inbox', find: 'The app alone is limited to a few devices. ', replace: '' },
-  { file: 'en-shared-whatsapp-inbox', find: ' [À VÉRIFIER : limite d’appareils de l’application]', replace: '' },
-  // WhatsApp : le numéro actuel se relie par QR code (session WAHA, whatsapp-batch.service.ts).
-  {
-    file: 'whatsapp-business-equipe',
-    find: '[À CONFIRMER] Conditions de migration d’un numéro WhatsApp existant.',
-    replace: 'Oui. Vous reliez votre numéro actuel en scannant un QR code depuis votre téléphone, comme pour WhatsApp Web.',
-  },
-  {
-    file: 'en-shared-whatsapp-inbox',
-    find: '[À CONFIRMER] Conditions for migrating an existing WhatsApp number.',
-    replace: 'Yes. You link your current number by scanning a QR code from your phone, just like WhatsApp Web.',
-  },
-
-  // WhatsApp en masse : frais Meta par pays invérifiables (l'envoi passe par le numéro connecté) → phrase retirée.
-  { file: 'whatsapp-en-masse', find: ' [À CONFIRMER] Frais de conversation facturés par Meta selon le pays.', replace: '' },
-  { file: 'whatsapp-en-masse', find: ' [À CONFIRMER] Frais de conversation de Meta selon le pays.', replace: '' },
-  { file: 'en-whatsapp-bulk-messaging', find: ' [À CONFIRMER] Conversation fees charged by Meta depending on the country.', replace: '' },
-  { file: 'en-whatsapp-bulk-messaging', find: ' [À CONFIRMER] Meta conversation fees by country.', replace: '' },
-
   // Publication : en cas de baisse de plan, rien n'est supprimé ; les comptes au-delà de la
   // limite peuvent être mis en pause (`publisher.accounts`, dépassement « suspend »).
-  {
-    file: 'en-social-media-scheduler',
-    find: '[À CONFIRMER] Behaviour of scheduled posts when downgrading.',
-    replace: 'Your drafts, scheduled posts and history are kept. If the new plan allows fewer connected accounts, the extra accounts can be paused until you upgrade again.',
-  },
-  // Même question en français, sans mention dans le dossier mais avec la même incertitude.
+  // Question sans mention dans le dossier mais avec la même incertitude.
   {
     file: 'programmer-posts-reseaux-sociaux',
     find: 'Il reste programmé. Vos brouillons, vos publications à venir et votre historique restent en place.',
@@ -136,6 +107,49 @@ export const FIXES: Fix[] = [
 
   // Trello : aucun import de fichier Trello dans le produit → phrase retirée.
   { file: 'trello', find: ' [À CONFIRMER] Import direct des fichiers Trello.', replace: '' },
+
+  // ── Corrections sur toutes les fiches (`file: '*'`), relecture du 2026-12-22 ──
+  // Comptes sociaux pour publier (`publisher.accounts`) : 1 en Free, 3 en Solo, 10 en Pro, illimités en Large.
+  { file: '*', find: 'Chez Stacbase, le plan Free permet de publier sur 3 comptes sans payer.', replace: 'Chez Stacbase, le plan Free permet de publier sur 1 compte social sans payer, et Solo, à 5 $ par mois, sur 3.' },
+  { file: '*', find: 'Chez Stacbase, le plan Free permet de publier sur 3 comptes.', replace: 'Chez Stacbase, le plan Free permet de publier sur 1 compte social, et Solo, à 5 $ par mois, sur 3.' },
+  { file: '*', find: 'Oui, avec le plan Free de Stacbase, sur 3 comptes de réseaux sociaux.', replace: 'Oui, avec le plan Free de Stacbase, sur 1 compte social ; Solo, à 5 $ par mois, en ouvre 3.' },
+  { file: '*', find: 'Gratuit, 3 comptes sociaux', replace: 'Gratuit, 1 compte social' },
+  { file: '*', find: 'et la publication sur 3 comptes.', replace: 'et la publication sur 1 compte social (3 avec Solo, à 5 $ par mois).' },
+  { file: '*', find: 'jusqu’à 15 comptes en Pro, plusieurs marques en Large.', replace: 'jusqu’à 10 comptes sociaux en Pro, sans limite en Large.' },
+  { file: '*', find: 'up to 15 accounts on Pro, multiple brands on Large.', replace: 'up to 10 social accounts on Pro, unlimited on Large.' },
+  // LinkedIn : la publication attend la validation de l'app LinkedIn.
+  { file: '*', find: 'Facebook, Instagram, LinkedIn : une connexion par compte.', replace: 'Facebook et Instagram : une connexion par compte.' },
+  { file: '*', find: 'Stacbase Free ajoute LinkedIn, Google, WhatsApp et un CRM, gratuitement aussi.', replace: 'Stacbase Free ajoute les pubs Google, l’e-mailing et un CRM, gratuitement aussi.' },
+  { file: '*', find: 'Stacbase est gratuit aussi pour commencer, et réunit LinkedIn, Google, WhatsApp, l’e-mailing et un CRM.', replace: 'Stacbase est gratuit aussi pour commencer, et réunit les pubs Google, WhatsApp, l’e-mailing et un CRM.' },
+  { file: '*', find: 'Stacbase programme vos posts Facebook, Instagram et LinkedIn au même endroit.', replace: 'Stacbase non plus pour l’instant : la publication sur LinkedIn arrive bientôt.' },
+  { file: '*', find: 'Stacbase Free est gratuit aussi, et ajoute LinkedIn, Google, WhatsApp et un CRM.', replace: 'Stacbase Free est gratuit aussi, et ajoute les pubs Google, l’e-mailing et un CRM.' },
+  { file: '*', find: 'Stacbase Free est gratuit aussi, avec LinkedIn, Google, WhatsApp et un CRM.', replace: 'Stacbase Free est gratuit aussi, avec les pubs Google, l’e-mailing et un CRM.' },
+  { file: '*', find: 'Stacbase réunit Facebook, Instagram, LinkedIn, les pubs Google, WhatsApp et un CRM gratuit', replace: 'Stacbase réunit Facebook, Instagram, les pubs Google, WhatsApp et un CRM gratuit' },
+  // WhatsApp n'est pas dans le plan Free (`whatsapp.numbers` = 0).
+  { file: '*', find: 'Gratuit, avec Google, WhatsApp et CRM', replace: 'Gratuit, avec pubs Google, e-mailing et CRM' },
+  // Calendrier éditorial : il ne montre que les posts des réseaux sociaux.
+  { file: '*', find: 'Posts, e-mails, WhatsApp et pubs sur une même ligne de temps.', replace: 'Vos posts planifiés par réseau, validés par le client.' },
+  // WhatsApp : pas de boîte partagée ni de conversation rattachée à la fiche du contact ;
+  // le CRM sert de listes pour les diffusions (bulk-whatsapp.controller.ts).
+  { file: '*', find: 'une personne qui répond à une annonce ou écrit sur WhatsApp devient un contact', replace: 'une personne qui répond à une annonce devient un contact' },
+  { file: '*', find: 'Chaque conversation s’ajoute à la fiche du contact.', replace: 'Vos contacts deviennent des listes de diffusion WhatsApp.' },
+  {
+    file: '*',
+    find: 'Oui. Quand votre numéro WhatsApp est connecté à Stacbase, chaque conversation s’ajoute à la fiche du contact.',
+    replace: 'Oui pour vos diffusions : vos contacts du CRM deviennent des listes d’envoi WhatsApp en masse. Les conversations, elles, se lisent dans WhatsApp, dans Stacbase.',
+  },
+  { file: '*', find: 'Pubs Meta · WhatsApp · E-mail', replace: 'Pubs Meta · E-mail' },
+  { file: '*', find: 'fills itself from emails, WhatsApp and ads', replace: 'fills itself from emails and ads' },
+  { file: '*', find: 'from your emails, WhatsApp chats and ad leads', replace: 'from your emails and ad leads' },
+  { file: '*', find: 'from your emails, WhatsApp chats and ads', replace: 'from your emails and ads' },
+  { file: '*', find: 'Emails, WhatsApp and ad leads, all in one record.', replace: 'Emails and ad leads, all in one record.' },
+  { file: '*', find: 'Conversations on the contact record.', replace: 'Your contacts become WhatsApp broadcast lists.' },
+  {
+    file: '*',
+    find: 'Yes. In Stacbase, every WhatsApp conversation is added to the contact record, next to quotes and invoices.',
+    replace: 'Yes for broadcasts: your CRM contacts become WhatsApp bulk messaging lists. Conversations are read in WhatsApp, inside Stacbase.',
+  },
+  { file: '*', find: 'Relancez un client depuis la boîte partagée.', replace: 'Relancez un client sur WhatsApp, depuis Stacbase.' },
 ]
 
 /**

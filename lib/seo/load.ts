@@ -228,15 +228,18 @@ function normalizeLegacy(blocks: Block[]): Block[] {
 
 // ─── Corrections ────────────────────────────────────────────────────────────
 
+/** Corrections `file: '*'` déjà appliquées quelque part (chacune doit servir au moins une fois). */
+const globalUsed = new Set<number>()
+
 function applyFixes(file: string, raw: Raw): Raw {
   const used = new Set<number>()
   const replaceAll = (s: string) => {
     let out = s
     FIXES.forEach((fix, i) => {
-      if (fix.file !== file || !('find' in fix)) return
+      if ((fix.file !== file && fix.file !== '*') || !('find' in fix)) return
       if (out.includes(fix.find)) {
         out = out.split(fix.find).join(fix.replace)
-        used.add(i)
+        ;(fix.file === '*' ? globalUsed : used).add(i)
       }
     })
     if (file.startsWith('en-')) for (const fix of EN_FIXES) out = out.split(fix.find).join(fix.replace)
@@ -255,10 +258,16 @@ function applyFixes(file: string, raw: Raw): Raw {
     if (hit) used.add(hit[0])
     return !hit
   })
+  // Comparatifs : WhatsApp dans Stacbase, c'est un numéro relié par personne, pas une boîte partagée.
+  for (const [t, v] of blocks) {
+    if (t !== 'table') continue
+    for (const row of v as string[][]) if (row[0] === 'WhatsApp pour l’équipe') row[1] = '✓ Inclus, chaque membre relie son numéro'
+  }
   FIXES.forEach((fix, i) => {
     if (fix.file === file && !used.has(i)) throw new Error(`Correction SEO inutilisée pour ${file} : ${JSON.stringify(fix)}`)
   })
-  return { ...raw, title: replaceAll(raw.title), meta: replaceAll(raw.meta), blocks }
+  const og = Object.fromEntries(Object.entries(raw.og ?? {}).map(([k, v]) => [k, replaceAll(String(v))]))
+  return { ...raw, title: replaceAll(raw.title), meta: replaceAll(raw.meta), og, blocks }
 }
 
 // ─── Lecture d'une fiche ────────────────────────────────────────────────────
@@ -556,13 +565,19 @@ export function allSeoPages(): SeoPage[] {
     .filter((f) => !SKIPPED_FILES.includes(f))
     .sort()
   const pages = files.map((file) => {
-    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'donnees', `${file}.json`), 'utf8')) as Raw
+    // Une fiche réécrite (content/seo/reecritures) remplace celle du dossier : contenu corrigé pour coller au produit.
+    const rewritten = path.join(ROOT, 'reecritures', `${file}.json`)
+    const source = fs.existsSync(rewritten) ? rewritten : path.join(ROOT, 'donnees', `${file}.json`)
+    const raw = JSON.parse(fs.readFileSync(source, 'utf8')) as Raw
     const page = parse(file, applyFixes(file, raw))
     const text = JSON.stringify(page)
     const marker = text.match(MARKER)
     if (marker) throw new Error(`Mention non résolue dans ${file} : ${marker[0]} (voir lib/seo/corrections.ts)`)
     if (/paris-sportifs/.test(text)) throw new Error(`${file} renvoie vers la verticale paris sportifs, hors maillage`)
     return page
+  })
+  FIXES.forEach((fix, i) => {
+    if (fix.file === '*' && !globalUsed.has(i)) throw new Error(`Correction SEO inutilisée : ${JSON.stringify(fix)}`)
   })
   // Le libellé du bloc « Comparer avec… » : le nom de la page comparative.
   const byPath = new Map(pages.map((p) => [p.path, p]))
