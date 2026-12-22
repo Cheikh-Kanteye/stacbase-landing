@@ -233,7 +233,7 @@
 .app {
   display: grid;
   flex: 1 1 auto;
-  grid-template-columns: 84px 200px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   min-height: 0;
 }
 
@@ -1483,4 +1483,129 @@
   .area {
     opacity: 1;
   }
+}
+
+/* ── Barre latérale de la V2 : blanche, une seule couleur d'accent ─────── */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  border-right: 1px solid #ece9f3;
+  background: #fff;
+}
+
+.sideLogo {
+  padding: 0 8px 10px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sideOrg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid #ece9f3;
+  border-radius: 14px;
+}
+
+.sideOrg .org {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.sideOrg b {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.sideOrg small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.sideCreate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sideTitle {
+  margin: 10px 0 4px;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.sideItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2, #3f3f55);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sideItem svg {
+  color: var(--accent);
+}
+
+.sideItem em {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ede7fe;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.sideItem[data-on] {
+  background: #ede7fe;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sideItem[data-muted] {
+  margin-top: auto;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    display: none;
+  }
+}
+
+.sideOrg .org {
+  margin: 0;
+  background: #ede7fe;
+  color: var(--accent);
 }
