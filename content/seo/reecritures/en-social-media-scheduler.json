@@ -1,8 +1,8 @@
 {
  "name": "Social media scheduler (EN)",
  "url": "/en/features/social-media-scheduler",
- "title": "Free Social Media Scheduler for Facebook | Stacbase",
- "meta": "Schedule Facebook posts in advance and publish images to Instagram from the same screen. Free on 1 social account, 3 with Solo.",
+ "title": "Free Facebook and Instagram Post Scheduler | Stacbase",
+ "meta": "Schedule Facebook and Instagram posts in advance, from the same screen. LinkedIn is coming soon. Free on 1 social account, 3 with Solo.",
  "kw": [
   {
    "q": "social media scheduler",
@@ -50,7 +50,7 @@
  "outline": [
   [
    "h1",
-   "Schedule your Facebook posts, publish to Instagram too"
+   "Schedule your Facebook and Instagram posts, LinkedIn coming soon"
   ],
   [
    "h2",
@@ -149,11 +149,11 @@
   ],
   [
    "h1",
-   "Schedule your Facebook posts, publish to Instagram too"
+   "Schedule your Facebook and Instagram posts, LinkedIn coming soon"
   ],
   [
    "p",
-   "Write a post and let Stacbase publish it on Facebook at the time you choose. Your images also go to Instagram, right away, from the same screen."
+   "Write a post once and let Stacbase publish it on Facebook and Instagram at the time you choose."
   ],
   [
    "cta",
@@ -209,7 +209,7 @@
   ],
   [
    "p",
-   "A social media scheduler lets you write posts in advance and publish them automatically at the time you pick. In Stacbase, scheduling works for Facebook today; Instagram scheduling is coming soon."
+   "A social media scheduler lets you write posts in advance and publish them automatically at the time you pick. In Stacbase, scheduling works for Facebook and Instagram; LinkedIn is coming soon."
   ],
   [
    "p",
@@ -245,7 +245,7 @@
   ],
   [
    "p",
-   "Stacbase posts to Facebook for you, even at 7 a.m. on a Sunday."
+   "Stacbase posts to Facebook and Instagram for you, even at 7 a.m. on a Sunday."
   ],
   [
    "cta",
@@ -281,7 +281,7 @@
   ],
   [
    "p",
-   "Instagram and Facebook, one login each. (about 2 minutes)"
+   "Facebook and Instagram, one login each. LinkedIn is coming soon. (about 2 minutes)"
   ],
   [
    "h3",
@@ -297,7 +297,7 @@
   ],
   [
    "p",
-   "Stacbase publishes it automatically on Facebook. On Instagram, it goes out right away. (a few seconds)"
+   "Stacbase publishes it automatically on Facebook and Instagram. (a few seconds)"
   ],
   [
    "section",
@@ -381,7 +381,7 @@
   ],
   [
    "p",
-   "Schedule Facebook posts for free on 1 social account. Solo opens 3 accounts for $5 a month; Pro opens 10 accounts, 5 people and all 25 tools for $20 a month."
+   "Schedule Facebook or Instagram posts for free on 1 social account. Solo opens 3 accounts for $5 a month; Pro opens 10 accounts, 5 people and all 25 tools for $20 a month."
   ],
   [
    "card",
@@ -427,7 +427,7 @@
    "faq",
    [
     "Can I schedule Instagram posts for free?",
-    "Not yet in Stacbase: Instagram scheduling is coming soon. Today you can publish an image to Instagram right away and schedule your Facebook posts, free on 1 social account."
+    "Yes. With a professional Instagram account, you can schedule an image or a video published as a Reel, free on 1 social account; Solo opens 3 for $5 a month. Instagram carousels and Stories are not supported yet."
    ]
   ],
   [
@@ -441,7 +441,7 @@
    "faq",
    [
     "Can I schedule LinkedIn posts?",
-    "Not yet: LinkedIn publishing is coming soon. Today, Stacbase publishes on Instagram and Facebook."
+    "Not yet: publishing to LinkedIn pages is coming soon, pending LinkedIn’s approval. Today, Stacbase schedules your Facebook and Instagram posts."
    ]
   ],
   [

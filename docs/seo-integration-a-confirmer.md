@@ -100,4 +100,4 @@ corrections sont dans `lib/seo/corrections.ts` (`file: '*'`).
 
 Les pages `programmer-posts-reseaux-sociaux` et `en/social-media-scheduler` promettaient de programmer des posts Instagram, en Free compris. C'est faux aujourd'hui : l'app publie sur Instagram une seule image, tout de suite ; la programmation ne marche que pour Facebook. Titles, metas, H1, étapes et FAQ (JSON-LD compris) corrigés. Les « statistiques de chaque publication » sont retirées aussi : l'app n'en a pas.
 
-À remettre à jour quand la programmation et les Reels Instagram seront en ligne et essayés sur un vrai compte.
+**2026-12-30 :** la programmation et les Reels Instagram sont en production (API #329, V2 #2) : pages FR et EN remises à jour, à la demande d'Abdou. LinkedIn reste « bientôt » tant que l'app LinkedIn n'est pas validée. Aucun post Instagram programmé n'est encore parti sur un vrai compte.
