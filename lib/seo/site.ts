@@ -46,6 +46,18 @@ export const FEATURE_PAIRS: Record<string, string> = {
  */
 export const SKIPPED_FILES = ['publicite-paris-sportifs']
 
+/** Pages publicité qui renvoient vers la page paris sportifs (bilan d'Abdou, 2026-12-30). */
+const BETTING_LINK_FEATURES = [
+  'publicite-facebook-instagram', 'campagnes-google-ads-search', 'publicite-google-display',
+  'facebook-instagram-ads-manager', 'google-search-ads', 'google-display-ads',
+]
+/** Pays où les paris en ligne ou leur publicité sont interdits : pas de lien. */
+const BETTING_LINK_EXCLUDED = ['algerie', 'india', 'pakistan']
+
+/** Les pages publicité et pays portent un lien vers la page des opérateurs de paris licenciés. */
+export const linksToBetting = (kind: SeoKind, slug: string) =>
+  (kind === 'feature' && BETTING_LINK_FEATURES.includes(slug)) || (kind === 'country' && !BETTING_LINK_EXCLUDED.includes(slug))
+
 /** Outil de la plateforme → page fonctionnalité (slug), par langue. */
 const TOOL_PAGES: Record<string, [fr: string, en: string]> = {
   posts: ['programmer-posts-reseaux-sociaux', 'social-media-scheduler'],
@@ -210,6 +222,7 @@ export const UI = {
     toolsFoot: 'Les 25 outils sont inclus dans Pro à 20 $/mois, soit 0,80 $ par outil.',
     toolsFootLink: 'Voir tous les tarifs',
     toolsTabs: 'Espaces de Stacbase',
+    betting: { title: 'Opérateurs de paris licenciés', link: 'Publicité paris sportifs' },
     compareWith: 'Comparer avec…',
     compareAlt: (name: string) => `Stacbase ou ${name}`,
     replaces: 'Remplace',
@@ -258,6 +271,7 @@ export const UI = {
     toolsFoot: 'All 25 tools are included in Pro at $20/month, that’s $0.80 per tool.',
     toolsFootLink: 'See all plans',
     toolsTabs: 'Stacbase spaces',
+    betting: { title: 'Licensed betting operators', link: 'Sports betting advertising' },
     compareWith: 'Compare with…',
     compareAlt: (name: string) => `Stacbase or ${name}`,
     replaces: 'Replaces',

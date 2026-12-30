@@ -105,6 +105,20 @@ export const FIXES: Fix[] = [
     replace: 'Non. Le budget de vos campagnes Meta est payé directement à Meta, depuis votre compte publicitaire : il ne passe pas par Stacbase.',
   },
 
+  // Zoho CRM : étapes de migration détaillées (bilan du 2026-12-30). Export depuis la liste d'un module ;
+  // import CSV réel de l'app (ContactImportDialog) : colonnes reconnues à leur en-tête, doublons ignorés.
+  { file: 'zoho-crm', find: 'Exportez vos contacts et comptes', replace: 'Exportez vos contacts' },
+  {
+    file: 'zoho-crm',
+    find: 'Depuis Zoho CRM, au format CSV.',
+    replace: 'Dans Zoho CRM, ouvrez le module Contacts, puis le menu Actions, et exportez la liste au format CSV. Gardez au moins le prénom, le nom, l’e-mail, le téléphone et l’entreprise.',
+  },
+  {
+    file: 'zoho-crm',
+    find: 'Associez les colonnes une fois.',
+    replace: 'Dans le CRM, choisissez Importer des contacts et déposez le fichier. Les colonnes sont reconnues à leur en-tête, un aperçu s’affiche avant l’import et les contacts déjà présents sont ignorés.',
+  },
+
   // Trello : aucun import de fichier Trello dans le produit → phrase retirée.
   { file: 'trello', find: ' [À CONFIRMER] Import direct des fichiers Trello.', replace: '' },
 
