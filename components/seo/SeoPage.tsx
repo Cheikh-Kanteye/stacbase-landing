@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { Fragment } from 'react'
 import { breadcrumbSchema, faqSchema, type Cta, type PriceCard, type SeoPage as Page, type Section, type Table } from '@/lib/seo/load'
-import { SITE, UI } from '@/lib/seo/site'
+import { BETTING_PATH } from '@/lib/betting'
+import { MAILBOX_GUIDES, type MailboxGuide } from '@/lib/seo/mailbox-guide'
+import { SITE, UI, linksToBetting } from '@/lib/seo/site'
 import { ArrowUp, SeoFooter, SeoNav } from './SeoChrome'
 import { ToolsBlock } from './ToolsBlock'
 import './stacbase.css'
@@ -443,6 +445,34 @@ function Block({ section, page }: { section: Section; page: Page }) {
   }
 }
 
+/** Connexion d'une boîte mail pas à pas, avec la capture de l'app. */
+function Guide({ guide }: { guide: MailboxGuide }) {
+  return (
+    <section className='sb-section' style={{ paddingTop: 0 }}>
+      <div className='sb-wrap'>
+        <div className='sb-head'>
+          <h2 className='display-h2'>{guide.h2}</h2>
+          <p className='sb-lead'>{guide.lead}</p>
+        </div>
+        <div className='sb-guide'>
+          {guide.items.map((g) => (
+            <article key={g.title} className='sb-guide__item'>
+              <h3>{g.title}</h3>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={g.img} alt={g.alt} width={1064} height={276} loading='lazy' />
+              <ol>
+                {g.steps.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function HeroSide({ page }: { page: Page }) {
   const { hero } = page
   if (hero.verdict) {
@@ -548,6 +578,7 @@ export function SeoPageView({ page }: { page: Page }) {
         {page.sections.map((s, i) => (
           <Fragment key={i}>
             <Block section={s} page={page} />
+            {s.type === 'cards' && s.variant === 'steps' && MAILBOX_GUIDES[page.file] ? <Guide guide={MAILBOX_GUIDES[page.file]} /> : null}
           </Fragment>
         ))}
 
@@ -595,6 +626,19 @@ export function SeoPageView({ page }: { page: Page }) {
                   </ul>
                 </>
               )}
+            </div>
+          </section>
+        ) : null}
+
+        {linksToBetting(page.kind, page.slug) ? (
+          <section className='sb-section' style={{ paddingTop: 0 }}>
+            <div className='sb-wrap sb-links'>
+              <p className='sb-links__title'>{t.betting.title}</p>
+              <ul>
+                <li>
+                  <a href={BETTING_PATH[page.lang]}>{t.betting.link}</a>
+                </li>
+              </ul>
             </div>
           </section>
         ) : null}
